@@ -14,6 +14,12 @@ func add_ingredient(id: String, amount: int, spoil_rate: float = 0.2) -> void:
 	stock[id]["freshness"] = 1
 	stock_changed.emit(id, stock[id]["amount"])
 
+func get_amount(id: String) -> int:
+	if not stock.has(id):
+		return 0
+	return stock[id]["amount"]
+
+
 func has_ingredient(id: String, needed: int = 1) -> bool:
 	if not stock.has(id):
 		return false
