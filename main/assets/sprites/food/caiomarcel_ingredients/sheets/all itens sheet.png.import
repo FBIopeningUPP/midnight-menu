@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xtndcxcborp2"
-path="res://.godot/imported/sheet fruit 500.png-2778a03eb53954d279ef99f2561cbf3d.ctex"
+uid="uid://bx1stt33yh1o0"
+path="res://.godot/imported/all itens sheet.png-72edc2384d3f351f5309ca28a830d84c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/food/caiomarcel_ingredients/1sprite sheets/sheet fruit 500.png"
-dest_files=["res://.godot/imported/sheet fruit 500.png-2778a03eb53954d279ef99f2561cbf3d.ctex"]
+source_file="res://assets/sprites/food/caiomarcel_ingredients/sheets/all itens sheet.png"
+dest_files=["res://.godot/imported/all itens sheet.png-72edc2384d3f351f5309ca28a830d84c.ctex"]
 
 [params]
 

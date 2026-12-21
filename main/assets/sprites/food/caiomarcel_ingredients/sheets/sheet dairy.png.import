@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx1stt33yh1o0"
-path="res://.godot/imported/all itens sheet.png-a2df8fb4847463c11c70c18289c1aa5b.ctex"
+uid="uid://ctpvekds0v80p"
+path="res://.godot/imported/sheet dairy.png-a6aa85f726578e7ae8c51b26a65d9e4e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/food/caiomarcel_ingredients/1sprite sheets/all itens sheet.png"
-dest_files=["res://.godot/imported/all itens sheet.png-a2df8fb4847463c11c70c18289c1aa5b.ctex"]
+source_file="res://assets/sprites/food/caiomarcel_ingredients/sheets/sheet dairy.png"
+dest_files=["res://.godot/imported/sheet dairy.png-a6aa85f726578e7ae8c51b26a65d9e4e.ctex"]
 
 [params]
 
