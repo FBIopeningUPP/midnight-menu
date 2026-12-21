@@ -1,0 +1,92 @@
+[
+ {
+  "file": "01_tide_pool.wav",
+  "bpm": 92,
+  "bars": 8,
+  "seconds": 20.87,
+  "lead": "bell",
+  "drums": "soft",
+  "mood": "calm, menu"
+ },
+ {
+  "file": "02_quiet_gears.wav",
+  "bpm": 84,
+  "bars": 8,
+  "seconds": 22.86,
+  "lead": "marimba",
+  "drums": "tick",
+  "mood": "thinking, clockwork puzzle"
+ },
+ {
+  "file": "03_paper_lanterns.wav",
+  "bpm": 76,
+  "bars": 8,
+  "seconds": 25.26,
+  "lead": "bell",
+  "drums": "none",
+  "mood": "night, gentle"
+ },
+ {
+  "file": "04_glass_maze.wav",
+  "bpm": 100,
+  "bars": 8,
+  "seconds": 19.2,
+  "lead": "pluck",
+  "drums": "soft",
+  "mood": "bright puzzle level"
+ },
+ {
+  "file": "05_moss_garden.wav",
+  "bpm": 70,
+  "bars": 8,
+  "seconds": 27.43,
+  "lead": "marimba",
+  "drums": "none",
+  "mood": "cozy, idle"
+ },
+ {
+  "file": "06_rain_window.wav",
+  "bpm": 80,
+  "bars": 8,
+  "seconds": 24.0,
+  "lead": "pluck",
+  "drums": "tick",
+  "mood": "rainy, focus"
+ },
+ {
+  "file": "07_star_chart.wav",
+  "bpm": 88,
+  "bars": 8,
+  "seconds": 21.82,
+  "lead": "bell",
+  "drums": "soft",
+  "mood": "space, map screen"
+ },
+ {
+  "file": "08_tea_time.wav",
+  "bpm": 96,
+  "bars": 8,
+  "seconds": 20.0,
+  "lead": "marimba",
+  "drums": "soft",
+  "mood": "cheerful, shop"
+ },
+ {
+  "file": "09_deep_library.wav",
+  "bpm": 66,
+  "bars": 8,
+  "seconds": 29.09,
+  "lead": "bell",
+  "drums": "none",
+  "mood": "mystery, archive"
+ },
+ {
+  "file": "10_last_piece.wav",
+  "bpm": 104,
+  "bars": 8,
+  "seconds": 18.46,
+  "lead": "pluck",
+  "drums": "full",
+  "mood": "final stage, upbeat"
+ }
+]

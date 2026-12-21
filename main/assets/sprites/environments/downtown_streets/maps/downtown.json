@@ -1,0 +1,872 @@
+{
+ "id": "downtown",
+ "title": "Downtown street",
+ "width": 34,
+ "height": 22,
+ "legend": {
+  "r": "asphalt",
+  "s": "sidewalk",
+  "g": "grass",
+  "d": "dirt",
+  "c": "plaza"
+ },
+ "rows": [
+  "ssssssssssssssssssrrrrssssssssgggg",
+  "ssssssssssssssssssrrrrssssssssgggg",
+  "ssssssssssssssssssrrrrssssssssgggg",
+  "ssssssssssssssssssrrrrssssssssgggg",
+  "ssssssssssssssssssrrrrssssssssgggg",
+  "ssssssssssssssssssrrrrssssssssgggg",
+  "ssssssssssssssssssrrrrssssssssgggg",
+  "ssssssssssssssssssrrrrssssssssgggg",
+  "ssssssssssssssssssrrrrssssssssssss",
+  "ssssssssssssssssssrrrrssssssssssss",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "ssssssssssssssssssrrrrssssssssssss",
+  "ssssssssssssssssssrrrrssssssssssss",
+  "gggggcccccccgggggsrrrrsrrrrrrrrrrr",
+  "gggggcccccccgggggsrrrrsrrrrrrrrrrr",
+  "dddddcccccccdddddsrrrrsrrrrrrrrrrr",
+  "gggggcccccccgggggsrrrrsrrrrrrrrrrr",
+  "gggggcccccccgggggsrrrrsrrrrrrrrrrr",
+  "ggggggggdggggggggsrrrrssssssssssss"
+ ],
+ "decals": [
+  [
+   "lane_dash_y_h_bot",
+   0,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   1,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   2,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   3,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   4,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   5,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   6,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   7,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   8,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   9,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   10,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   11,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   12,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   13,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   14,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   15,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   24,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   25,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   26,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   27,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   28,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   29,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   30,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   31,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   32,
+   11
+  ],
+  [
+   "lane_dash_y_h_bot",
+   33,
+   11
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   0
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   1
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   2
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   3
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   4
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   5
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   6
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   7
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   16
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   17
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   18
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   19
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   20
+  ],
+  [
+   "lane_dash_y_v_right",
+   19,
+   21
+  ],
+  [
+   "zebra_h",
+   16,
+   10
+  ],
+  [
+   "zebra_h",
+   16,
+   11
+  ],
+  [
+   "zebra_h",
+   16,
+   12
+  ],
+  [
+   "zebra_h",
+   16,
+   13
+  ],
+  [
+   "zebra_h",
+   17,
+   10
+  ],
+  [
+   "zebra_h",
+   17,
+   11
+  ],
+  [
+   "zebra_h",
+   17,
+   12
+  ],
+  [
+   "zebra_h",
+   17,
+   13
+  ],
+  [
+   "zebra_h",
+   22,
+   10
+  ],
+  [
+   "zebra_h",
+   22,
+   11
+  ],
+  [
+   "zebra_h",
+   22,
+   12
+  ],
+  [
+   "zebra_h",
+   22,
+   13
+  ],
+  [
+   "zebra_h",
+   23,
+   10
+  ],
+  [
+   "zebra_h",
+   23,
+   11
+  ],
+  [
+   "zebra_h",
+   23,
+   12
+  ],
+  [
+   "zebra_h",
+   23,
+   13
+  ],
+  [
+   "zebra_v",
+   18,
+   8
+  ],
+  [
+   "zebra_v",
+   19,
+   8
+  ],
+  [
+   "zebra_v",
+   20,
+   8
+  ],
+  [
+   "zebra_v",
+   21,
+   8
+  ],
+  [
+   "zebra_v",
+   18,
+   9
+  ],
+  [
+   "zebra_v",
+   19,
+   9
+  ],
+  [
+   "zebra_v",
+   20,
+   9
+  ],
+  [
+   "zebra_v",
+   21,
+   9
+  ],
+  [
+   "zebra_v",
+   18,
+   14
+  ],
+  [
+   "zebra_v",
+   19,
+   14
+  ],
+  [
+   "zebra_v",
+   20,
+   14
+  ],
+  [
+   "zebra_v",
+   21,
+   14
+  ],
+  [
+   "zebra_v",
+   18,
+   15
+  ],
+  [
+   "zebra_v",
+   19,
+   15
+  ],
+  [
+   "zebra_v",
+   20,
+   15
+  ],
+  [
+   "zebra_v",
+   21,
+   15
+  ],
+  [
+   "line_stop_e",
+   15,
+   12
+  ],
+  [
+   "line_stop_e",
+   15,
+   13
+  ],
+  [
+   "line_stop_w",
+   24,
+   10
+  ],
+  [
+   "line_stop_w",
+   24,
+   11
+  ],
+  [
+   "line_stop_s",
+   18,
+   7
+  ],
+  [
+   "line_stop_s",
+   19,
+   7
+  ],
+  [
+   "line_stop_n",
+   20,
+   16
+  ],
+  [
+   "line_stop_n",
+   21,
+   16
+  ],
+  [
+   "park_v_left",
+   24,
+   16
+  ],
+  [
+   "park_v_left",
+   24,
+   17
+  ],
+  [
+   "park_v_left",
+   24,
+   19
+  ],
+  [
+   "park_v_left",
+   24,
+   20
+  ],
+  [
+   "park_v_left",
+   26,
+   16
+  ],
+  [
+   "park_v_left",
+   26,
+   17
+  ],
+  [
+   "park_v_left",
+   26,
+   19
+  ],
+  [
+   "park_v_left",
+   26,
+   20
+  ],
+  [
+   "park_v_left",
+   28,
+   16
+  ],
+  [
+   "park_v_left",
+   28,
+   17
+  ],
+  [
+   "park_v_left",
+   28,
+   19
+  ],
+  [
+   "park_v_left",
+   28,
+   20
+  ],
+  [
+   "park_v_left",
+   30,
+   16
+  ],
+  [
+   "park_v_left",
+   30,
+   17
+  ],
+  [
+   "park_v_left",
+   30,
+   19
+  ],
+  [
+   "park_v_left",
+   30,
+   20
+  ],
+  [
+   "park_v_left",
+   32,
+   16
+  ],
+  [
+   "park_v_left",
+   32,
+   17
+  ],
+  [
+   "park_v_left",
+   32,
+   19
+  ],
+  [
+   "park_v_left",
+   32,
+   20
+  ],
+  [
+   "manhole",
+   5,
+   11
+  ],
+  [
+   "drain",
+   12,
+   10
+  ],
+  [
+   "oil",
+   27,
+   17
+  ],
+  [
+   "crack",
+   30,
+   12
+  ],
+  [
+   "arrow_E",
+   7,
+   13
+  ],
+  [
+   "arrow_W",
+   28,
+   10
+  ]
+ ],
+ "objects": [
+  {
+   "id": "apartment_S",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "cafe_front_S",
+   "x": 80,
+   "y": 0
+  },
+  {
+   "id": "shop_front_S",
+   "x": 176,
+   "y": 16
+  },
+  {
+   "id": "house_S",
+   "x": 352,
+   "y": 32
+  },
+  {
+   "id": "bookshop_S",
+   "x": 432,
+   "y": 16
+  },
+  {
+   "id": "tree_S",
+   "x": 504,
+   "y": 0
+  },
+  {
+   "id": "bush_S",
+   "x": 512,
+   "y": 80
+  },
+  {
+   "id": "bush_S",
+   "x": 528,
+   "y": 96
+  },
+  {
+   "id": "street_lamp_S",
+   "x": 64,
+   "y": 86
+  },
+  {
+   "id": "umbrella_table_S",
+   "x": 96,
+   "y": 90
+  },
+  {
+   "id": "cafe_chair_E",
+   "x": 90,
+   "y": 117
+  },
+  {
+   "id": "cafe_chair_W",
+   "x": 118,
+   "y": 117
+  },
+  {
+   "id": "umbrella_table_S",
+   "x": 144,
+   "y": 90
+  },
+  {
+   "id": "cafe_chair_E",
+   "x": 138,
+   "y": 117
+  },
+  {
+   "id": "cafe_chair_W",
+   "x": 166,
+   "y": 117
+  },
+  {
+   "id": "crates_S",
+   "x": 192,
+   "y": 112
+  },
+  {
+   "id": "crates_S",
+   "x": 224,
+   "y": 112
+  },
+  {
+   "id": "menu_board_S",
+   "x": 178,
+   "y": 120
+  },
+  {
+   "id": "menu_board_S",
+   "x": 419,
+   "y": 122
+  },
+  {
+   "id": "street_tree_S",
+   "x": 16,
+   "y": 85
+  },
+  {
+   "id": "trash_bin_S",
+   "x": 35,
+   "y": 120
+  },
+  {
+   "id": "mailbox_S",
+   "x": 256,
+   "y": 117
+  },
+  {
+   "id": "traffic_light_S",
+   "x": 272,
+   "y": 90
+  },
+  {
+   "id": "hydrant_S",
+   "x": 357,
+   "y": 122
+  },
+  {
+   "id": "street_lamp_S",
+   "x": 400,
+   "y": 86
+  },
+  {
+   "id": "bus_stop_S",
+   "x": 432,
+   "y": 80
+  },
+  {
+   "id": "street_tree_S",
+   "x": 496,
+   "y": 85
+  },
+  {
+   "id": "cone_S",
+   "x": 528,
+   "y": 123
+  },
+  {
+   "id": "car_sedan_W",
+   "x": 48,
+   "y": 152
+  },
+  {
+   "id": "van_W",
+   "x": 400,
+   "y": 152
+  },
+  {
+   "id": "car_hatch_E",
+   "x": 160,
+   "y": 182
+  },
+  {
+   "id": "car_taxi_E",
+   "x": 448,
+   "y": 182
+  },
+  {
+   "id": "car_sedan_navy_N",
+   "x": 322,
+   "y": 259
+  },
+  {
+   "id": "car_taxi_S",
+   "x": 290,
+   "y": 56
+  },
+  {
+   "id": "street_lamp_S",
+   "x": 48,
+   "y": 181
+  },
+  {
+   "id": "bench_S",
+   "x": 80,
+   "y": 211
+  },
+  {
+   "id": "street_tree_S",
+   "x": 128,
+   "y": 179
+  },
+  {
+   "id": "trash_bin_S",
+   "x": 176,
+   "y": 214
+  },
+  {
+   "id": "street_lamp_S",
+   "x": 224,
+   "y": 181
+  },
+  {
+   "id": "traffic_light_S",
+   "x": 352,
+   "y": 182
+  },
+  {
+   "id": "parking_sign_S",
+   "x": 384,
+   "y": 198
+  },
+  {
+   "id": "street_tree_S",
+   "x": 448,
+   "y": 179
+  },
+  {
+   "id": "street_lamp_S",
+   "x": 512,
+   "y": 181
+  },
+  {
+   "id": "tree_S",
+   "x": 8,
+   "y": 202
+  },
+  {
+   "id": "tree_S",
+   "x": 216,
+   "y": 198
+  },
+  {
+   "id": "tree_S",
+   "x": 32,
+   "y": 262
+  },
+  {
+   "id": "tree_S",
+   "x": 234,
+   "y": 264
+  },
+  {
+   "id": "fountain_S",
+   "x": 104,
+   "y": 250
+  },
+  {
+   "id": "bench_S",
+   "x": 32,
+   "y": 258
+  },
+  {
+   "id": "bench_N",
+   "x": 176,
+   "y": 290
+  },
+  {
+   "id": "flower_bed_S",
+   "x": 176,
+   "y": 246
+  },
+  {
+   "id": "flower_bed_S",
+   "x": 64,
+   "y": 307
+  },
+  {
+   "id": "bush_S",
+   "x": 256,
+   "y": 246
+  },
+  {
+   "id": "bush_S",
+   "x": 256,
+   "y": 310
+  },
+  {
+   "id": "street_lamp_S",
+   "x": 198,
+   "y": 229
+  },
+  {
+   "id": "car_hatch_pink_S",
+   "x": 392,
+   "y": 250
+  },
+  {
+   "id": "van_cream_S",
+   "x": 424,
+   "y": 248
+  },
+  {
+   "id": "car_sedan_sage_S",
+   "x": 488,
+   "y": 250
+  },
+  {
+   "id": "car_sedan_steel_N",
+   "x": 424,
+   "y": 293
+  },
+  {
+   "id": "car_hatch_red_N",
+   "x": 520,
+   "y": 293
+  }
+ ],
+ "note": "rows: one char per tile, legend maps it to a terrain. objects: sprite top-left in px; draw sorted by y + h."
+}
