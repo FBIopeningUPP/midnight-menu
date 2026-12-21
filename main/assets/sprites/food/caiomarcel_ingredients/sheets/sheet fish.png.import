@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://x5avyrncqlkt"
-path="res://.godot/imported/sheet meat.png-6ada3b88f5128bf3b704723578ff5a2a.ctex"
+uid="uid://btqy6qpq1cehy"
+path="res://.godot/imported/sheet fish.png-eeeaa5f342c9413043ef2673b0900df5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/food/caiomarcel_ingredients/1sprite sheets/sheet meat.png"
-dest_files=["res://.godot/imported/sheet meat.png-6ada3b88f5128bf3b704723578ff5a2a.ctex"]
+source_file="res://assets/sprites/food/caiomarcel_ingredients/sheets/sheet fish.png"
+dest_files=["res://.godot/imported/sheet fish.png-eeeaa5f342c9413043ef2673b0900df5.ctex"]
 
 [params]
 
