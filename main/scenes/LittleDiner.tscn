@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cyi44obk0ng53"]
+
+[ext_resource type="PackedScene" uid="uid://gtdlxrrxg4dy" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://cwa3pjfpomuud" path="res://assets/sprites/food/slopbot_cooking/tiles/floor_checker.png" id="2_floor"]
+[ext_resource type="PackedScene" uid="uid://865jadycqgyr" path="res://scenes/Stove.tscn" id="3_stove"]
+
+[node name="LittleDiner" type="Node2D" unique_id=1553978655]
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=1632941969]
+texture_repeat = 2
+texture = ExtResource("2_floor")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 240)
+
+[node name="Stove" parent="." unique_id=1951784222 instance=ExtResource("3_stove")]
+position = Vector2(216, 88)
+
+[node name="Player" parent="." unique_id=526247655 instance=ExtResource("1_player")]
+position = Vector2(160, 120)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=39478805]
+zoom = Vector2(3, 3)
