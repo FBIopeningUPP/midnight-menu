@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dfw3lkppcpevq"]
+
+[ext_resource type="Script" uid="uid://xoi3g17vpe43" path="res://scripts/ClosingReport.gd" id="1_rjcpf"]
+
+[node name="ClosingReport" type="CanvasLayer" unique_id=1369790577]
+script = ExtResource("1_rjcpf")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=153518338]
+custom_minimum_size = Vector2(260, 200)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -100.0
+offset_right = 130.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=947261983]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Panel/VBox" unique_id=1694413506]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Day Complete"
+horizontal_alignment = 1
+
+[node name="SummaryLabel" type="Label" parent="Panel/VBox" unique_id=1694413507]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+vertical_alignment = 1
+
+[node name="NextDayButton" type="Button" parent="Panel/VBox" unique_id=1694413508]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start Next Day"
