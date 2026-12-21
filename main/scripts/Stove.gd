@@ -4,7 +4,10 @@ signal dish_cooked(recipe: Recipe, quality: String)
 
 enum State {IDLE, COOKING, READY, BURNT}
 
-@export var current_recipe: Recipe
+@export var recipes: Array[Recipe] = []
+var _recipe_idx: int = 0
+var current_recipe: Recipe:
+	get: return recipes[_recipe_idx] if not recipes.is_empty() else null
 @export var burn_time: float = 4
 
 var state: State = State.IDLE
@@ -41,14 +44,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _player and event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
 		_handle_interact()
+	if _player != null and state == State.IDLE and Input.is_action_just_pressed("switch_recipe"):
+		if recipes.size() > 1:
+			_recipe_idx = (_recipe_idx + 1) % recipes.size()
+			_update_prompt()
 
 func _handle_interact() -> void:
 	if current_recipe == null:
 		return
 	match state:
 		State.IDLE:
-			state = State.COOKING
-			_timer = 0
+			if _has_all_ingredients():
+				_consume_ingredients()
+				state = State.COOKING
+				_timer = 0
+			else:
+				prompt.text = "Need Ingredients!"
+				return
 		State.READY:
 			if _player.pick_up(current_recipe):
 				dish_cooked.emit(current_recipe, "perfect" if _timer < burn_time * 0.5 else "good")
@@ -73,7 +85,7 @@ func _update_prompt() -> void:
 
 	match state:
 		State.IDLE:
-			prompt.text = "[E] Cook %s" % current_recipe.display_name if near else ""
+			prompt.text = "[E] Cook %s\n[Q] Switch" % current_recipe.display_name if near else ""
 		State.COOKING:
 			pass
 		State.READY:
@@ -95,3 +107,15 @@ func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		_player = null
 		_update_prompt()
+
+func _has_all_ingredients() -> bool:
+	for ing_id in current_recipe.ingredients:
+		var needed: int = current_recipe.ingredients[ing_id]
+		if not Inventory.has_ingredient(ing_id, needed):
+			return false
+	return true
+
+func _consume_ingredients() -> void:
+	for ing_id in current_recipe.ingredients:
+		var needed: int = current_recipe.ingredients[ing_id]
+		Inventory.use_ingredient(ing_id, needed)

@@ -5,10 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://865jadycqgyr" path="res://scenes/Stove.tscn" id="3_stove"]
 [ext_resource type="PackedScene" uid="uid://2ffg4y0533gy" path="res://scenes/Table.tscn" id="4_table"]
 [ext_resource type="PackedScene" uid="uid://duereim0tnnp" path="res://scenes/HUD.tscn" id="5_hud"]
+[ext_resource type="Script" uid="uid://q24aasnvqkii" path="res://scripts/resources/Recipe.gd" id="6_1vdbo"]
 [ext_resource type="PackedScene" uid="uid://dfw3lkppcpevq" path="res://scenes/ClosingReport.tscn" id="6_report"]
 [ext_resource type="Resource" uid="uid://bg81c80im7xhq" path="res://resources/recipes/diner_burger.tres" id="7_burger"]
+[ext_resource type="Script" uid="uid://cy6js3wtrrlkm" path="res://scripts/LittleDiner.gd" id="8_room"]
+[ext_resource type="PackedScene" uid="uid://cjuvuxtbj1s1n" path="res://scenes/PrepShop.tscn" id="9_shop"]
+[ext_resource type="Resource" path="res://resources/recipes/fries.tres" id="10_fries"]
 
 [node name="LittleDiner" type="Node2D" unique_id=1553978655]
+script = ExtResource("8_room")
 
 [node name="Floor" type="Sprite2D" parent="." unique_id=1632941969]
 texture_repeat = 2
@@ -19,14 +24,19 @@ region_rect = Rect2(0, 0, 320, 240)
 
 [node name="Stove" parent="." unique_id=1951784222 instance=ExtResource("3_stove")]
 position = Vector2(216, 88)
-current_recipe = ExtResource("7_burger")
+recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries")])
 
 [node name="Table" parent="." unique_id=1441920147 instance=ExtResource("4_table")]
 position = Vector2(96, 168)
-menu_recipes = Array[ExtResource("7_burger")]([ExtResource("7_burger")])
+menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries")])
+
+[node name="Table2" parent="." unique_id=1336519287 instance=ExtResource("4_table")]
+position = Vector2(208, 168)
+table_id = 2
+menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries")])
 
 [node name="Player" parent="." unique_id=526247655 instance=ExtResource("1_player")]
-position = Vector2(160, 120)
+position = Vector2(152, 120)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=39478805]
 zoom = Vector2(3, 3)
@@ -34,3 +44,8 @@ zoom = Vector2(3, 3)
 [node name="Hud" parent="." unique_id=1701386640 instance=ExtResource("5_hud")]
 
 [node name="ClosingReport" parent="." unique_id=1963718442 instance=ExtResource("6_report")]
+
+[node name="DoorSpawn" type="Marker2D" parent="." unique_id=1877925413]
+position = Vector2(160, 224)
+
+[node name="PrepShop" parent="." unique_id=1503870417 instance=ExtResource("9_shop")]
