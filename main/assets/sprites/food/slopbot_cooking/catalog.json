@@ -1,0 +1,212 @@
+{
+ "pack": "Slopbot Pixel Quest \u2013 Cooking & Food (Vol. 19)",
+ "ingredients": {
+  "tomato": "ingredients/tomato.png",
+  "onion": "ingredients/onion.png",
+  "carrot": "ingredients/carrot.png",
+  "potato": "ingredients/potato.png",
+  "egg": "ingredients/egg.png",
+  "cheese": "ingredients/cheese.png",
+  "bread": "ingredients/bread.png",
+  "mushroom": "ingredients/mushroom.png",
+  "garlic": "ingredients/garlic.png",
+  "chili": "ingredients/chili.png",
+  "lettuce": "ingredients/lettuce.png",
+  "raw_meat": "ingredients/raw_meat.png",
+  "fish_fillet": "ingredients/fish_fillet.png",
+  "flour_sack": "ingredients/flour_sack.png",
+  "milk": "ingredients/milk.png",
+  "apple": "ingredients/apple.png",
+  "lemon": "ingredients/lemon.png",
+  "rice": "ingredients/rice.png"
+ },
+ "dishes": {
+  "soup": "dishes/soup.png",
+  "salad": "dishes/salad.png",
+  "ramen": "dishes/ramen.png",
+  "burger": "dishes/burger.png",
+  "pizza": "dishes/pizza.png",
+  "pie": "dishes/pie.png",
+  "pancakes": "dishes/pancakes.png",
+  "fried_egg": "dishes/fried_egg.png",
+  "steak": "dishes/steak.png",
+  "cake_slice": "dishes/cake_slice.png",
+  "cookie": "dishes/cookie.png",
+  "sushi": "dishes/sushi.png",
+  "coffee": "dishes/coffee.png",
+  "tea": "dishes/tea.png",
+  "burnt_mess": "dishes/burnt_mess.png"
+ },
+ "tools": {
+  "pot": "tools/pot.png",
+  "pan": "tools/pan.png",
+  "knife": "tools/knife.png",
+  "cutting_board": "tools/cutting_board.png",
+  "rolling_pin": "tools/rolling_pin.png",
+  "whisk": "tools/whisk.png",
+  "spatula": "tools/spatula.png",
+  "oven_mitt": "tools/oven_mitt.png",
+  "recipe_book": "tools/recipe_book.png",
+  "salt_pepper": "tools/salt_pepper.png"
+ },
+ "anim": {
+  "steam": {
+   "frames": [
+    "anim/steam_00.png",
+    "anim/steam_01.png",
+    "anim/steam_02.png",
+    "anim/steam_03.png"
+   ],
+   "frame_ms": 150,
+   "size": [
+    16,
+    16
+   ]
+  },
+  "pot_boiling": {
+   "frames": [
+    "anim/pot_boiling_00.png",
+    "anim/pot_boiling_01.png",
+    "anim/pot_boiling_02.png",
+    "anim/pot_boiling_03.png"
+   ],
+   "frame_ms": 140,
+   "size": [
+    16,
+    16
+   ]
+  },
+  "pan_sizzle": {
+   "frames": [
+    "anim/pan_sizzle_00.png",
+    "anim/pan_sizzle_01.png",
+    "anim/pan_sizzle_02.png",
+    "anim/pan_sizzle_03.png"
+   ],
+   "frame_ms": 100,
+   "size": [
+    16,
+    16
+   ]
+  },
+  "stove_flame": {
+   "frames": [
+    "anim/stove_flame_00.png",
+    "anim/stove_flame_01.png",
+    "anim/stove_flame_02.png",
+    "anim/stove_flame_03.png"
+   ],
+   "frame_ms": 110,
+   "size": [
+    16,
+    16
+   ]
+  },
+  "sparkle": {
+   "frames": [
+    "anim/sparkle_00.png",
+    "anim/sparkle_01.png",
+    "anim/sparkle_02.png",
+    "anim/sparkle_03.png"
+   ],
+   "frame_ms": 90,
+   "size": [
+    16,
+    16
+   ]
+  },
+  "burnt_smoke": {
+   "frames": [
+    "anim/burnt_smoke_00.png",
+    "anim/burnt_smoke_01.png",
+    "anim/burnt_smoke_02.png",
+    "anim/burnt_smoke_03.png"
+   ],
+   "frame_ms": 160,
+   "size": [
+    16,
+    16
+   ]
+  },
+  "progress_bar": {
+   "frames": [
+    "anim/progress_bar_00.png",
+    "anim/progress_bar_01.png",
+    "anim/progress_bar_02.png",
+    "anim/progress_bar_03.png",
+    "anim/progress_bar_04.png"
+   ],
+   "frame_ms": 0,
+   "size": [
+    32,
+    8
+   ]
+  }
+ },
+ "tiles": {
+  "counter": "tiles/counter.png",
+  "stove": "tiles/stove.png",
+  "sink": "tiles/sink.png",
+  "floor_checker": "tiles/floor_checker.png",
+  "wall": "tiles/wall.png"
+ },
+ "example_recipes": {
+  "soup": [
+   "tomato",
+   "onion",
+   "garlic"
+  ],
+  "salad": [
+   "lettuce",
+   "tomato",
+   "carrot"
+  ],
+  "ramen": [
+   "rice",
+   "egg",
+   "onion"
+  ],
+  "burger": [
+   "bread",
+   "raw_meat",
+   "lettuce",
+   "cheese"
+  ],
+  "pizza": [
+   "flour_sack",
+   "tomato",
+   "cheese"
+  ],
+  "pie": [
+   "flour_sack",
+   "apple",
+   "milk"
+  ],
+  "pancakes": [
+   "flour_sack",
+   "egg",
+   "milk"
+  ],
+  "fried_egg": [
+   "egg"
+  ],
+  "steak": [
+   "raw_meat",
+   "garlic"
+  ],
+  "cake_slice": [
+   "flour_sack",
+   "egg",
+   "milk",
+   "lemon"
+  ],
+  "sushi": [
+   "rice",
+   "fish_fillet"
+  ],
+  "cookie": [
+   "flour_sack",
+   "egg"
+  ]
+ }
+}

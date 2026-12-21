@@ -1,0 +1,751 @@
+{
+"cafe_front_S": [
+"Downtown_B",
+1,
+0,
+6,
+8
+],
+"apartment_S": [
+"Downtown_B",
+0,
+8,
+5,
+8
+],
+"bookshop_S": [
+"Downtown_B",
+8,
+0,
+5,
+7
+],
+"shop_front_S": [
+"Downtown_B",
+8,
+7,
+5,
+7
+],
+"house_S": [
+"Downtown_C",
+0,
+0,
+5,
+6
+],
+"garage_S": [
+"Downtown_B",
+5,
+8,
+3,
+6
+],
+"tree_S": [
+"Downtown_B",
+13,
+0,
+2,
+5
+],
+"bus_stop_S": [
+"Downtown_B",
+13,
+5,
+3,
+4
+],
+"fountain_S": [
+"Downtown_B",
+13,
+9,
+3,
+4
+],
+"umbrella_table_S": [
+"Downtown_C",
+5,
+0,
+2,
+4
+],
+"street_lamp_S": [
+"Downtown_B",
+7,
+0,
+1,
+4
+],
+"street_tree_S": [
+"Downtown_B",
+0,
+1,
+1,
+4
+],
+"traffic_light_E": [
+"Downtown_B",
+7,
+4,
+1,
+4
+],
+"traffic_light_N": [
+"Downtown_B",
+15,
+0,
+1,
+4
+],
+"traffic_light_S": [
+"Downtown_C",
+7,
+0,
+1,
+4
+],
+"traffic_light_W": [
+"Downtown_C",
+5,
+4,
+1,
+4
+],
+"bench_E": [
+"Downtown_B",
+0,
+5,
+1,
+3
+],
+"bench_W": [
+"Downtown_B",
+13,
+13,
+1,
+3
+],
+"car_hatch_N": [
+"Downtown_B",
+14,
+13,
+1,
+3
+],
+"car_hatch_S": [
+"Downtown_B",
+15,
+13,
+1,
+3
+],
+"car_hatch_pink_S": [
+"Downtown_C",
+6,
+4,
+1,
+3
+],
+"car_hatch_red_N": [
+"Downtown_C",
+7,
+4,
+1,
+3
+],
+"car_sedan_N": [
+"Downtown_C",
+0,
+6,
+1,
+3
+],
+"car_sedan_S": [
+"Downtown_C",
+1,
+6,
+1,
+3
+],
+"car_sedan_navy_N": [
+"Downtown_C",
+2,
+6,
+1,
+3
+],
+"car_sedan_sage_S": [
+"Downtown_C",
+3,
+6,
+1,
+3
+],
+"car_sedan_steel_N": [
+"Downtown_C",
+4,
+6,
+1,
+3
+],
+"car_taxi_N": [
+"Downtown_C",
+6,
+7,
+1,
+3
+],
+"car_taxi_S": [
+"Downtown_C",
+7,
+7,
+1,
+3
+],
+"parking_sign_S": [
+"Downtown_C",
+5,
+8,
+1,
+3
+],
+"van_N": [
+"Downtown_C",
+0,
+9,
+1,
+3
+],
+"van_S": [
+"Downtown_C",
+1,
+9,
+1,
+3
+],
+"van_cream_S": [
+"Downtown_C",
+2,
+9,
+1,
+3
+],
+"bench_N": [
+"Downtown_B",
+5,
+14,
+2,
+2
+],
+"bench_S": [
+"Downtown_B",
+8,
+14,
+2,
+2
+],
+"car_hatch_E": [
+"Downtown_B",
+10,
+14,
+2,
+2
+],
+"car_hatch_W": [
+"Downtown_C",
+3,
+9,
+2,
+2
+],
+"car_sedan_E": [
+"Downtown_C",
+6,
+10,
+2,
+2
+],
+"car_sedan_W": [
+"Downtown_C",
+3,
+11,
+2,
+2
+],
+"car_taxi_E": [
+"Downtown_C",
+0,
+12,
+2,
+2
+],
+"car_taxi_W": [
+"Downtown_C",
+5,
+12,
+2,
+2
+],
+"crates_S": [
+"Downtown_C",
+2,
+13,
+2,
+2
+],
+"flower_bed_S": [
+"Downtown_C",
+0,
+14,
+2,
+2
+],
+"van_E": [
+"Downtown_C",
+4,
+14,
+2,
+2
+],
+"van_W": [
+"Downtown_C",
+6,
+14,
+2,
+2
+],
+"bush_S": [
+"Downtown_B",
+7,
+14,
+1,
+2
+],
+"cafe_chair_E": [
+"Downtown_B",
+12,
+14,
+1,
+2
+],
+"cafe_chair_N": [
+"Downtown_C",
+7,
+12,
+1,
+2
+],
+"cafe_chair_S": [
+"Downtown_C",
+8,
+0,
+1,
+2
+],
+"cafe_chair_W": [
+"Downtown_C",
+9,
+0,
+1,
+2
+],
+"cone_S": [
+"Downtown_C",
+10,
+0,
+1,
+2
+],
+"hydrant_S": [
+"Downtown_C",
+11,
+0,
+1,
+2
+],
+"mailbox_S": [
+"Downtown_C",
+12,
+0,
+1,
+2
+],
+"menu_board_E": [
+"Downtown_C",
+13,
+0,
+1,
+2
+],
+"menu_board_N": [
+"Downtown_C",
+14,
+0,
+1,
+2
+],
+"menu_board_S": [
+"Downtown_C",
+15,
+0,
+1,
+2
+],
+"menu_board_W": [
+"Downtown_C",
+8,
+2,
+1,
+2
+],
+"trash_bin_S": [
+"Downtown_C",
+9,
+2,
+1,
+2
+],
+"decal:arrow_E (Downtown)": [
+"Downtown_B",
+15,
+4,
+1,
+1
+],
+"decal:arrow_N (Downtown)": [
+"Downtown_C",
+5,
+11,
+1,
+1
+],
+"decal:arrow_S (Downtown)": [
+"Downtown_C",
+2,
+12,
+1,
+1
+],
+"decal:arrow_W (Downtown)": [
+"Downtown_C",
+4,
+13,
+1,
+1
+],
+"decal:crack (Downtown)": [
+"Downtown_C",
+2,
+15,
+1,
+1
+],
+"decal:drain (Downtown)": [
+"Downtown_C",
+3,
+15,
+1,
+1
+],
+"decal:lane_dash_w_h_bot (Downtown)": [
+"Downtown_C",
+10,
+2,
+1,
+1
+],
+"decal:lane_dash_w_h_mid (Downtown)": [
+"Downtown_C",
+11,
+2,
+1,
+1
+],
+"decal:lane_dash_w_h_top (Downtown)": [
+"Downtown_C",
+12,
+2,
+1,
+1
+],
+"decal:lane_dash_w_v_left (Downtown)": [
+"Downtown_C",
+13,
+2,
+1,
+1
+],
+"decal:lane_dash_w_v_mid (Downtown)": [
+"Downtown_C",
+14,
+2,
+1,
+1
+],
+"decal:lane_dash_w_v_right (Downtown)": [
+"Downtown_C",
+15,
+2,
+1,
+1
+],
+"decal:lane_dash_y_h_bot (Downtown)": [
+"Downtown_C",
+10,
+3,
+1,
+1
+],
+"decal:lane_dash_y_h_mid (Downtown)": [
+"Downtown_C",
+11,
+3,
+1,
+1
+],
+"decal:lane_dash_y_h_top (Downtown)": [
+"Downtown_C",
+12,
+3,
+1,
+1
+],
+"decal:lane_dash_y_v_left (Downtown)": [
+"Downtown_C",
+13,
+3,
+1,
+1
+],
+"decal:lane_dash_y_v_mid (Downtown)": [
+"Downtown_C",
+14,
+3,
+1,
+1
+],
+"decal:lane_dash_y_v_right (Downtown)": [
+"Downtown_C",
+15,
+3,
+1,
+1
+],
+"decal:lane_double_y_h_bot (Downtown)": [
+"Downtown_C",
+8,
+4,
+1,
+1
+],
+"decal:lane_double_y_h_mid (Downtown)": [
+"Downtown_C",
+9,
+4,
+1,
+1
+],
+"decal:lane_double_y_h_top (Downtown)": [
+"Downtown_C",
+10,
+4,
+1,
+1
+],
+"decal:lane_double_y_v_left (Downtown)": [
+"Downtown_C",
+11,
+4,
+1,
+1
+],
+"decal:lane_double_y_v_mid (Downtown)": [
+"Downtown_C",
+12,
+4,
+1,
+1
+],
+"decal:lane_double_y_v_right (Downtown)": [
+"Downtown_C",
+13,
+4,
+1,
+1
+],
+"decal:lane_solid_w_h_bot (Downtown)": [
+"Downtown_C",
+14,
+4,
+1,
+1
+],
+"decal:lane_solid_w_h_mid (Downtown)": [
+"Downtown_C",
+15,
+4,
+1,
+1
+],
+"decal:lane_solid_w_h_top (Downtown)": [
+"Downtown_C",
+8,
+5,
+1,
+1
+],
+"decal:lane_solid_w_v_left (Downtown)": [
+"Downtown_C",
+9,
+5,
+1,
+1
+],
+"decal:lane_solid_w_v_mid (Downtown)": [
+"Downtown_C",
+10,
+5,
+1,
+1
+],
+"decal:lane_solid_w_v_right (Downtown)": [
+"Downtown_C",
+11,
+5,
+1,
+1
+],
+"decal:lane_solid_y_h_bot (Downtown)": [
+"Downtown_C",
+12,
+5,
+1,
+1
+],
+"decal:lane_solid_y_h_mid (Downtown)": [
+"Downtown_C",
+13,
+5,
+1,
+1
+],
+"decal:lane_solid_y_h_top (Downtown)": [
+"Downtown_C",
+14,
+5,
+1,
+1
+],
+"decal:lane_solid_y_v_left (Downtown)": [
+"Downtown_C",
+15,
+5,
+1,
+1
+],
+"decal:lane_solid_y_v_mid (Downtown)": [
+"Downtown_C",
+8,
+6,
+1,
+1
+],
+"decal:lane_solid_y_v_right (Downtown)": [
+"Downtown_C",
+9,
+6,
+1,
+1
+],
+"decal:line_stop_e (Downtown)": [
+"Downtown_C",
+10,
+6,
+1,
+1
+],
+"decal:line_stop_n (Downtown)": [
+"Downtown_C",
+11,
+6,
+1,
+1
+],
+"decal:line_stop_s (Downtown)": [
+"Downtown_C",
+12,
+6,
+1,
+1
+],
+"decal:line_stop_w (Downtown)": [
+"Downtown_C",
+13,
+6,
+1,
+1
+],
+"decal:manhole (Downtown)": [
+"Downtown_C",
+14,
+6,
+1,
+1
+],
+"decal:oil (Downtown)": [
+"Downtown_C",
+15,
+6,
+1,
+1
+],
+"decal:park_h_top (Downtown)": [
+"Downtown_C",
+8,
+7,
+1,
+1
+],
+"decal:park_v_left (Downtown)": [
+"Downtown_C",
+9,
+7,
+1,
+1
+],
+"decal:park_v_left_end (Downtown)": [
+"Downtown_C",
+10,
+7,
+1,
+1
+],
+"decal:park_v_left_start (Downtown)": [
+"Downtown_C",
+11,
+7,
+1,
+1
+],
+"decal:puddle (Downtown)": [
+"Downtown_C",
+12,
+7,
+1,
+1
+],
+"decal:zebra_h (Downtown)": [
+"Downtown_C",
+13,
+7,
+1,
+1
+],
+"decal:zebra_v (Downtown)": [
+"Downtown_C",
+14,
+7,
+1,
+1
+]
+}

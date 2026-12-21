@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Downtown Streets – demo</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#16171d; --panel:#22232b; --line:#383a46; --ink:#eef0f3; --dim:#9da3ad; --acc:#a3cb37; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 16px; }
+  header h1 { font-size:16px; margin:0 10px 0 0; }
+  button, select { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px 10px; font:inherit; cursor:pointer; }
+  button.on { border-color:var(--acc); color:var(--acc); }
+  #stage { padding:0 16px; }
+  canvas#c { display:block; width:100%; height:calc(100vh - 150px); min-height:320px; image-rendering:pixelated; background:#0d0e12; border-radius:6px; touch-action:none; }
+  #status { color:var(--acc); min-height:20px; padding:6px 16px 0; font-size:13px; }
+  #help { color:var(--dim); padding:2px 16px 10px; font-size:13px; }
+  #pad { display:none; position:fixed; left:14px; bottom:14px; grid-template-columns:repeat(3,52px); grid-template-rows:repeat(3,52px); gap:4px; user-select:none; }
+  #pad.show { display:grid; }
+  #pad button { font-size:18px; padding:0; opacity:.85; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Downtown Streets – demo</h1>
+  <select id="map" aria-label="Environment"></select>
+  <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
+  <button id="sh" class="on">Shadows</button><button id="col">Collision</button><button id="grid">Grid</button>
+  <button id="follow" class="on">Follow dot</button>
+</header>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="status"></div>
+<div id="help">Arrow keys / WASD move the dot (it bumps into objects). Doors open when the dot walks up to them, or when you
+point at them. Drag to look around, wheel or +/− to zoom. Click an object to see its sprite id. Everything you see is the
+kit's own files: catalog.json, the atlases and maps/*.json.</div>
+<div id="pad"><span></span><button data-k="up">▲</button><span></span><button data-k="left">◀</button><span></span><button data-k="right">▶</button><span></span><button data-k="down">▼</button><span></span></div>
+<script src="data.js" onerror="0"></script>
+<script src="demo.js"></script>
+</body>
+</html>

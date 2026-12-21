@@ -1,0 +1,7 @@
+FREE v2.0 (2026-12-10)
+- Same downtown environment; README lists the 20 environments now in the FULL pack.
+
+FREE v1.0 (2026-12-09)
+- First release: 1 environment, 58 sprites, 8 ground autotiles, 49 decals,
+  11 animations (6 doors), 1 example map.
+- Tiled, Godot 4 and RPG Maker MZ files; browser demo.
