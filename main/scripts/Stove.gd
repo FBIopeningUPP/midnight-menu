@@ -1,15 +1,15 @@
 extends StaticBody2D
 
-signal dish_cooked(quality: String)
+signal dish_cooked(recipe: Recipe, quality: String)
 
 enum State {IDLE, COOKING, READY, BURNT}
 
-@export var cook_time: float = 3
+@export var current_recipe: Recipe
 @export var burn_time: float = 4
 
 var state: State = State.IDLE
 var _timer: float = 0
-var _player_nearby: bool = false
+var _player: Node2D = null
 
 @onready var prompt: Label = $PromptLabel
 @onready var interact_zone: Area2D = $InteractZone
@@ -20,6 +20,9 @@ func _ready() -> void:
 	_update_prompt()
 
 func _process(delta: float) -> void:
+	if current_recipe == null:
+		return
+	var cook_time := maxf(current_recipe.cook_time, 0.1)
 	if state == State.COOKING:
 		_timer += delta
 		prompt.text = "Cooking... %d%%" % int((_timer / cook_time) * 100)
@@ -31,43 +34,64 @@ func _process(delta: float) -> void:
 		_timer += delta
 		if _timer >= burn_time:
 			state = State.BURNT
+			_timer = 0
 			_update_prompt()
-	if _player_nearby and Input.is_action_just_pressed("interact"):
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _player and event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
 		_handle_interact()
 
 func _handle_interact() -> void:
+	if current_recipe == null:
+		return
 	match state:
 		State.IDLE:
 			state = State.COOKING
 			_timer = 0
 		State.READY:
+			if _player.pick_up(current_recipe):
+				dish_cooked.emit(current_recipe, "perfect" if _timer < burn_time * 0.5 else "good")
+				state = State.IDLE
+				_timer = 0
+			else:
+				prompt.text = "Hands full!"
+				return
+		State.BURNT:
 			state = State.IDLE
 			_timer = 0
-			dish_cooked.emit("perfect")
-			print("Tossed burnt food...")
 	_update_prompt()
 
 func _update_prompt() -> void:
-	if not _player_nearby and state == State.IDLE:
+	if current_recipe == null:
+		prompt.text = "No Recipe"
+		return
+	var near := _player != null
+	if not near and state == State.IDLE:
 		prompt.text = ""
 		return
-		
+
 	match state:
 		State.IDLE:
-			prompt.text = "[E] Cook" if _player_nearby else ""
+			prompt.text = "[E] Cook %s" % current_recipe.display_name if near else ""
 		State.COOKING:
 			pass
 		State.READY:
-			prompt.text = "[E] Grab! (Hot!)" if _player_nearby else "READY!"
+			if not near:
+				prompt.text = "READY!"
+			elif _player.held_recipe != null:
+				prompt.text = "Hands full!"
+			else:
+				prompt.text = "[E] Grab %s" % current_recipe.display_name
 		State.BURNT:
-			prompt.text = "[E] Clear Burnt" if _player_nearby else "BURNT!"
-	
+			prompt.text = "[E] Clear Burnt" if near else "BURNT!"
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		_player_nearby = true
-		_update_prompt() 
+		_player = body
+		_update_prompt()
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
-		_player_nearby = false
+		_player = null
 		_update_prompt()

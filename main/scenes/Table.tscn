@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://2ffg4y0533gy"]
+
+[ext_resource type="Script" uid="uid://16xci6kbhoq2" path="res://scripts/Table.gd" id="1_so1t7"]
+[ext_resource type="Texture2D" uid="uid://d32hdrmuh5jkf" path="res://assets/sprites/food/slopbot_cooking/tiles/counter.png" id="1_xa0as"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xa0as"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_so1t7"]
+size = Vector2(28, 28)
+
+[node name="Table" type="StaticBody2D" unique_id=1889527212]
+script = ExtResource("1_so1t7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1928109800]
+texture = ExtResource("1_xa0as")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=190112281]
+shape = SubResource("RectangleShape2D_xa0as")
+
+[node name="ServerZone" type="Area2D" parent="." unique_id=1415723898]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ServerZone" unique_id=1360414537]
+shape = SubResource("RectangleShape2D_so1t7")
+
+[node name="OrderLabel" type="Label" parent="." unique_id=1701675558]
+offset_left = -20.0
+offset_top = -28.0
+offset_right = 20.0
+offset_bottom = -5.0
+horizontal_alignment = 1
