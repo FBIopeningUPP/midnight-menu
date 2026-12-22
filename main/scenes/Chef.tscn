@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://qa52ugvsarqf"]
+
+[ext_resource type="SpriteFrames" uid="uid://bmvwx7euep4gc" path="res://resources/animations/player_frames.tres" id="1_frames"]
+[ext_resource type="Script" uid="uid://ckqn5y2aav5gc" path="res://scripts/Chef.gd" id="1_wm6g7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chef"]
+size = Vector2(12, 8)
+
+[node name="Chef" type="CharacterBody2D" unique_id=574921224]
+collision_layer = 1
+collision_mask = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=185883825]
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1224999213]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_chef")

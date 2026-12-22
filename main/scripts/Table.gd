@@ -45,7 +45,7 @@ func _new_order() -> void:
 	_update_label()
 
 func _serve_customer() -> void:
-	_player.drop_item()
+	if _player != null and _player.held_recipe == wanted_recipe: _player.drop_item()
 	_eating = true
 	if current_customer != null:
 		current_customer.start_eating()
@@ -56,6 +56,10 @@ func _serve_customer() -> void:
 	if current_customer != null:
 		current_customer.leave()
 	clear_customer()
+
+func serve_from_staff(staff: Node2D) -> void:
+	staff.held_recipe = null
+	_serve_customer()
 
 func _update_label() -> void:
 	if _eating or wanted_recipe == null:

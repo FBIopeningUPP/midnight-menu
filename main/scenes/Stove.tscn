@@ -11,6 +11,8 @@ size = Vector2(28, 28)
 
 [node name="Stove" type="StaticBody2D" unique_id=1208076233]
 script = ExtResource("1_3lj6i")
+collision_layer = 2
+collision_mask = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1394844245]
 texture = ExtResource("1_s4wov")

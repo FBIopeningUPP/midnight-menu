@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b04yifpb1g71e"]
+
+[ext_resource type="PackedScene" uid="uid://gtdlxrrxg4dy" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://biplasj00jvob" path="res://scenes/DoorTrigger.tscn" id="2_door"]
+[ext_resource type="PackedScene" uid="uid://duereim0tnnp" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" uid="uid://nvaqmxwqgncb" path="res://assets/sprites/environments/downtown_streets/godot/streets_loader.gd" id="4_map"]
+
+[node name="DowntownStreet" type="Node2D" unique_id=1438236660]
+
+[node name="StreetMap" type="Node2D" parent="." unique_id=1725930104]
+script = ExtResource("4_map")
+map_json = "res://assets/sprites/environments/downtown_streets/maps/downtown.json"
+
+[node name="DoorTrigger" parent="." unique_id=1673430119 instance=ExtResource("2_door")]
+position = Vector2(160, 216)
+target_scene = "res://scenes/LittleDiner.tscn"
+
+[node name="Player" parent="." unique_id=2009931366 instance=ExtResource("1_player")]
+position = Vector2(160, 120)
+
+[node name="Hud" parent="." unique_id=1902874945 instance=ExtResource("3_hud")]

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cnajhj3yca2s"]
+
+[ext_resource type="SpriteFrames" uid="uid://bmvwx7euep4gc" path="res://resources/animations/player_frames.tres" id="1_frames"]
+[ext_resource type="Script" uid="uid://kyuct87m530k" path="res://scripts/Waiter.gd" id="1_tmnip"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_waiter"]
+size = Vector2(12, 8)
+
+[node name="Waiter" type="CharacterBody2D" unique_id=1225658021]
+collision_layer = 1
+collision_mask = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1992999865]
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751597489]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_waiter")
+
+[node name="HeldLabel" type="Label" parent="." unique_id=896154573]
+offset_left = -40.0
+offset_top = -24.0
+offset_right = 40.0
+offset_bottom = -8.0
+horizontal_alignment = 1
+vertical_alignment = 1
