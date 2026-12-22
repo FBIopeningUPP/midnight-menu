@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b5qfrdm8n7mmw"]
+
+[ext_resource type="Texture2D" uid="uid://dbi8c2ixqvtje" path="res://assets/sprites/characters/eris_character_template/16x16/16x16 Idle-Sheet.png" id="1_sprite"]
+[ext_resource type="Theme" uid="uid://0hvsp3gapiad" path="res://resources/pixel_label_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://dk73mr2501j2l" path="res://scripts/SupplierNPC.gd" id="3_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(28, 28)
+
+[node name="SupplierNPC" type="Area2D" unique_id=477253809]
+script = ExtResource("3_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=263252785]
+texture = ExtResource("1_sprite")
+hframes = 12
+vframes = 15
+frame = 25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=306049462]
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=745436393]
+offset_left = -60.0
+offset_top = -46.0
+offset_right = 60.0
+offset_bottom = -22.0
+theme = ExtResource("2_theme")
+horizontal_alignment = 1
+vertical_alignment = 2

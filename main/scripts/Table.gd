@@ -8,14 +8,15 @@ var current_customer: Node2D = null
 var is_reserved: bool = false
 var _eating: bool = false
 var _player: Node2D = null
-
+var current_order_id: int = -1
 @onready var order_label: Label = $OrderLabel
 @onready var serve_zone: Area2D = $ServerZone
 
 func _ready() -> void:
 	serve_zone.body_entered.connect(_on_body_entered)
 	serve_zone.body_exited.connect(_on_body_exited)
-	_new_order()
+	add_to_group("table")
+	order_label.text = ""
 
 func _process(delta: float) -> void:
 	if _player == null or _eating or wanted_recipe == null:
@@ -41,7 +42,8 @@ func _new_order() -> void:
 		order_label.text = "No Menu"
 		return
 	wanted_recipe = menu_recipes.pick_random()
-	OrderBus.place_order("customer_%d" % table_id, wanted_recipe.id, table_id)
+	var order := OrderBus.place_order("customer_%d" % table_id, wanted_recipe.id, table_id)
+	current_order_id = order["id"]
 	_update_label()
 
 func _serve_customer() -> void:
@@ -51,11 +53,15 @@ func _serve_customer() -> void:
 		current_customer.start_eating()
 	Economy.add_money(wanted_recipe.price, wanted_recipe.display_name)
 	Rating.add_review(5)
-	order_label.text = "Yum! +$%d" % wanted_recipe.price
+	order_label.text = "+$%d" % wanted_recipe.price
 	await get_tree().create_timer(3).timeout
 	if current_customer != null:
 		current_customer.leave()
 	clear_customer()
+	if current_order_id != -1:
+		OrderBus.set_order_status(current_order_id, "served")
+		current_order_id = -1
+	AudioDirector.play_sfx(preload("res://assets/audio/sfx/cafe/cash-register.wav"))
 
 func serve_from_staff(staff: Node2D) -> void:
 	staff.held_recipe = null
@@ -65,9 +71,9 @@ func _update_label() -> void:
 	if _eating or wanted_recipe == null:
 		return
 	if _player != null and _player.held_recipe == wanted_recipe:
-		order_label.text = "[E] Server %s" % wanted_recipe.display_name
+		order_label.text = "[E] Serve"
 	else:
-		order_label.text = "Wants: %s" % wanted_recipe.display_name
+		order_label.text = wanted_recipe.display_name
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
@@ -78,3 +84,9 @@ func _on_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
 		_player = null
 		_update_label()
+
+func fail_order() -> void:
+	if current_order_id != -1:
+		OrderBus.set_order_status(current_order_id, "failed")
+		current_order_id = -1
+	clear_customer()

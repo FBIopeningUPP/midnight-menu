@@ -27,3 +27,4 @@ func drop_item() -> Recipe:
 
 func _update_held_ui() -> void:
 	held_label.text = held_recipe.display_name if held_recipe != null else ""
+	$HeldSprite.texture = held_recipe.sprite if held_recipe != null else null

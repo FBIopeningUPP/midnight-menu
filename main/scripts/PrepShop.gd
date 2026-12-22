@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var buy_bun_btn: Button = $Panel/VBox/BuyBunBtn
 @onready var buy_patty_bun: Button = $Panel/VBox/BuyPattyBtn
 @onready var buy_potato_btn: Button = $Panel/VBox/BuyPotatoBtn
+@onready var upgrade_btn: Button = $Panel/VBox/UpgradeBtn
 @export var waiter_scene: PackedScene = preload("res://scenes/Waiter.tscn")
 @export var chef_scene: PackedScene = preload("res://scenes/Chef.tscn")
 @onready var hire_waiter_btn: Button = $Panel/VBox/HireWaiterBtn
@@ -18,6 +19,8 @@ func _ready() -> void:
 	GameClock.phase_changed.connect(_on_phase_changed)
 	hire_waiter_btn.pressed.connect(func(): _hire(waiter_scene, 50, "Hired Waiter"))
 	hire_chef_btn.pressed.connect(func(): _hire(chef_scene, 60, "Hired Chef"))
+	upgrade_btn.pressed.connect(_on_upgrade_pressed)
+	upgrade_btn.visible = (Rating.restraunt_stage == 1)
 	_refresh_stock()
 
 func _buy(id: String, cost: int) -> void:
@@ -31,7 +34,7 @@ func _on_phase_changed(new_phase: String) -> void:
 	panel.visible = (new_phase == "PREP")
 
 func _refresh_stock() -> void:
-	stock_label.text = "Buns: %d | Patties: %d | Potatoes: %d" % [
+	stock_label.text = "BUN %d  PATTY %d  POT %d" % [
 		Inventory.get_amount("bun"),
 		Inventory.get_amount("patty"),
 		Inventory.get_amount("potato"),
@@ -42,3 +45,15 @@ func _hire(scene: PackedScene, cost: int, reason: String) -> void:
 		var staff := scene.instantiate()
 		staff.global_position = Vector2(120, 120)
 		get_parent().add_child(staff)
+
+func _on_upgrade_pressed() -> void:
+	if Rating.restraunt_stage >= 12:
+		return
+	if Economy.spend_money(300, "Upgrade to growing afe"):
+		Rating.restraunt_stage = 2
+		upgrade_btn.visible = false
+		var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
+		if dlg != null:
+			dlg.show_dialogue([
+				{"speaker": "Milestone!", "text": "your little diner is now the growing cafe"}
+			])

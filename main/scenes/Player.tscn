@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dn1nbvyx7rl78" path="res://scripts/Player.gd" id="1_player"]
 [ext_resource type="SpriteFrames" path="res://resources/animations/player_frames.tres" id="2_frames"]
+[ext_resource type="Theme" path="res://resources/pixel_label_theme.tres" id="9_theme"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(12, 8)
@@ -21,9 +22,14 @@ position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_player")
 
 [node name="HeldLabel" type="Label" parent="." unique_id=2014937881]
-offset_left = -40.0
-offset_top = -24.0
-offset_right = 40.0
-offset_bottom = -8.0
+theme_override_font_sizes/font_size = 8
+theme = ExtResource("9_theme")
+offset_left = -60.0
+offset_top = -48.0
+offset_right = 60.0
+offset_bottom = -24.0
 horizontal_alignment = 1
-vertical_alignment = 1
+vertical_alignment = 2
+
+[node name="HeldSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -14)

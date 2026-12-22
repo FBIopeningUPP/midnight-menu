@@ -2,13 +2,19 @@ extends Node2D
 
 @export var customer_scene: PackedScene = preload("res://scenes/Customer.tscn")
 @export var spawn_interval: float = 5
-
+@export var regulars: Array[CharacterProfile] = []
 var _spawn_timer: float = 5
 
 @onready var door_spawn: Marker2D = $DoorSpawn
 
 func _ready() -> void:
 	GameClock.day_ended.connect(_on_day_ended)
+	if GameClock.day == 1:
+		$DialogueBox.show_dialogue([
+			{ "speaker": "Grandma's Note", "text": "The diner is yours now. Keep the lights on." },
+			{ "speaker": "Grandma's Note", "text": "Buy some buns and patties, then open for the evening shift." }
+		])
+	AudioDirector.play_music(preload("res://assets/audio/music/03_paper_lanterns.ogg"))
 
 func _on_day_ended(_day: int) -> void:
 	var wages: int = 0
@@ -37,6 +43,8 @@ func _try_spawn_customer() -> void:
 	customer.global_position = door_spawn.global_position
 	customer.target_table = open_table
 	customer.exit_pos = door_spawn.global_position
+	if not regulars.is_empty() and randf() < 0.35:
+		customer.profile = regulars.pick_random()
 	add_child(customer)
 
 func _find_open_table() -> Node2D:

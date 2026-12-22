@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://be6phhxymv1du" path="res://scripts/Stove.gd" id="1_3lj6i"]
 [ext_resource type="Texture2D" uid="uid://btevy4mfc311r" path="res://assets/sprites/food/slopbot_cooking/tiles/stove.png" id="1_s4wov"]
+[ext_resource type="Theme" path="res://resources/pixel_label_theme.tres" id="9_theme"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3lj6i"]
 size = Vector2(16, 16)
@@ -9,7 +10,7 @@ size = Vector2(16, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s4wov"]
 size = Vector2(28, 28)
 
-[node name="Stove" type="StaticBody2D" unique_id=1208076233]
+[node name="Stove" type="StaticBody2D" unique_id=1208076233 groups=["stove"]]
 script = ExtResource("1_3lj6i")
 collision_layer = 2
 collision_mask = 1
@@ -26,8 +27,11 @@ shape = SubResource("RectangleShape2D_3lj6i")
 shape = SubResource("RectangleShape2D_s4wov")
 
 [node name="PromptLabel" type="Label" parent="." unique_id=2052644553]
-offset_left = -20.0
-offset_top = -27.0
-offset_right = 20.0
-offset_bottom = -4.0
+theme_override_font_sizes/font_size = 8
+theme = ExtResource("9_theme")
+offset_left = -60.0
+offset_top = -46.0
+offset_right = 60.0
+offset_bottom = -18.0
 horizontal_alignment = 1
+vertical_alignment = 2

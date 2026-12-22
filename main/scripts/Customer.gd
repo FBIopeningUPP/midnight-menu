@@ -8,11 +8,15 @@ var state: State = State.WALKING_TO_TABLE
 var target_table: Node2D = null
 var exit_pos: Vector2 = Vector2.ZERO
 var patience: float = 30
-
+var profile: CharacterProfile = null
 @onready var mood_label: Label = $MoodLabel
 
 func _ready() -> void:
-	sprite.modulate = Color.from_hsv(randf(), 0.35, 0.95)
+	if profile != null:
+		sprite.modulate = profile.outfit_color
+		mood_label.text = profile.display_name
+	else:
+		sprite.modulate = Color.from_hsv(randf(), 0.35, 0.95)
 	patience = max_patience
 
 func _physics_process(delta: float) -> void:
@@ -43,6 +47,10 @@ func _physics_process(delta: float) -> void:
 
 func start_eating() -> void:
 	state = State.EATING
+	if profile != null and profile.story_line != "":
+		var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
+		if dlg != null:
+			dlg.show_dialogue([{"speaker": profile.display_name, "text": profile.story_line}])
 	mood_label.text = "󰋑"
 
 func leave() -> void:

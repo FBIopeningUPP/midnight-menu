@@ -4,8 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://biplasj00jvob" path="res://scenes/DoorTrigger.tscn" id="2_door"]
 [ext_resource type="PackedScene" uid="uid://duereim0tnnp" path="res://scenes/HUD.tscn" id="3_hud"]
 [ext_resource type="Script" uid="uid://nvaqmxwqgncb" path="res://assets/sprites/environments/downtown_streets/godot/streets_loader.gd" id="4_map"]
+[ext_resource type="Script" uid="uid://di67myx6755qi" path="res://scripts/DayNightTint.gd" id="16_daynight"]
+[ext_resource type="PackedScene" path="res://scenes/SupplierNPC.tscn" id="5_supplier"]
 
 [node name="DowntownStreet" type="Node2D" unique_id=1438236660]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+script = ExtResource("16_daynight")
 
 [node name="StreetMap" type="Node2D" parent="." unique_id=1725930104]
 script = ExtResource("4_map")
@@ -16,6 +21,9 @@ position = Vector2(160, 216)
 target_scene = "res://scenes/LittleDiner.tscn"
 
 [node name="Player" parent="." unique_id=2009931366 instance=ExtResource("1_player")]
-position = Vector2(160, 120)
+position = Vector2(160, 184)
 
 [node name="Hud" parent="." unique_id=1902874945 instance=ExtResource("3_hud")]
+
+[node name="SupplierNPC" parent="." instance=ExtResource("5_supplier")]
+position = Vector2(216, 164)
