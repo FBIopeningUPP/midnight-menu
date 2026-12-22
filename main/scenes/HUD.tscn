@@ -8,15 +8,15 @@ script = ExtResource("1_hud")
 [node name="TopBar" type="PanelContainer" parent="." unique_id=1295786302]
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = 40.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 16.0
 grow_horizontal = 2
 
 [node name="Row" type="HBoxContainer" parent="TopBar" unique_id=1104382901]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 6
 
 [node name="MoneyLabel" type="Label" parent="TopBar/Row" unique_id=1547282105]
 unique_name_in_owner = true

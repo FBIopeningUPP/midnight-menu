@@ -15,7 +15,7 @@ func _ready() -> void:
 	shift_button.pressed.connect(_on_shift_button_pressed)
 
 	money_label.text = "$%d" % Economy.money
-	rating_label.text = "★ %.1f" % Rating.stars
+	rating_label.text = "%.1f STARS" % Rating.stars
 	_on_time_updated(GameClock.day, GameClock.hour, GameClock.minute)
 	_on_phase_changed(PHASE_NAMES[GameClock.phase])
 
@@ -27,7 +27,7 @@ func _on_time_updated(day: int, hour: int, minute: int) -> void:
 	var display_hr := hour % 12
 	if display_hr == 0:
 		display_hr = 12
-	time_label.text = "Day %d  %02d:%02d %s" % [day, display_hr, minute, ampm]
+	time_label.text = "DAY %d  %02d:%02d%s" % [day, display_hr, minute, ampm]
 
 func _on_phase_changed(new_phase: String) -> void:
 	if new_phase == "PREP":
@@ -41,7 +41,7 @@ func _on_phase_changed(new_phase: String) -> void:
 		shift_button.disabled = true
 
 func _on_rating_changed(new_stars: float, _new_rep: int) -> void:
-	rating_label.text = "★ %.1f" % new_stars
+	rating_label.text = "%.1f STARS" % new_stars
 
 func _on_shift_button_pressed() -> void:
 	if GameClock.phase == GameClock.Phase.PREP:

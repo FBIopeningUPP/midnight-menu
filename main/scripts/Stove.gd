@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 	var cook_time := maxf(current_recipe.cook_time, 0.1)
 	if state == State.COOKING:
 		_timer += delta
-		prompt.text = "Cooking... %d%%" % int((_timer / cook_time) * 100)
+		prompt.text = "%d%%" % int((_timer / cook_time) * 100)
 		if _timer >= cook_time:
 			state = State.READY
 			_timer = 0
@@ -57,6 +57,8 @@ func _handle_interact() -> void:
 		State.IDLE:
 			try_cook(current_recipe)
 		State.READY:
+			if _player.held_recipe != null:
+				return
 			var dish := try_grab()
 			if dish != null:
 				_player.pick_up(dish)
@@ -76,7 +78,7 @@ func _update_prompt() -> void:
 
 	match state:
 		State.IDLE:
-			prompt.text = "[E] Cook %s\n[Q] Switch" % current_recipe.display_name if near else ""
+			prompt.text = "[E] %s\n[Q] Next" % current_recipe.display_name if near else ""
 		State.COOKING:
 			pass
 		State.READY:
@@ -85,7 +87,7 @@ func _update_prompt() -> void:
 			elif _player.held_recipe != null:
 				prompt.text = "Hands full!"
 			else:
-				prompt.text = "[E] Grab %s" % current_recipe.display_name
+				prompt.text = "[E] Grab"
 		State.BURNT:
 			prompt.text = "[E] Clear Burnt" if near else "BURNT!"
 
@@ -116,13 +118,14 @@ func try_cook(recipe: Recipe) -> bool:
 		return false
 	var idx := recipes.find(recipe)
 	if idx != -1:
-		_recipe_idx
+		_recipe_idx = idx
 	if not _has_all_ingredients():
 		prompt.text = "Need Ingredients!"
 		return false
 	_consume_ingredients()
 	state = State.COOKING
 	_timer = 0
+	AudioDirector.play_sfx(preload("res://assets/audio/sfx/cafe/sizzle.wav"))
 	_update_prompt()
 	return true
 

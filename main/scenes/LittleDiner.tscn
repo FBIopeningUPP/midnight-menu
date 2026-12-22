@@ -14,9 +14,18 @@
 [ext_resource type="PackedScene" uid="uid://cnajhj3yca2s" path="res://scenes/Waiter.tscn" id="11_waiter"]
 [ext_resource type="PackedScene" uid="uid://qa52ugvsarqf" path="res://scenes/Chef.tscn" id="12_chef"]
 [ext_resource type="PackedScene" uid="uid://biplasj00jvob" path="res://scenes/DoorTrigger.tscn" id="13_door"]
+[ext_resource type="PackedScene" uid="uid://da655iuhg20oo" path="res://scenes/DialogueBox.tscn" id="14_dialogue"]
+[ext_resource type="Script" uid="uid://8nj6s2osn26c" path="res://scripts/BuildManager.gd" id="15_build"]
+[ext_resource type="Script" uid="uid://di67myx6755qi" path="res://scripts/DayNightTint.gd" id="16_daynight"]
+[ext_resource type="Script" uid="uid://ba6yongpldei4" path="res://scripts/resources/CharacterProfile.gd" id="17_profile"]
+[ext_resource type="Resource" path="res://resources/characters/old_bill.tres" id="18_bill"]
 
 [node name="LittleDiner" type="Node2D" unique_id=1553978655]
 script = ExtResource("8_room")
+regulars = Array[ExtResource("17_profile")]([ExtResource("18_bill")])
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=918731832]
+script = ExtResource("16_daynight")
 
 [node name="Floor" type="Sprite2D" parent="." unique_id=1632941969]
 texture_repeat = 2
@@ -48,7 +57,6 @@ position = Vector2(184, 72)
 position = Vector2(152, 120)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=39478805]
-zoom = Vector2(3, 3)
 
 [node name="Hud" parent="." unique_id=1701386640 instance=ExtResource("5_hud")]
 
@@ -62,3 +70,9 @@ position = Vector2(160, 224)
 [node name="DoorTrigger" parent="." unique_id=1961020404 instance=ExtResource("13_door")]
 position = Vector2(160, 224)
 target_scene = "res://scenes/DowntownStreet.tscn"
+
+[node name="DialogueBox" parent="." unique_id=279590237 instance=ExtResource("14_dialogue")]
+
+[node name="BuildManager" type="Node2D" parent="." unique_id=1601768792]
+script = ExtResource("15_build")
+menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries")])

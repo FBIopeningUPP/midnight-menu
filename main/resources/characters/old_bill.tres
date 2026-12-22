@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://ba6yongpldei4" path="res://scripts/resources/CharacterProfile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+id = "old_bill"
+display_name = "Old Bill"
+outfit_color = Color(0.478431, 0.54902, 0.6, 1)
+favorite_recipe_id = "diner_burger"
+story_line = "Fourteen years ago tonight, the 11:45 train pulled out of Bellweather... and never reached the next town."

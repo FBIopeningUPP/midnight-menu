@@ -8,10 +8,11 @@ var target_stove: Node2D = null
 var target_table: Node2D = null
 
 @onready var held_label: Label = $HeldLabel
+@onready var held_sprite: Sprite2D = $HeldSprite
 
 func _ready() -> void:
 	sprite.modulate = Color(0.7, 0.85, 1)
-	held_label.text = ""
+	_update_held_ui()
 
 func _physics_process(_delta: float) -> void:
 	if GameClock.phase != GameClock.Phase.SERVICE:
@@ -27,28 +28,25 @@ func _physics_process(_delta: float) -> void:
 				return
 			move_toward_pos(target_stove.global_position + Vector2(0, 14))
 			if global_position.distance_to(target_stove.global_position + Vector2(0, 14)) < 10:
-				held_recipe = target_stove.current_recipe
-				target_stove.state = target_stove.State.IDLE
-				target_stove._timer = 0
-				target_stove._update_prompt()
-				held_label.text = held_recipe.display_name
-				state = State.GOING_TO_TABLE
+				held_recipe = target_stove.try_grab()
+				_update_held_ui()
+				state = State.GOING_TO_TABLE if held_recipe != null else State.IDLE
 		State.GOING_TO_TABLE:
 			if target_table == null or target_table.wanted_recipe != held_recipe:
 				held_recipe = null
-				held_label.text = ""
+				_update_held_ui()
 				state = State.IDLE
 				return
 			move_toward_pos(target_table.global_position + Vector2(0, 14))
 			if global_position.distance_to(target_table.global_position + Vector2(0, 14)) < 12:
 				target_table.serve_from_staff(self)
-				held_label.text = ""
+				held_recipe = null
+				_update_held_ui()
 				state = State.IDLE
 
 func _find_work() -> void:
-	var parent := get_parent()
-	for stove in parent.get_children():
-		if stove.has_method("_handle_interact") and stove.state == stove.State.READY:
+	for stove in get_tree().get_nodes_in_group("stove"):
+		if stove.state == stove.State.READY:
 			var matching_table := _find_table_wanting(stove.current_recipe)
 			if matching_table != null:
 				target_stove = stove
@@ -57,8 +55,11 @@ func _find_work() -> void:
 				return
 
 func _find_table_wanting(recipe: Recipe) -> Node2D:
-	for node in get_parent().get_children():
-		if node.has_method("seat_customer"):
-			if node.wanted_recipe == recipe and not node._eating:
-				return node
+	for node in get_tree().get_nodes_in_group("table"):
+		if node.wanted_recipe == recipe and not node._eating:
+			return node
 	return null
+
+func _update_held_ui() -> void:
+	held_label.text = held_recipe.display_name if held_recipe != null else ""
+	held_sprite.texture = held_recipe.sprite if held_recipe != null else null
