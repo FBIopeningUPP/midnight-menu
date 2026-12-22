@@ -7,6 +7,19 @@ var _spawn_timer: float = 5
 
 @onready var door_spawn: Marker2D = $DoorSpawn
 
+func _ready() -> void:
+	GameClock.day_ended.connect(_on_day_ended)
+
+func _on_day_ended(_day: int) -> void:
+	var wages: int = 0
+	for child in get_children():
+		if child.name.begins_with("Waiter"):
+			wages += 15
+		elif child.name.begins_with("Chef"):
+			wages += 20
+	if wages > 0:
+		Economy.spend_money(wages, "Staff Wages")
+
 func _process(delta: float) -> void:
 	if GameClock.phase != GameClock.Phase.SERVICE:
 		return

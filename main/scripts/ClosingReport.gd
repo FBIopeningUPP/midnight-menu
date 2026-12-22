@@ -20,7 +20,9 @@ func _on_day_ended(day: int) -> void:
 		"Revenue: $%d\n" % rev +
 		"Expenses: $%d\n" % exp +
 		"Profit: $%d\n" % profit +
-		"Rating: ★ %.1f" % Rating.stars
+		"Rating: ★ %.1f\n" % Rating.stars +
+		"Orders: %d served / %d failed\n" % [OrderBus.completed_today, OrderBus.failed_today] +
+		"Top Dish: %s" % OrderBus.get_top_dish()
 	)
 	panel.visible = true
 
@@ -28,6 +30,6 @@ func _on_next_day_pressed() -> void:
 	panel.visible = false
 	Economy.reset_daily_stats()
 	Inventory.process_spoilage()
-	OrderBus.clear_all_orders()
+	OrderBus.reset_daily_stats()
 	SaveManager.save_game()
 	GameClock.next_day()

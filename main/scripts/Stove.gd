@@ -21,6 +21,7 @@ func _ready() -> void:
 	interact_zone.body_entered.connect(_on_body_entered)
 	interact_zone.body_exited.connect(_on_body_exited)
 	_update_prompt()
+	add_to_group("stove")
 
 func _process(delta: float) -> void:
 	if current_recipe == null:
@@ -54,21 +55,11 @@ func _handle_interact() -> void:
 		return
 	match state:
 		State.IDLE:
-			if _has_all_ingredients():
-				_consume_ingredients()
-				state = State.COOKING
-				_timer = 0
-			else:
-				prompt.text = "Need Ingredients!"
-				return
+			try_cook(current_recipe)
 		State.READY:
-			if _player.pick_up(current_recipe):
-				dish_cooked.emit(current_recipe, "perfect" if _timer < burn_time * 0.5 else "good")
-				state = State.IDLE
-				_timer = 0
-			else:
-				prompt.text = "Hands full!"
-				return
+			var dish := try_grab()
+			if dish != null:
+				_player.pick_up(dish)
 		State.BURNT:
 			state = State.IDLE
 			_timer = 0
@@ -119,3 +110,28 @@ func _consume_ingredients() -> void:
 	for ing_id in current_recipe.ingredients:
 		var needed: int = current_recipe.ingredients[ing_id]
 		Inventory.use_ingredient(ing_id, needed)
+
+func try_cook(recipe: Recipe) -> bool:
+	if state != State.IDLE or recipe == null:
+		return false
+	var idx := recipes.find(recipe)
+	if idx != -1:
+		_recipe_idx
+	if not _has_all_ingredients():
+		prompt.text = "Need Ingredients!"
+		return false
+	_consume_ingredients()
+	state = State.COOKING
+	_timer = 0
+	_update_prompt()
+	return true
+
+func try_grab() -> Recipe:
+	if state != State.READY or current_recipe == null:
+		return null
+	var dish := current_recipe
+	state = State.IDLE
+	_timer = 0
+	dish_cooked.emit(dish, "perfect")
+	_update_prompt()
+	return dish

@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://cy6js3wtrrlkm" path="res://scripts/LittleDiner.gd" id="8_room"]
 [ext_resource type="PackedScene" uid="uid://cjuvuxtbj1s1n" path="res://scenes/PrepShop.tscn" id="9_shop"]
 [ext_resource type="Resource" path="res://resources/recipes/fries.tres" id="10_fries"]
+[ext_resource type="PackedScene" uid="uid://cnajhj3yca2s" path="res://scenes/Waiter.tscn" id="11_waiter"]
+[ext_resource type="PackedScene" uid="uid://qa52ugvsarqf" path="res://scenes/Chef.tscn" id="12_chef"]
+[ext_resource type="PackedScene" uid="uid://biplasj00jvob" path="res://scenes/DoorTrigger.tscn" id="13_door"]
 
 [node name="LittleDiner" type="Node2D" unique_id=1553978655]
 script = ExtResource("8_room")
@@ -35,6 +38,12 @@ position = Vector2(208, 168)
 table_id = 2
 menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries")])
 
+[node name="Waiter" parent="." unique_id=1768533256 instance=ExtResource("11_waiter")]
+position = Vector2(176, 200)
+
+[node name="Chef" parent="." unique_id=1520893744 instance=ExtResource("12_chef")]
+position = Vector2(184, 72)
+
 [node name="Player" parent="." unique_id=526247655 instance=ExtResource("1_player")]
 position = Vector2(152, 120)
 
@@ -49,3 +58,7 @@ zoom = Vector2(3, 3)
 position = Vector2(160, 224)
 
 [node name="PrepShop" parent="." unique_id=1503870417 instance=ExtResource("9_shop")]
+
+[node name="DoorTrigger" parent="." unique_id=1961020404 instance=ExtResource("13_door")]
+position = Vector2(160, 224)
+target_scene = "res://scenes/DowntownStreet.tscn"

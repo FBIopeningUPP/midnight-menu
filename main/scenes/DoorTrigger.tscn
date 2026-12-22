@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://biplasj00jvob"]
+
+[ext_resource type="Script" uid="uid://bvtopiid20py7" path="res://scripts/DoorTrigger.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(20, 16)
+
+[node name="DoorTrigger" type="Area2D" unique_id=170496390]
+script = ExtResource("1_door")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=835321419]
+shape = SubResource("RectangleShape2D_door")
