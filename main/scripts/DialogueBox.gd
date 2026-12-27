@@ -20,7 +20,7 @@ func show_dialogue(lines: Array) -> void:
 	if _lines.is_empty():
 		return
 	_idx = 0
-	panel.visible = true
+	UIAnim.slide_up_in(panel, 30.0)
 	_show_current()
 
 func _process(_delta: float) -> void:
@@ -29,7 +29,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		_idx += 1
 		if _idx >= _lines.size():
-			panel.visible = false
+			UIAnim.slide_down_out(panel, 30.0)
 			dialogue_finished.emit()
 		else:
 			_show_current()

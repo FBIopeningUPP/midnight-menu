@@ -115,11 +115,7 @@ func _rebuild_items() -> void:
 		vb.add_child(info_lbl)
 		
 		item_row.add_child(card)
-
-func _on_build_mode_changed(active: bool) -> void:
-	drawer.visible = active
-	if active:
-		_rebuild_items()
+		UIAnim.attach_bounce(card)
 
 func _on_mode_changed(new_mode: String) -> void:
 	place_btn.modulate = Color(0.6, 1, .6) if new_mode == "PLACE" else Color.WHITE
@@ -130,3 +126,10 @@ func _on_mode_changed(new_mode: String) -> void:
 
 func _on_atmosphere_changed(total: int) -> void:
 	atmo_label.text = "Atmo: %d" % total
+
+func _on_build_mode_changed(active: bool) -> void:
+	if active:
+		_rebuild_items()
+		UIAnim.slide_up_in(drawer, 48)
+	else:
+		UIAnim.slide_down_out(drawer, 48)

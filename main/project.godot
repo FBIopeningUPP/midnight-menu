@@ -25,6 +25,7 @@ Rating="*res://scripts/autoloads/Rating.gd"
 SaveManager="*res://scripts/autoloads/SaveManager.gd"
 AudioDirector="*uid://b8le3wpuwviaq"
 FX="*res://scripts/autoloads/FX.gd"
+UIAnim="*res://scripts/autoloads/UIAnim.gd"
 
 [display]
 

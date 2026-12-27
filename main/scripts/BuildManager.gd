@@ -305,7 +305,7 @@ func _sell_entry(entry: Dictionary) -> void:
 		_occupied.erase(c)
 	_placed.erase(entry)
 	entry["node"].queue_free()
-	FX.play_once(get_parent(), "burnt_smoke", entry["node"].global_position)
+	FX.play_sheet_once(get_parent(), "dash_dust_mono", entry["node"].global_position)
 	
 	var refund := int(round(prop.cost * SELL_REFUND_RATE))
 	if refund > 0:
@@ -388,3 +388,31 @@ func _find_prop_by_id(prop_id: String) -> PropData:
 		if p.id == prop_id:
 			return p
 	return null
+
+func _default_cafe_props() -> void:
+	var existing_ids := {}
+	for p in catalog:
+		existing_ids[p.id] = true
+	
+	var defs := [
+		["espresso_1", "Espresso", PropData.Category.DRINKS, 75, "res://assets/sprites/food/bar_and_cafe_items/Espresso Machine 1.png", 3, 2],
+		["coffee_pot_1", "Coffee Pot", PropData.Category.DRINKS, 35, "res://assets/sprites/food/bar_and_cafe_items/Coffe Pot Machine 1.png", 2, 1],
+		["blender_1", "Blender", PropData.Category.DRINKS, 55, "res://assets/sprites/food/bar_and_cafe_items/Blender 1.png", 2, 2],
+		["drink_bar_1", "Drink Set", PropData.Category.DECOR, 25, "res://assets/sprites/food/bar_and_cafe_items/Drink 1.png", 3, 1],
+		["cutting_board", "Prep Board", PropData.Category.KITCHEN, 20, "res://assets/sprites/food/slopbot_cooking/tools/cutting_board.png", 1, 1],
+		["recipe_stand", "Recipe Book", PropData.Category.DECOR, 30, "res://assets/sprites/food/slopbot_cooking/tools/recipe_book.png", 4, 1],
+		["kitchen_sink", "Sink", PropData.Category.KITCHEN, 45, "res://assets/sprites/food/slopbot_cooking/tiles/sink.png", 1, 1],
+	]
+	
+	for d in defs:
+		if existing_ids.has(d[0]) or not ResourceLoader.exists(d[4]):
+			continue
+		var p := PropData.new()
+		p.id = d[0]
+		p.display_name = d[1]
+		p.category = d[2]
+		p.cost = d[3]
+		p.texture = d[4]
+		p.atmosphere = d[5]
+		p.unlock_stage = d[6]
+		catalog.append(p)

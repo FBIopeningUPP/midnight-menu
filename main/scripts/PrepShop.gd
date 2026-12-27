@@ -33,7 +33,10 @@ func _on_stock_changed(id: String, cost: int) -> void:
 	_refresh_stock()
 
 func _on_phase_changed(new_phase: String) -> void:
-	panel.visible = (new_phase == "PREP")
+	if new_phase == "PREP":
+		UIAnim.pop_in(panel)
+	else:
+		UIAnim.pop_out(panel)
 
 func _refresh_stock() -> void:
 	stock_label.text = "BUN %d  PAT %d  POT %d  BEAN %d" % [

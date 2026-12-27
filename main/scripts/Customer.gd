@@ -48,6 +48,7 @@ func _physics_process(delta: float) -> void:
 				Rating.add_review(1)
 				target_table.clear_customer()
 				leave()
+			FX.play_sheet_once(get_parent(), "impact_ring_ember", global_position + Vector2(0, -8))
 		State.EATING:
 			pass
 		State.LEAVING:
@@ -63,6 +64,7 @@ func start_eating() -> void:
 		if dlg != null:
 			dlg.show_dialogue([{"speaker": profile.display_name, "text": profile.story_line}])
 	mood_label.text = "󰋑"
+	FX.play_sheet_once(get_parent(), "heal_plus_ember", global_position + Vector2(0, -10))
 
 func leave() -> void:
 	state = State.LEAVING

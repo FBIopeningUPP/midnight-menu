@@ -24,10 +24,10 @@ func _on_day_ended(day: int) -> void:
 		"Orders: %d served / %d failed\n" % [OrderBus.completed_today, OrderBus.failed_today] +
 		"Top Dish: %s" % OrderBus.get_top_dish()
 	)
-	panel.visible = true
+	UIAnim.pop_in(panel)
 
 func _on_next_day_pressed() -> void:
-	panel.visible = false
+	UIAnim.pop_out(panel)
 	Economy.reset_daily_stats()
 	Inventory.process_spoilage()
 	OrderBus.reset_daily_stats()
