@@ -21,6 +21,7 @@ var _cat_buttons: Dictionary = {}
 @onready var place_btn: Button = $Drawer/VBox/TopRow/PlaceBtn
 @onready var move_btn: Button = $Drawer/VBox/TopRow/MoveBtn
 @onready var sell_btn: Button = $Drawer/VBox/TopRow/SellBtn
+@onready var floor_btn: Button = $Drawer/VBox/TopRow/FloorBtn
 @onready var item_row: HBoxContainer = $Drawer/VBox/Scroll/ItemRow
 
 func _ready() -> void:
@@ -38,6 +39,7 @@ func _ready() -> void:
 	place_btn.pressed.connect(func(): _bm._set_mode(_bm.Mode.PLACE))
 	move_btn.pressed.connect(func(): _bm._set_mode(_bm.Mode.MOVE))
 	sell_btn.pressed.connect(func(): _bm._set_mode(_bm.Mode.SELL))
+	floor_btn.pressed.connect(func(): _bm.cycle_floor_style())
 	
 	_build_category_tabs()
 	_on_atmosphere_changed(_bm.get_total_atmosphere())

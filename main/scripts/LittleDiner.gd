@@ -9,13 +9,14 @@ var _spawn_timer: float = 5
 
 func _ready() -> void:
 	GameClock.day_ended.connect(_on_day_ended)
+	GameClock.phase_changed.connect(_on_phase_music)
+	_on_phase_music("PREP")
 	if GameClock.day == 1:
 		Journal.add_entry("grandma_note", "Grandma's Note", "The diner is yours now. Keep the lights on in Bellweather.")
 		$DialogueBox.show_dialogue([
 			{ "speaker": "Grandma's Note", "text": "The diner is yours now. Keep the lights on." },
 			{ "speaker": "Grandma's Note", "text": "Buy some buns and patties, then open for the evening shift." }
 		])
-	AudioDirector.play_music(preload("res://assets/audio/music/03_paper_lanterns.ogg"))
 	var extras := RecipeCatalog.build_extras()
 	for stove in get_tree().get_nodes_in_group("stove"):
 		for r in extras:
@@ -30,6 +31,24 @@ func _ready() -> void:
 		for r in extras:
 			if not _has_recipe(bm.menu_recipes, r.id):
 				bm.menu_recipes.append(r)
+	var extra_regulars := CharacterCatalog.build_extras()
+	for c in extra_regulars:
+		var found := false
+		for existing in regulars:
+			if existing != null and existing.id == c.id:
+				found = true
+				break
+		if not found:
+			regulars.append(c)
+
+func _on_phase_music(new_phase: String) -> void:
+	if new_phase == "PREP":
+		AudioDirector.play_music_id("08_tea_time")
+	elif new_phase == "SERVICE":
+		AudioDirector.play_sfx_id("jingle-cafe-open", 0.0)
+		AudioDirector.play_music_id("03_paper_lanterns")
+	else:
+		AudioDirector.play_sfx_id("jingle-cafe-close", 0.0)
 
 func _on_day_ended(_day: int) -> void:
 	var wages: int = 0
@@ -61,6 +80,7 @@ func _try_spawn_customer() -> void:
 	if not regulars.is_empty() and randf() < 0.35:
 		customer.profile = regulars.pick_random()
 	add_child(customer)
+	AudioDirector.play_sfx_id("door-bell", 0.03)
 
 func _find_open_table() -> Node2D:
 	for child in get_tree().get_nodes_in_group("table"):

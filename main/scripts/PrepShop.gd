@@ -22,7 +22,7 @@ func _ready() -> void:
 	hire_waiter_btn.pressed.connect(func(): _hire(waiter_scene, 50, "Hired Waiter"))
 	hire_chef_btn.pressed.connect(func(): _hire(chef_scene, 60, "Hired Chef"))
 	upgrade_btn.pressed.connect(_on_upgrade_pressed)
-	upgrade_btn.visible = (Rating.restaurant_stage == 1)
+	_ready_upgrade_button()
 	panel.visible = false
 	_refresh_stock()
 
@@ -51,21 +51,36 @@ func _hire(scene: PackedScene, cost: int, reason: String) -> void:
 		staff.global_position = Vector2(120, 120)
 		get_parent().add_child(staff)
 
-func _on_upgrade_pressed() -> void:
-	if Rating.restaurant_stage >= 2:
-		return
-	if Economy.spend_money(300, "Upgraded to Growing Cafe"):
-		Rating.restaurant_stage = 2
-		var bm := get_parent().get_node_or_null("BuildManager")
-		if bm != null and bm.has_method("expand_room"):
-			bm.expand_room(Rect2i(0, 0, 26, 18))
+func _ready_upgrade_button() -> void:
+	if Rating.restaurant_stage == 1:
+		upgrade_btn.text = "Upgrade: Cafe ($300)"
+		upgrade_btn.visible = true
+	elif Rating.restaurant_stage == 2:
+		upgrade_btn.text = "Upgrade: Restaurant ($540)"
+		upgrade_btn.visible = true
+	else:
 		upgrade_btn.visible = false
-		var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
-		if dlg != null:
-			dlg.show_dialogue([
-				{"speaker": "Milestone!", "text": "your little diner is now the growing cafe"}
-			])
 
+func _on_upgrade_pressed() -> void:
+	var bm := get_parent().get_node_or_null("BuildManager")
+	var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
+	
+	if Rating.restaurant_stage == 1:
+		if Economy.spend_money(300, "Upgraded to Growing Cafe"):
+			Rating.restaurant_stage = 2
+			if bm != null and bm.has_method("expand_room"):
+				bm.expand_room(Rect2i(0, 0, 26, 18))
+			_ready_upgrade_button()
+			if dlg != null:
+				dlg.show_dialogue([{"speaker": "Milestone!", "text": "Your little diner is now the growing cafe new machines & room size unlcoedk"}])
+	elif Rating.restaurant_stage == 2:
+		if Economy.spend_money(650, "Upgraded to Popular Restaurant"):
+			Rating.restaurant_stage = 3
+			if bm != null and bm.has_method("expand_room"):
+				bm.expand_room(Rect2i(0, 0, 32, 22))
+			_ready_upgrade_button()
+			if dlg != null:
+				dlg.show_dialogue([{ "speaker": "Milestone!", "text": "Bellweather's talk of the town — welcome to The Popular Restaurant! Pro Range & Stage 3 gear unlocked." }])
 func toggle_shop() -> void:
 	if panel.visible:
 		UIAnim.pop_out(panel)

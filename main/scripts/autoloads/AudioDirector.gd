@@ -14,15 +14,6 @@ func _ready() -> void:
 		add_child(p)
 		_sfx_player.append(p)
 
-func play_music(stream: AudioStream, volume_db: float = -8) -> void:
-	if stream == null or _music_player.stream == stream:
-		return 
-	if stream is AudioStreamOggVorbis:
-		stream.loop = true
-	_music_player.stream = stream
-	_music_player.volume_db = volume_db
-	_music_player.play()
-
 func play_sfx(stream: AudioStream, pitch_jitter: float = 0.05) -> void:
 	if stream == null:
 		return 
@@ -32,3 +23,34 @@ func play_sfx(stream: AudioStream, pitch_jitter: float = 0.05) -> void:
 			p.pitch_scale = randf_range(1 - pitch_jitter, 1 + pitch_jitter)
 			p.play()
 			return
+
+const SFX_DIR := "res://assets/audio/sfx/cafe/"
+const MUSIC_DIR := "res://assets/audio/music/"
+
+var _cache: Dictionary = {}
+
+func play_sfx_id(id: String, pitch_jitter: float = 0.05) -> void:
+	var path := SFX_DIR + id + ".wav"
+	if not _cache.has(path):
+		if not ResourceLoader.exists(path):
+			return
+		_cache[path] = load(path)
+	play_sfx(_cache[path], pitch_jitter)
+
+func play_music_id(id: String, volume_db: float = -8.0) -> void:
+	var path := MUSIC_DIR + id + ".ogg"
+	if not _cache.has(path):
+		if not ResourceLoader.exists(path):
+			return
+		_cache[path] = load(path)
+	play_music(_cache[path], volume_db)
+
+func play_music(stream: AudioStream, volume_db: float = -8.0) -> void:
+	if stream == null:
+		return
+	if _music_player.stream == stream and _music_player.playing:
+		_music_player.volume_db = volume_db
+		return
+	_music_player.stream = stream
+	_music_player.volume_db = volume_db
+	_music_player.play()

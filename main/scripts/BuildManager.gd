@@ -102,7 +102,13 @@ func _process(delta: float) -> void:
 		_handle_click()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not build_mode or mode != Mode.PLACE:
+	if not build_mode:
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
+		cycle_floor_style()
+		get_viewport().set_input_as_handled()
+		return
+	if mode != Mode.PLACE:
 		return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -148,6 +154,20 @@ func expand_room(new_bounds: Rect2i) -> void:
 		floor_node.position = Vector2(room_bounds.position * CELL_SIZE)
 		floor_node.region_rect = Rect2(Vector2.ZERO, Vector2(room_bounds.size * CELL_SIZE))
 	_grid_overlay.queue_redraw()
+
+var floor_style_idx: int = 0
+const FLOOR_STYLES := [
+	Color(1.0, 1.0, 1.0),     # classic diner checker
+	Color(1.0, 0.9, 0.78),    # warm wood/cafe tint
+	Color(0.82, 0.9, 0.95),   # crisp pro kitchen slate
+	Color(0.95, 0.85, 0.9),   # cozy evening rose
+]
+
+func cycle_floor_style() -> void:
+	floor_style_idx = (floor_style_idx + 1) % FLOOR_STYLES.size()
+	var floor_node := get_parent().get_node_or_null("Floor") as Sprite2D
+	if floor_node != null:
+		floor_node.modulate = FLOOR_STYLES[floor_style_idx]
 
 func world_to_cell(world_pos: Vector2) -> Vector2i:
 	return Vector2i(floori(world_pos.x / CELL_SIZE), floori(world_pos.y / CELL_SIZE))
@@ -227,6 +247,7 @@ func _place_prop(prop: PropData, origin: Vector2i, flipped: bool, charge: bool) 
 	node.global_position = cell_to_world(origin, prop.footprint)
 	get_parent().add_child(node)
 	FX.play_once(get_parent(), "sparkle", node.global_position)
+	AudioDirector.play_sfx_id("cup-place", 0.05)
 	
 	var cells := _footprint_cells(origin, prop.footprint)
 	var entry := {
@@ -316,6 +337,7 @@ func _sell_entry(entry: Dictionary) -> void:
 	_placed.erase(entry)
 	entry["node"].queue_free()
 	FX.play_sheet_once(get_parent(), "dash_dust_mono", entry["node"].global_position)
+	AudioDirector.play_sfx_id("coins", 0.05)
 	
 	var refund := int(round(prop.cost * SELL_REFUND_RATE))
 	if refund > 0:

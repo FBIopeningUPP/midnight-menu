@@ -46,6 +46,7 @@ func _new_order() -> void:
 	wanted_recipe = menu_recipes.pick_random()
 	var order := OrderBus.place_order("customer_%d" % table_id, wanted_recipe.id, table_id)
 	current_order_id = order["id"]
+	AudioDirector.play_sfx_id("new-order", 0.04)
 	_update_label()
 
 func _serve_customer(quality: String = "good") -> void:
@@ -81,6 +82,8 @@ func _serve_customer(quality: String = "good") -> void:
 	Economy.add_money(total_pay, wanted_recipe.display_name)
 	Rating.add_review(stars)
 	order_label.text = "%d+$%d" % [tag, total_pay] if tip == 0 else "%s+$%s (+$%d tip)" % [tag, base_pay, tip]
+	AudioDirector.play_sfx_id("plate-place")
+	AudioDirector.play_sfx_id("customer-happy")
 	FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -8))
 	AudioDirector.play_sfx(preload("res://assets/audio/sfx/cafe/cash-register.wav"))
 	

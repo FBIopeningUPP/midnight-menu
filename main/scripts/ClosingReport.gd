@@ -24,6 +24,7 @@ func _on_day_ended(day: int) -> void:
 		"Orders: %d served / %d failed\n" % [OrderBus.completed_today, OrderBus.failed_today] +
 		"Top Dish: %s" % OrderBus.get_top_dish()
 	)
+	AudioDirector.play_sfx_id("jingle-day-earnings", 0.0)
 	UIAnim.pop_in(panel)
 
 func _on_next_day_pressed() -> void:

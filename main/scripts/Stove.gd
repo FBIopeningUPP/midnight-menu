@@ -38,6 +38,7 @@ func _process(delta: float) -> void:
 		if _timer >= cook_time:
 			state = State.READY
 			_timer = 0
+			AudioDirector.play_sfx_id("order-ready", 0.0)
 			_update_prompt()
 		cook_bar.visible = true
 		cook_bar.value = (_timer / current_recipe.cook_time) * 100
@@ -168,6 +169,7 @@ func try_grab() -> Recipe:
 	cook_bar.visible = false
 	cook_bar.modulate = Color.WHITE
 	if last_quality == "perfect":
+		AudioDirector.play_sfx_id("jingle-perfect-order", 0.0)
 		FX.play_sheet_once(get_parent(), "parry_flash_ember", global_position + Vector2(0, -10))
 	dish_cooked.emit(dish, last_quality)
 	_update_prompt()

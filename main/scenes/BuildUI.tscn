@@ -46,6 +46,10 @@ text = "Move (M)"
 layout_mode = 2
 text = "Sell (X)"
 
+[node name="FloorBtn" type="Button" parent="Drawer/VBox/TopRow" unique_id=912345701]
+layout_mode = 2
+text = "Floor"
+
 [node name="Scroll" type="ScrollContainer" parent="Drawer/VBox" unique_id=131215035]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2

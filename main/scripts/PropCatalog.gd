@@ -30,17 +30,33 @@ static func build_all(table_scene: PackedScene, stove_scene: PackedScene) -> Arr
 
 	
 	var bar_props := [
-		["coffee_pot_1", "Coffee Pot", PropData.Category.DRINKS, 35, "Coffe Pot Machine 1.png", 2, 1],
+		["coffee_pot_1", "Coffee Pot I", PropData.Category.DRINKS, 35, "Coffe Pot Machine 1.png", 2, 1],
 		["coffee_pot_2", "Coffee Pot II", PropData.Category.DRINKS, 40, "Coffe Pot Machine 2.png", 3, 1],
+		["coffee_pot_3", "Coffee Pot III", PropData.Category.DRINKS, 45, "Coffe Pot Machine 3.png", 3, 2],
+		["coffee_pot_4", "Coffee Pot IV", PropData.Category.DRINKS, 50, "Coffe Pot Machine 4.png", 4, 2],
 		["espresso_1", "Espresso I", PropData.Category.DRINKS, 75, "Espresso Machine 1.png", 4, 2],
 		["espresso_2", "Espresso II", PropData.Category.DRINKS, 90, "Espresso Machine 2.png", 5, 2],
-		["blender_1", "Blender", PropData.Category.DRINKS, 55, "Blender 1.png", 2, 2],
+		["espresso_3", "Espresso III", PropData.Category.DRINKS, 110, "Espresso Machine 3.png", 5, 3],
+		["espresso_4", "Espresso IV", PropData.Category.DRINKS, 125, "Espresso Machine 4.png", 6, 3],
+		["blender_1", "Blender I", PropData.Category.DRINKS, 55, "Blender 1.png", 2, 2],
+		["blender_2", "Blender II", PropData.Category.DRINKS, 65, "Blender 2.png", 3, 2],
+		["shaker", "Shaker", PropData.Category.DRINKS, 30, "Shaker.png", 2, 1],
 		["drink_1", "Cocktail Set", PropData.Category.DRINKS, 25, "Drink 1.png", 3, 1],
 		["drink_2", "Berry Drink", PropData.Category.DRINKS, 25, "Drink 2.png", 3, 2],
 		["drink_3", "Soda Set", PropData.Category.DRINKS, 20, "Drink 3.png", 2, 1],
+		["beer_1", "Draft Beer I", PropData.Category.DRINKS, 22, "Beer 1.png", 2, 2],
+		["beer_2", "Draft Beer II", PropData.Category.DRINKS, 22, "Beer 2.png", 2, 2],
+		["beer_3", "Amber Ale", PropData.Category.DRINKS, 26, "Beer 3.png", 3, 2],
+		["beer_4", "Midnight Brew", PropData.Category.DRINKS, 30, "Beer 4.png", 4, 3],
 		["cup_1", "Cafe Cup", PropData.Category.DECOR, 10, "Cup 1.png", 1, 1],
-		["glass_1", "Glassware", PropData.Category.DECOR, 15, "Glass 1.png", 2, 1],
+		["cup_2", "Tea Cup", PropData.Category.DECOR, 12, "Cup 2.png", 1, 1],
+		["glass_1", "Glassware I", PropData.Category.DECOR, 15, "Glass 1.png", 2, 1],
+		["glass_2", "Glassware II", PropData.Category.DECOR, 15, "Glass 2.png", 2, 1],
+		["glass_3", "Glassware III", PropData.Category.DECOR, 18, "Glass 3.png", 2, 2],
+		["glass_4", "Glassware IV", PropData.Category.DECOR, 20, "Glass 4.png", 3, 2],
 	]
+	for b in range(1, 7):
+		bar_props.append(["bottle_%d" % b, "Bar Bottle %d" % b, PropData.Category.DECOR, 18, "Liquor Bottle %d.png" % b, 2, 2])
 	for d in bar_props:
 		var path: String = BAR_DIR + d[4]
 		if ResourceLoader.exists(path):
@@ -51,6 +67,10 @@ static func build_all(table_scene: PackedScene, stove_scene: PackedScene) -> Arr
 		if ResourceLoader.exists(path):
 			list.append(_make("cute_face_%d" % i, "Cafe Item %d" % i, PropData.Category.DECOR,
 				25 + (i % 4) * 10, Vector2i(1, 1), load(path), null, 2 + (i % 3), 1 if i <= 10 else 2, false))
+	for extra in [["donuts_2", "Donut Box", "Dounuts2.png", 28, 3], ["donuts_3", "Pastry Tray", "Dounuts3.png", 32, 3], ["summer_drink", "Iced Drink", "SummerDrinks2.png", 24, 2], ["autumn_2", "Autumn Mug", "autumnItem2.png", 22, 3], ["autumn_10", "Autumn Decor", "autumnItem10.png", 26, 3]]:
+		var ep: String = CAFE_DIR + extra[2]
+		if ResourceLoader.exists(ep):
+			list.append(_make(extra[0], extra[1], PropData.Category.DECOR, extra[3], Vector2i(1, 1), load(ep), null, extra[4], 1, false))
 	
 	if ResourceLoader.exists(DINER_ATLAS):
 		var diner_tex: Texture2D = load(DINER_ATLAS)

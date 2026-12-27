@@ -45,6 +45,7 @@ func _physics_process(delta: float) -> void:
 				mood_label.text = "..."
 			if patience <= 0:
 				mood_label.text = "!"
+				AudioDirector.play_sfx_id("customer-unhappy", 0.04)
 				Rating.add_review(1)
 				target_table.clear_customer()
 				leave()

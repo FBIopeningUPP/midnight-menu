@@ -8,6 +8,7 @@ const DINER_SCENE := "res://scenes/LittleDiner.tscn"
 @onready var quit_btn: Button = $Center/Card/VBox/QuitBtn
 
 func _ready() -> void:
+	AudioDirector.play_music_id("07_star_chart")
 	continue_btn.disabled = not FileAccess.file_exists(SaveManager.SAVE_PATH)
 	
 	continue_btn.pressed.connect(_on_continue)
