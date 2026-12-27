@@ -10,6 +10,7 @@ var exit_pos: Vector2 = Vector2.ZERO
 var patience: float = 30
 var profile: CharacterProfile = null
 @onready var mood_label: Label = $MoodLabel
+@onready var patience_bar: ProgressBar = $PatienceBar
 
 func _ready() -> void:
 	if profile != null:
@@ -18,6 +19,7 @@ func _ready() -> void:
 	else:
 		sprite.modulate = Color.from_hsv(randf(), 0.35, 0.95)
 	patience = max_patience
+	patience_bar.visible = false
 
 func _physics_process(delta: float) -> void:
 	match state:
@@ -28,9 +30,11 @@ func _physics_process(delta: float) -> void:
 			if global_position.distance_to(target_table.global_position + Vector2(0, 14)) < 6:
 				state = State.WAITING
 				sprite.play("idle")
+				patience_bar.visible = true
 				target_table.seat_customer(self)
 		State.WAITING:
 			patience -= delta
+			patience_bar.value = (patience / max_patience) * 100.0
 			if patience <= 10:
 				mood_label.text = "..."
 			if patience <= 0:
@@ -47,6 +51,7 @@ func _physics_process(delta: float) -> void:
 
 func start_eating() -> void:
 	state = State.EATING
+	patience_bar.visible = false
 	if profile != null and profile.story_line != "":
 		var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
 		if dlg != null:
@@ -55,4 +60,5 @@ func start_eating() -> void:
 
 func leave() -> void:
 	state = State.LEAVING
+	patience_bar.visible = false
 	mood_label.text = ""

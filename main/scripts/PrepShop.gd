@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var buy_bun_btn: Button = $Panel/VBox/BuyBunBtn
 @onready var buy_patty_bun: Button = $Panel/VBox/BuyPattyBtn
 @onready var buy_potato_btn: Button = $Panel/VBox/BuyPotatoBtn
+@onready var buy_beans_btn: Button = $Panel/VBox/BuyBeansBtn
 @onready var upgrade_btn: Button = $Panel/VBox/UpgradeBtn
 @export var waiter_scene: PackedScene = preload("res://scenes/Waiter.tscn")
 @export var chef_scene: PackedScene = preload("res://scenes/Chef.tscn")
@@ -15,6 +16,7 @@ func _ready() -> void:
 	buy_bun_btn.pressed.connect(func(): _buy("bun", 2))
 	buy_patty_bun.pressed.connect(func(): _buy("patty", 4))
 	buy_potato_btn.pressed.connect(func(): _buy("potato", 2))
+	buy_beans_btn.pressed.connect(func(): _buy("coffee_beans", 3))
 	Inventory.stock_changed.connect(_on_stock_changed)
 	GameClock.phase_changed.connect(_on_phase_changed)
 	hire_waiter_btn.pressed.connect(func(): _hire(waiter_scene, 50, "Hired Waiter"))

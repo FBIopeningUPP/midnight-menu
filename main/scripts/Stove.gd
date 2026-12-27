@@ -16,12 +16,13 @@ var _player: Node2D = null
 
 @onready var prompt: Label = $PromptLabel
 @onready var interact_zone: Area2D = $InteractZone
-
+@onready var cook_bar: ProgressBar = $CookBar
 func _ready() -> void:
 	interact_zone.body_entered.connect(_on_body_entered)
 	interact_zone.body_exited.connect(_on_body_exited)
 	_update_prompt()
 	add_to_group("stove")
+	cook_bar.visible = false
 
 func _process(delta: float) -> void:
 	if current_recipe == null:
@@ -34,6 +35,8 @@ func _process(delta: float) -> void:
 			state = State.READY
 			_timer = 0
 			_update_prompt()
+		cook_bar.visible = true
+		cook_bar.value = (_timer / current_recipe.cook_time) * 100
 	elif state == State.READY:
 		_timer += delta
 		if _timer >= burn_time:

@@ -19,6 +19,14 @@ autoplay = "idle"
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_customer")
 
+[node name="PatienceBar" type="ProgressBar" parent="."]
+offset_left = -8.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = -13.0
+custom_minimum_size = Vector2(16, 3)
+show_percentage = false
+
 [node name="MoodLabel" type="Label" parent="."]
 theme_override_font_sizes/font_size = 8
 theme = ExtResource("9_theme")

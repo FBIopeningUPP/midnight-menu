@@ -11,6 +11,7 @@ var _player: Node2D = null
 var current_order_id: int = -1
 @onready var order_label: Label = $OrderLabel
 @onready var serve_zone: Area2D = $ServerZone
+@onready var dish_sprite: Sprite2D = $DishSprite
 
 func _ready() -> void:
 	serve_zone.body_entered.connect(_on_body_entered)
@@ -30,6 +31,7 @@ func seat_customer(customer: Node2D) -> void:
 	_new_order()
 
 func clear_customer() -> void:
+	dish_sprite.texture = null
 	current_customer = null
 	is_reserved = false
 	wanted_recipe = null
@@ -48,6 +50,7 @@ func _new_order() -> void:
 
 func _serve_customer() -> void:
 	if _player != null and _player.held_recipe == wanted_recipe: _player.drop_item()
+	dish_sprite.texture = wanted_recipe.sprite
 	_eating = true
 	if current_customer != null:
 		current_customer.start_eating()
