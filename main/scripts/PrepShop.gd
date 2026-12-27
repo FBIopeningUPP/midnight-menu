@@ -23,6 +23,7 @@ func _ready() -> void:
 	hire_chef_btn.pressed.connect(func(): _hire(chef_scene, 60, "Hired Chef"))
 	upgrade_btn.pressed.connect(_on_upgrade_pressed)
 	upgrade_btn.visible = (Rating.restaurant_stage == 1)
+	panel.visible = false
 	_refresh_stock()
 
 func _buy(id: String, cost: int) -> void:
@@ -33,9 +34,7 @@ func _on_stock_changed(id: String, cost: int) -> void:
 	_refresh_stock()
 
 func _on_phase_changed(new_phase: String) -> void:
-	if new_phase == "PREP":
-		UIAnim.pop_in(panel)
-	else:
+	if new_phase != "PREP" and panel.visible:
 		UIAnim.pop_out(panel)
 
 func _refresh_stock() -> void:
@@ -66,3 +65,9 @@ func _on_upgrade_pressed() -> void:
 			dlg.show_dialogue([
 				{"speaker": "Milestone!", "text": "your little diner is now the growing cafe"}
 			])
+
+func toggle_shop() -> void:
+	if panel.visible:
+		UIAnim.pop_out(panel)
+	else:
+		UIAnim.pop_in(panel)

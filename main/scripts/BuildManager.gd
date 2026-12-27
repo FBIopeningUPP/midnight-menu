@@ -41,9 +41,19 @@ func _ready() -> void:
 	_grid_overlay.draw.connect(_draw_grid)
 	add_child(_grid_overlay)
 	
+	var auto_props := PropCatalog.build_all(
+		preload("res://scenes/Table.tscn"),
+		preload("res://scenes/Stove.tscn")
+	)
+	for p in auto_props:
+		if _find_prop_by_id(p.id) == null:
+			catalog.append(p)
 	if not catalog.is_empty():
 		_update_ghost()
 	_register_existing_nodes()
+	if not SaveManager.pending_build.is_empty():
+		load_save_data(SaveManager.pending_build)
+		SaveManager.pending_build = []
 
 func _register_existing_nodes() -> void:
 	for group_name in ["table", "stove"]:

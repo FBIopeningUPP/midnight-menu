@@ -48,35 +48,46 @@ func _new_order() -> void:
 	current_order_id = order["id"]
 	_update_label()
 
-func _serve_customer() -> void:
-	if _player != null and _player.held_recipe == wanted_recipe: _player.drop_item()
+func _serve_customer(quality: String = "good") -> void:
+	if _player != null and _player.held_recipe == wanted_recipe:
+		quality = _player.held_quality
+		_player.drop_item()
+	
 	dish_sprite.texture = wanted_recipe.sprite
 	_eating = true
 	if current_customer != null:
 		current_customer.start_eating()
+	
+	var mult := 1
+	var stars := 4
+	var tag := ""
+	match quality:
+		"perfect":
+			mult = 1.3
+			stars = 5
+			tag = "PERFECT! "
+		"undercooked":
+			mult = 0.6
+			stars = 2.5
+			tag = "Raw... "
+	
 	var tip := 0
 	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
 	if bm != null and bm.has_method("get_total_atmosphere"):
 		tip = int(bm.get_total_atmosphere() / 3)
 	
-	var total_pay := wanted_recipe.price + tip
+	var base_pay := int(round(wanted_recipe.price * mult))
+	var total_pay := base_pay + tip
 	Economy.add_money(total_pay, wanted_recipe.display_name)
-	Rating.add_review(5)
-	order_label.text = "+$%d" % total_pay if tip == 0 else "+$%d (+$%d tip)" % [wanted_recipe.price, tip] 
+	Rating.add_review(stars)
+	order_label.text = "%d+$%d" % [tag, total_pay] if tip == 0 else "%s+$%s (+$%d tip)" % [tag, base_pay, tip]
 	FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -8))
-	
-	await get_tree().create_timer(3).timeout
-	if current_customer != null:
-		current_customer.leave()
-	clear_customer()
-	if current_order_id != -1:
-		OrderBus.set_order_status(current_order_id, "served")
-		current_order_id = -1
 	AudioDirector.play_sfx(preload("res://assets/audio/sfx/cafe/cash-register.wav"))
-
+	
 func serve_from_staff(staff: Node2D) -> void:
+	var q: String = staff.held_quality if "held_quality" in staff else "good"
 	staff.held_recipe = null
-	_serve_customer()
+	_serve_customer(q)
 
 func _update_label() -> void:
 	if _eating or wanted_recipe == null:

@@ -15,7 +15,7 @@ var _timer: float = 0
 var _player: Node2D = null
 var _fx_steam: AnimatedSprite2D
 var _fx_smoke: AnimatedSprite2D
-
+var last_quality: String = "good"
 @onready var prompt: Label = $PromptLabel
 @onready var interact_zone: Area2D = $InteractZone
 @onready var cook_bar: ProgressBar = $CookBar
@@ -47,7 +47,19 @@ func _process(delta: float) -> void:
 			state = State.BURNT
 			_timer = 0
 			_update_prompt()
-
+		if _timer < 1.8:
+			cook_bar.modulate = Color(1, 0.9, 0.3)
+			if _player != null:
+				prompt.text = "[E] PERFECT!"
+			else:
+				prompt.text = "PERFECT!"
+		else:
+			cook_bar.modulate = Color(0.9, 0.5, 0.3)
+			if _player != null:
+				prompt.text = "[E] Grab"
+			else:
+				prompt.text = "READY!"
+				
 func _unhandled_input(event: InputEvent) -> void:
 	if _player and event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
@@ -63,12 +75,12 @@ func _handle_interact() -> void:
 	match state:
 		State.IDLE:
 			try_cook(current_recipe)
-		State.READY:
+		State.COOKING, State.READY:
 			if _player.held_recipe != null:
 				return
 			var dish := try_grab()
 			if dish != null:
-				_player.pick_up(dish)
+				_player.pick_up(dish, last_quality)
 		State.BURNT:
 			state = State.IDLE
 			_timer = 0
@@ -141,11 +153,22 @@ func try_cook(recipe: Recipe) -> bool:
 	return true
 
 func try_grab() -> Recipe:
-	if state != State.READY or current_recipe == null:
+	if current_recipe == null:
 		return null
+	if state == State.COOKING and _timer >= current_recipe.cook_time * 0.5:
+		last_quality = "undercooked"
+	elif state == State.READY:
+		last_quality = "perfect" if _timer < 1.8 else "good"
+	else:
+		return null
+	
 	var dish := current_recipe
 	state = State.IDLE
 	_timer = 0
-	dish_cooked.emit(dish, "perfect")
+	cook_bar.visible = false
+	cook_bar.modulate = Color.WHITE
+	if last_quality == "perfect":
+		FX.play_sheet_once(get_parent(), "parry_flash_ember", global_position + Vector2(0, -10))
+	dish_cooked.emit(dish, last_quality)
 	_update_prompt()
 	return dish

@@ -4,6 +4,7 @@ enum State {IDLE, GOING_TO_STOVE, GOING_TO_TABLE}
 
 var state: State = State.IDLE
 var held_recipe: Recipe = null
+var held_quality: String = "good"
 var target_stove: Node2D = null
 var target_table: Node2D = null
 
@@ -30,6 +31,7 @@ func _physics_process(_delta: float) -> void:
 			move_toward_pos(target_stove.global_position + Vector2(0, 14))
 			if global_position.distance_to(target_stove.global_position + Vector2(0, 14)) < 10:
 				held_recipe = target_stove.try_grab()
+				held_quality = target_stove.last_quality
 				_update_held_ui()
 				state = State.GOING_TO_TABLE if held_recipe != null else State.IDLE
 		State.GOING_TO_TABLE:

@@ -4,6 +4,9 @@ extends CanvasLayer
 @onready var time_label: Label = %TimeLabel
 @onready var rating_label: Label = %RatingLabel
 @onready var shift_button: Button = %ShiftButton
+@onready var build_button: Button = $TopBar/Row/BuildButton
+@onready var save_button: Button = $TopBar/Row/SaveButton
+@onready var shop_button: Button = $TopBar/Row/ShopButton
 
 const PHASE_NAMES := ["PREP", "SERVICE", "CLOSED"]
 
@@ -18,6 +21,15 @@ func _ready() -> void:
 	rating_label.text = "%.1f STARS" % Rating.stars
 	_on_time_updated(GameClock.day, GameClock.hour, GameClock.minute)
 	_on_phase_changed(PHASE_NAMES[GameClock.phase])
+	
+	build_button.pressed.connect(_on_build_button_pressed)
+	save_button.pressed.connect(_on_save_button_pressed)
+	shop_button.pressed.connect(_on_shop_button_pressed)
+	
+	UIAnim.attach_bounce(shift_button)
+	UIAnim.attach_bounce(build_button)
+	UIAnim.attach_bounce(save_button)
+	UIAnim.attach_bounce(shop_button)
 
 func _on_money_changed(new_balance: int, _delta: int) -> void:
 	money_label.text = "$%d" % new_balance
@@ -48,3 +60,21 @@ func _on_shift_button_pressed() -> void:
 		GameClock.start_service()
 	elif GameClock.phase == GameClock.Phase.SERVICE:
 		GameClock.close_restaurant()
+
+func _on_build_button_pressed() -> void:
+	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
+	if bm != null and bm.has_method("set_build_mode"):
+		bm.set_build_mode(not bm.build_mode)
+
+func _on_save_button_pressed() -> void:
+	SaveManager.save_game()
+	save_button.text = "Saved!"
+	save_button.disabled = true
+	await get_tree().create_timer(1.2).timeout
+	save_button.text = "Save"
+	save_button.disabled = false
+
+func _on_shop_button_pressed() -> void:
+	var shop := get_tree().current_scene.get_node_or_null("PrepShop")
+	if shop != null and shop.has_method("toggle_shop"):
+		shop.toggle_shop()

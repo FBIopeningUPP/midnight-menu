@@ -4,7 +4,7 @@ const SAVE_PATH := "user://midnight_menu_save.json"
 const SAVE_VERSION := 1
 signal game_saved
 signal game_loaded
-
+var pending_build: Array = []
 func save_game() -> void:
 	var build_data: Array = []
 	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
@@ -44,9 +44,11 @@ func load_game() -> bool:
 	Rating.restaurant_stage = int(data.get("restaurant_stage", 1))
 	Inventory.stock = _restore_stock(data.get("stock", {}))
 	
+	pending_build = data.get("build", [])
 	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
 	if bm != null:
-		bm.load_save_data(data.get("build", []))
+		bm.load_save_data(pending_build)
+		pending_build = []
 	
 	game_loaded.emit()
 	return true
