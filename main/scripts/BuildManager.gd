@@ -12,7 +12,7 @@ const SELL_REFUND_RATE: float = 0.7
 
 @export var catalog: Array[PropData] = []
 @export var menu_recipes: Array[Recipe] = []
-@export var room_bounds: Rect2i = Rect2i(-10, -7, 20, 14)
+@export var room_bounds: Rect2i = Rect2i(0, 0, 20, 15)
 
 var build_mode: bool = false
 var mode: Mode = Mode.PLACE
@@ -43,6 +43,28 @@ func _ready() -> void:
 	
 	if not catalog.is_empty():
 		_update_ghost()
+	_register_existing_nodes()
+
+func _register_existing_nodes() -> void:
+	for group_name in ["table", "stove"]:
+		for node in get_tree().get_nodes_in_group(group_name):
+			if node is Node2D and node.get_parent() == get_parent():
+				var cell := world_to_cell(node.global_position)
+				var prop_id := "diner_table" if group_name == "table" else "diner_stove"
+				var prop := _find_prop_by_id(prop_id)
+				if prop == null:
+					continue
+				var cells := _footprint_cells(cell, prop.footprint)
+				var entry := {
+					"node": node,
+					"prop": prop,
+					"origin": cell,
+					"cells": cells,
+					"flip_h": false,
+				}
+				_placed.append(entry)
+				for c in cells:
+					_occupied[c] = entry
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_build"):
@@ -109,6 +131,14 @@ func get_total_atmosphere() -> int:
 		total += p.atmosphere
 	return total
 
+func expand_room(new_bounds: Rect2i) -> void:
+	room_bounds = new_bounds
+	var floor_node := get_parent().get_node_or_null("Floor") as Sprite2D
+	if floor_node != null:
+		floor_node.position = Vector2(room_bounds.position * CELL_SIZE)
+		floor_node.region_rect = Rect2(Vector2.ZERO, Vector2(room_bounds.size * CELL_SIZE))
+	_grid_overlay.queue_redraw()
+
 func world_to_cell(world_pos: Vector2) -> Vector2i:
 	return Vector2i(floori(world_pos.x / CELL_SIZE), floori(world_pos.y / CELL_SIZE))
 
@@ -159,10 +189,10 @@ func _footprint_cells(origin: Vector2i, footprint: Vector2i) -> Array[Vector2i]:
 			cells.append(Vector2i(origin.x + x, origin.y + y))
 	return cells
 
-func _can_place(prop: PropData, origin: Vector2i, check_chost: bool) -> bool:
-	if prop.unlock_stage > Rating.restraunt_stage:
+func _can_place(prop: PropData, origin: Vector2i, check_cost: bool) -> bool:
+	if prop.unlock_stage > Rating.restaurant_stage:
 		return false
-	if check_chost and Economy.money < prop.cost:
+	if check_cost and Economy.money < prop.cost:
 		return false
 	
 	var door := get_parent().get_node_or_null("DoorSpawn")
@@ -186,6 +216,7 @@ func _place_prop(prop: PropData, origin: Vector2i, flipped: bool, charge: bool) 
 	var node := _spawn_prop_node(prop, flipped)
 	node.global_position = cell_to_world(origin, prop.footprint)
 	get_parent().add_child(node)
+	FX.play_once(get_parent(), "sparkle", node.global_position)
 	
 	var cells := _footprint_cells(origin, prop.footprint)
 	var entry := {
@@ -201,12 +232,12 @@ func _place_prop(prop: PropData, origin: Vector2i, flipped: bool, charge: bool) 
 	atmosphere_changed.emit(get_total_atmosphere())
 	return node
 
-func _spawn_prop_mode(prop: PropData, flipped: bool) -> Node2D:
+func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 	var node: Node2D
 	if prop.scene != null:
 		node = prop.scene.instantiate()
 		if "menu_recipes" in node:
-			node.menu_recipes == menu_recipes
+			node.menu_recipes = menu_recipes
 		if "recipes" in node:
 			node.recipes = menu_recipes
 	else:
@@ -274,10 +305,11 @@ func _sell_entry(entry: Dictionary) -> void:
 		_occupied.erase(c)
 	_placed.erase(entry)
 	entry["node"].queue_free()
+	FX.play_once(get_parent(), "burnt_smoke", entry["node"].global_position)
 	
 	var refund := int(round(prop.cost * SELL_REFUND_RATE))
 	if refund > 0:
-		Economy.add_money(refund, "Sold" + prop.display_name)
+		Economy.add_money(refund, "Sold " + prop.display_name)
 	atmosphere_changed.emit(get_total_atmosphere())
 
 func _update_ghost() -> void:

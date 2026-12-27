@@ -54,9 +54,17 @@ func _serve_customer() -> void:
 	_eating = true
 	if current_customer != null:
 		current_customer.start_eating()
-	Economy.add_money(wanted_recipe.price, wanted_recipe.display_name)
+	var tip := 0
+	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
+	if bm != null and bm.has_method("get_total_atmosphere"):
+		tip = int(bm.get_total_atmosphere() / 3)
+	
+	var total_pay := wanted_recipe.price + tip
+	Economy.add_money(total_pay, wanted_recipe.display_name)
 	Rating.add_review(5)
-	order_label.text = "+$%d" % wanted_recipe.price
+	order_label.text = "+$%d" % total_pay if tip == 0 else "+$%d (+$%d tip)" % [wanted_recipe.price, tip] 
+	FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -8))
+	
 	await get_tree().create_timer(3).timeout
 	if current_customer != null:
 		current_customer.leave()

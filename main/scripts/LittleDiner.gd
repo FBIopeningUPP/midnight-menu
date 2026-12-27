@@ -19,9 +19,9 @@ func _ready() -> void:
 func _on_day_ended(_day: int) -> void:
 	var wages: int = 0
 	for child in get_children():
-		if child.name.begins_with("Waiter"):
+		if child.is_in_group("waiter"):
 			wages += 15
-		elif child.name.begins_with("Chef"):
+		elif child.is_in_group("chef"):
 			wages += 20
 	if wages > 0:
 		Economy.spend_money(wages, "Staff Wages")
@@ -48,8 +48,7 @@ func _try_spawn_customer() -> void:
 	add_child(customer)
 
 func _find_open_table() -> Node2D:
-	for child in get_children():
-		if child.has_method("seat_customer"):
-			if not child.is_reserved and child.current_customer == null:
-				return child
+	for child in get_tree().get_nodes_in_group("table"):
+		if not child.is_reserved and child.current_customer == null:
+			return child
 	return null

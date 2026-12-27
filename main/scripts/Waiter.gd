@@ -11,6 +11,7 @@ var target_table: Node2D = null
 @onready var held_sprite: Sprite2D = $HeldSprite
 
 func _ready() -> void:
+	add_to_group("waiter")
 	sprite.modulate = Color(0.7, 0.85, 1)
 	_update_held_ui()
 

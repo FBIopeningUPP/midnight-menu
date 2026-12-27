@@ -11,8 +11,6 @@
 [ext_resource type="Script" uid="uid://cy6js3wtrrlkm" path="res://scripts/LittleDiner.gd" id="8_room"]
 [ext_resource type="PackedScene" uid="uid://cjuvuxtbj1s1n" path="res://scenes/PrepShop.tscn" id="9_shop"]
 [ext_resource type="Resource" path="res://resources/recipes/fries.tres" id="10_fries"]
-[ext_resource type="PackedScene" uid="uid://cnajhj3yca2s" path="res://scenes/Waiter.tscn" id="11_waiter"]
-[ext_resource type="PackedScene" uid="uid://qa52ugvsarqf" path="res://scenes/Chef.tscn" id="12_chef"]
 [ext_resource type="PackedScene" uid="uid://biplasj00jvob" path="res://scenes/DoorTrigger.tscn" id="13_door"]
 [ext_resource type="PackedScene" uid="uid://da655iuhg20oo" path="res://scenes/DialogueBox.tscn" id="14_dialogue"]
 [ext_resource type="Script" uid="uid://8nj6s2osn26c" path="res://scripts/BuildManager.gd" id="15_build"]
@@ -20,6 +18,10 @@
 [ext_resource type="Script" uid="uid://ba6yongpldei4" path="res://scripts/resources/CharacterProfile.gd" id="17_profile"]
 [ext_resource type="Resource" path="res://resources/characters/old_bill.tres" id="18_bill"]
 [ext_resource type="Resource" path="res://resources/recipes/midnight_latte.tres" id="19_latte"]
+[ext_resource type="Script" uid="uid://dj7d34b80br01" path="res://scripts/resources/PropData.gd" id="20_propdata"]
+[ext_resource type="Resource" path="res://resources/props/diner_table.tres" id="21_table_prop"]
+[ext_resource type="Resource" path="res://resources/props/diner_stove.tres" id="22_stove_prop"]
+[ext_resource type="PackedScene" path="res://scenes/BuildUI.tscn" id="23_buildui"]
 
 [node name="LittleDiner" type="Node2D" unique_id=1553978655]
 script = ExtResource("8_room")
@@ -48,12 +50,6 @@ position = Vector2(208, 168)
 table_id = 2
 menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
 
-[node name="Waiter" parent="." unique_id=1768533256 instance=ExtResource("11_waiter")]
-position = Vector2(176, 200)
-
-[node name="Chef" parent="." unique_id=1520893744 instance=ExtResource("12_chef")]
-position = Vector2(184, 72)
-
 [node name="Player" parent="." unique_id=526247655 instance=ExtResource("1_player")]
 position = Vector2(160, 190)
 
@@ -76,6 +72,8 @@ target_scene = "res://scenes/DowntownStreet.tscn"
 
 [node name="BuildManager" type="Node2D" parent="." unique_id=1601768792]
 script = ExtResource("15_build")
-catalog = null
-menu_recipes = null
-room_bounds = null
+catalog = Array[ExtResource("20_propdata")]([ExtResource("21_table_prop"), ExtResource("22_stove_prop")])
+menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
+room_bounds = Rect2i(0, 0, 20, 15)
+
+[node name="BuildUI" parent="." instance=ExtResource("23_buildui")]

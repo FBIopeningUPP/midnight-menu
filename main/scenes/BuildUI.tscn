@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b3tb64f2n8swf"]
+
+[ext_resource type="Script" uid="uid://b6a3826fuj5sc" path="res://scripts/BuildUI.gd" id="1_buildui"]
+
+[node name="BuildUI" type="CanvasLayer" unique_id=1146163404]
+script = ExtResource("1_buildui")
+
+[node name="Drawer" type="PanelContainer" parent="." unique_id=837671606]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -140.0
+offset_right = -16.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="Drawer" unique_id=1683437119]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Drawer/VBox" unique_id=139674195]
+layout_mode = 2
+
+[node name="CategoryTabs" type="HBoxContainer" parent="Drawer/VBox/TopRow" unique_id=741327467]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="Drawer/VBox/TopRow" unique_id=867150911]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AtmoLabel" type="Label" parent="Drawer/VBox/TopRow" unique_id=1355762310]
+layout_mode = 2
+text = "Atmo: 0"
+
+[node name="PlaceBtn" type="Button" parent="Drawer/VBox/TopRow" unique_id=978843595]
+layout_mode = 2
+text = "Place"
+
+[node name="MoveBtn" type="Button" parent="Drawer/VBox/TopRow" unique_id=1921798256]
+layout_mode = 2
+text = "Move (M)"
+
+[node name="SellBtn" type="Button" parent="Drawer/VBox/TopRow" unique_id=728658649]
+layout_mode = 2
+text = "Sell (X)"
+
+[node name="Scroll" type="ScrollContainer" parent="Drawer/VBox" unique_id=131215035]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="ItemRow" type="HBoxContainer" parent="Drawer/VBox/Scroll" unique_id=954490201]
+layout_mode = 2
+
+[node name="HintLabel" type="Label" parent="Drawer/VBox" unique_id=1351260867]
+layout_mode = 2
+text = "B Close | R Flip | Scroll/Tab Cycle | Right-Click Cancel"
+horizontal_alignment = 1

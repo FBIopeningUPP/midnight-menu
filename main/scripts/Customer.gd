@@ -20,6 +20,12 @@ func _ready() -> void:
 		sprite.modulate = Color.from_hsv(randf(), 0.35, 0.95)
 	patience = max_patience
 	patience_bar.visible = false
+	
+	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
+	if bm != null and bm.has_method("get_total_atmosphere"):
+		var bonus: float = minf(bm.get_total_atmosphere() * 1.5, 30)
+		patience += bonus
+		max_patience = patience
 
 func _physics_process(delta: float) -> void:
 	match state:

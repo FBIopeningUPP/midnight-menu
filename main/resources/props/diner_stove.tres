@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" uid="uid://dj7d34b80br01" path="res://scripts/resources/PropData.gd" id="1_prop"]
+[ext_resource type="Texture2D" uid="uid://btevy4mfc311r" path="res://assets/sprites/food/slopbot_cooking/tiles/stove.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://865jadycqgyr" path="res://scenes/Stove.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_prop")
+id = "diner_stove"
+display_name = "Diner Stove"
+category = 1
+cost = 60
+footprint = Vector2i(1, 1)
+texture = ExtResource("2_tex")
+scene = ExtResource("3_scene")
+atmosphere = 1

@@ -7,6 +7,7 @@ var target_stove: Node2D = null
 var target_recipe: Recipe = null
 
 func _ready() -> void:
+	add_to_group("chef")
 	sprite.modulate = Color(1, 0.95, 0.85)
 
 func _physics_process(_delta: float) -> void:

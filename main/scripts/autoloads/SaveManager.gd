@@ -2,18 +2,23 @@ extends Node
 
 const SAVE_PATH := "user://midnight_menu_save.json"
 const SAVE_VERSION := 1
-
 signal game_saved
 signal game_loaded
 
 func save_game() -> void:
+	var build_data: Array = []
+	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
+	if bm != null:
+		build_data = bm.get_save_data()
 	var data := {
 		"version": SAVE_VERSION,
 		"day": GameClock.day,
 		"money": Economy.money,
 		"stars": Rating.stars,
 		"reputation": Rating.reputation,
-		"stock": Inventory.stock
+		"restaurant_stage": Rating.restaurant_stage,
+		"stock": Inventory.stock,
+		"build": build_data,
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -36,10 +41,21 @@ func load_game() -> bool:
 	Economy.money = int(data.get("money", 250))
 	Rating.stars = float(data.get("stars", 2.5))
 	Rating.reputation = int(data.get("reputation", 0))
+	Rating.restaurant_stage = int(data.get("restaurant_stage", 1))
 	Inventory.stock = _restore_stock(data.get("stock", {}))
+	
+	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
+	if bm != null:
+		bm.load_save_data(data.get("build", []))
 	
 	game_loaded.emit()
 	return true
+
+func _get_build_manager() -> Node:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return null
+	return scene.get_node_or_null("BuildManager")
 
 func _restore_stock(raw: Variant) -> Dictionary:
 	var restored := {}

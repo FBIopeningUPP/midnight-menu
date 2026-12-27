@@ -13,6 +13,8 @@ var current_recipe: Recipe:
 var state: State = State.IDLE
 var _timer: float = 0
 var _player: Node2D = null
+var _fx_steam: AnimatedSprite2D
+var _fx_smoke: AnimatedSprite2D
 
 @onready var prompt: Label = $PromptLabel
 @onready var interact_zone: Area2D = $InteractZone
@@ -23,6 +25,8 @@ func _ready() -> void:
 	_update_prompt()
 	add_to_group("stove")
 	cook_bar.visible = false
+	_fx_steam = FX.create_loop(self, "steam", Vector2(0, -10))
+	_fx_smoke = FX.create_loop(self, "burnt_smoke", Vector2(0, -10))
 
 func _process(delta: float) -> void:
 	if current_recipe == null:
@@ -93,6 +97,10 @@ func _update_prompt() -> void:
 				prompt.text = "[E] Grab"
 		State.BURNT:
 			prompt.text = "[E] Clear Burnt" if near else "BURNT!"
+	if _fx_steam != null:
+		_fx_steam.visible = (state == State.COOKING or state == State.READY)
+	if _fx_smoke != null:
+		_fx_smoke.visible = (state == State.BURNT)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

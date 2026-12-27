@@ -22,7 +22,7 @@ func _ready() -> void:
 	hire_waiter_btn.pressed.connect(func(): _hire(waiter_scene, 50, "Hired Waiter"))
 	hire_chef_btn.pressed.connect(func(): _hire(chef_scene, 60, "Hired Chef"))
 	upgrade_btn.pressed.connect(_on_upgrade_pressed)
-	upgrade_btn.visible = (Rating.restraunt_stage == 1)
+	upgrade_btn.visible = (Rating.restaurant_stage == 1)
 	_refresh_stock()
 
 func _buy(id: String, cost: int) -> void:
@@ -36,10 +36,11 @@ func _on_phase_changed(new_phase: String) -> void:
 	panel.visible = (new_phase == "PREP")
 
 func _refresh_stock() -> void:
-	stock_label.text = "BUN %d  PATTY %d  POT %d" % [
+	stock_label.text = "BUN %d  PAT %d  POT %d  BEAN %d" % [
 		Inventory.get_amount("bun"),
 		Inventory.get_amount("patty"),
 		Inventory.get_amount("potato"),
+		Inventory.get_amount("coffee_beans"),
 	]
 
 func _hire(scene: PackedScene, cost: int, reason: String) -> void:
@@ -49,10 +50,13 @@ func _hire(scene: PackedScene, cost: int, reason: String) -> void:
 		get_parent().add_child(staff)
 
 func _on_upgrade_pressed() -> void:
-	if Rating.restraunt_stage >= 12:
+	if Rating.restaurant_stage >= 2:
 		return
-	if Economy.spend_money(300, "Upgrade to growing afe"):
-		Rating.restraunt_stage = 2
+	if Economy.spend_money(300, "Upgraded to Growing Cafe"):
+		Rating.restaurant_stage = 2
+		var bm := get_parent().get_node_or_null("BuildManager")
+		if bm != null and bm.has_method("expand_room"):
+			bm.expand_room(Rect2i(0, 0, 26, 18))
 		upgrade_btn.visible = false
 		var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
 		if dlg != null:
