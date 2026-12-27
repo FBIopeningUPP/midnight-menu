@@ -21,10 +21,9 @@ func _ready() -> void:
 	patience = max_patience
 	patience_bar.visible = false
 	
-	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
-	if bm != null and bm.has_method("get_total_atmosphere"):
-		var bonus: float = minf(bm.get_total_atmosphere() * 1.5, 30)
-		patience += bonus
+	var bm := BuildManager.instance
+	if bm:
+		patience += minf(bm.get_total_atmosphere() * 1.5, 30)
 		max_patience = patience
 
 func _physics_process(delta: float) -> void:

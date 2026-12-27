@@ -1,6 +1,8 @@
 class_name BuildManager
 extends Node2D
 
+static var instance: BuildManager
+
 signal build_mode_changed(active: bool)
 signal mode_changed(new_mode: String)
 signal selected_prop_changed(prop: PropData)
@@ -10,7 +12,7 @@ enum Mode {PLACE, MOVE, SELL}
 
 const CELL_SIZE: int = 16
 const SELL_REFUND_RATE: float = 0.7
-
+const BASE_PERFECT_WINDOW := 1.8
 @export var catalog: Array[PropData] = []
 @export var menu_recipes: Array[Recipe] = []
 @export var room_bounds: Rect2i = Rect2i(0, 0, 20, 15)
@@ -31,6 +33,7 @@ var _ghost: Sprite2D
 var _grid_overlay: Node2D
 
 func _ready() -> void:
+	instance = self
 	_ghost = Sprite2D.new()
 	_ghost.visible = false
 	_ghost.z_index = 20
@@ -468,3 +471,7 @@ func _default_cafe_props() -> void:
 		p.atmosphere = d[5]
 		p.unlock_stage = d[6]
 		catalog.append(p)
+
+func _exit_tree() -> void:
+	if instance == self:
+		instance = null

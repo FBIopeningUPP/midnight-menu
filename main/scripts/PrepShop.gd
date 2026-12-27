@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+const CAFE_UPGRADE_COST := 300
+const RESTAURANT_UPGRADE_COST := 650
+
 @onready var panel: PanelContainer = $Panel
 @onready var stock_label: Label = $Panel/VBox/StockLabel
 @onready var buy_bun_btn: Button = $Panel/VBox/BuyBunBtn
@@ -30,7 +33,7 @@ func _buy(id: String, cost: int) -> void:
 	if Economy.spend_money(cost, "Bought " + id):
 		Inventory.add_ingredient(id, 1)
 
-func _on_stock_changed(id: String, cost: int) -> void:
+func _on_stock_changed(_id: String, _amount: int) -> void:
 	_refresh_stock()
 
 func _on_phase_changed(new_phase: String) -> void:
@@ -53,30 +56,30 @@ func _hire(scene: PackedScene, cost: int, reason: String) -> void:
 
 func _ready_upgrade_button() -> void:
 	if Rating.restaurant_stage == 1:
-		upgrade_btn.text = "Upgrade: Cafe ($300)"
+		upgrade_btn.text = "Upgrade: Cafe ($%d)" % CAFE_UPGRADE_COST
 		upgrade_btn.visible = true
 	elif Rating.restaurant_stage == 2:
-		upgrade_btn.text = "Upgrade: Restaurant ($650)"
+		upgrade_btn.text = "Upgrade: Restaurant ($%d)" % RESTAURANT_UPGRADE_COST
 		upgrade_btn.visible = true
 	else:
 		upgrade_btn.visible = false
 
 func _on_upgrade_pressed() -> void:
-	var bm := get_parent().get_node_or_null("BuildManager")
+	var bm: BuildManager = BuildManager.instance
 	var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
 	
 	if Rating.restaurant_stage == 1:
-		if Economy.spend_money(300, "Upgraded to Growing Cafe"):
+		if Economy.spend_money(CAFE_UPGRADE_COST, "Upgraded to Growing Cafe"):
 			Rating.restaurant_stage = 2
-			if bm != null and bm.has_method("expand_room"):
+			if bm:
 				bm.expand_room(Rect2i(0, 0, 26, 18))
 			_ready_upgrade_button()
 			if dlg != null:
 				dlg.show_dialogue([{"speaker": "Milestone!", "text": "Your little diner is now the growing cafe! New machines and a bigger room are unlocked."}])
 	elif Rating.restaurant_stage == 2:
-		if Economy.spend_money(650, "Upgraded to Popular Restaurant"):
+		if Economy.spend_money(RESTAURANT_UPGRADE_COST, "Upgraded to Popular Restaurant"):
 			Rating.restaurant_stage = 3
-			if bm != null and bm.has_method("expand_room"):
+			if bm:
 				bm.expand_room(Rect2i(0, 0, 32, 22))
 			_ready_upgrade_button()
 			if dlg != null:

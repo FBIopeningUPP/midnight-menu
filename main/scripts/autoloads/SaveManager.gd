@@ -7,8 +7,8 @@ signal game_loaded
 var pending_build: Array = []
 func save_game() -> void:
 	var build_data: Array = []
-	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
-	if bm != null:
+	var bm := _get_build_manager()
+	if bm:
 		build_data = bm.get_save_data()
 	var data := {
 		"version": SAVE_VERSION,
@@ -54,8 +54,8 @@ func load_game() -> bool:
 	Journal.entries.assign(data.get("journal", []))
 	
 	pending_build = data.get("build", [])
-	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
-	if bm != null:
+	var bm := _get_build_manager()
+	if bm:
 		bm.load_save_data(pending_build)
 		pending_build = []
 	
@@ -63,10 +63,7 @@ func load_game() -> bool:
 	return true
 
 func _get_build_manager() -> Node:
-	var scene := get_tree().current_scene
-	if scene == null:
-		return null
-	return scene.get_node_or_null("BuildManager")
+	return BuildManager.instance
 
 func _restore_stock(raw: Variant) -> Dictionary:
 	var restored := {}

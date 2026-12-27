@@ -176,7 +176,7 @@ func try_grab() -> Recipe:
 	return dish
 
 func _get_bonuses() -> Dictionary:
-	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
-	if bm != null and bm.has_method("get_kitchen_bonuses"):
+	var bm := BuildManager.instance
+	if bm:
 		return bm.get_kitchen_bonuses()
-	return {"speed_mult": 1, "perfect_window": 1.9, "value_mult": 1}
+	return {"speed_mult": 1, "perfect_window": BuildManager.BASE_PERFECT_WINDOW, "value_mult": 1}

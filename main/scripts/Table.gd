@@ -74,12 +74,10 @@ func _serve_customer(quality: String = "good") -> void:
 	
 	var tip := 0
 	var value_mult := 1
-	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
-	if bm != null:
-		if bm.has_method("get_total_atmosphere"):
-			tip = int(bm.get_total_atmosphere() / 3)
-		if bm.has_method("get_kitchen_bonuses"):
-			value_mult = bm.get_kitchen_bonuses()["value_mult"]
+	var bm := BuildManager.instance
+	if bm:
+		tip = int(bm.get_total_atmosphere() / 3)
+		value_mult = bm.get_kitchen_bonuses()["value_mult"]
 	
 	var base_pay := int(round(wanted_recipe.price * mult * value_mult))
 	var total_pay := base_pay + tip

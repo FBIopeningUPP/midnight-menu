@@ -1,5 +1,8 @@
 extends Node2D
 
+const WAITER_WAGE := 15
+const CHEF_WAGE := 20
+
 @export var customer_scene: PackedScene = preload("res://scenes/Customer.tscn")
 @export var spawn_interval: float = 5
 @export var regulars: Array[CharacterProfile] = []
@@ -54,9 +57,9 @@ func _on_day_ended(_day: int) -> void:
 	var wages: int = 0
 	for child in get_children():
 		if child.is_in_group("waiter"):
-			wages += 15
+			wages += WAITER_WAGE
 		elif child.is_in_group("chef"):
-			wages += 20
+			wages += CHEF_WAGE
 	if wages > 0:
 		Economy.spend_money(wages, "Staff Wages")
 

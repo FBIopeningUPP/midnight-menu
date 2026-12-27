@@ -64,11 +64,6 @@ func _on_shift_button_pressed() -> void:
 	elif GameClock.phase == GameClock.Phase.SERVICE:
 		GameClock.close_restaurant()
 
-func _on_build_button_pressed() -> void:
-	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
-	if bm != null and bm.has_method("set_build_mode"):
-		bm.set_build_mode(not bm.build_mode)
-
 func _on_save_button_pressed() -> void:
 	SaveManager.save_game()
 	save_button.text = "Saved!"
@@ -77,12 +72,17 @@ func _on_save_button_pressed() -> void:
 	save_button.text = "Save"
 	save_button.disabled = false
 
+func _on_build_button_pressed() -> void:
+	var bm: BuildManager = BuildManager.instance
+	if bm:
+		bm.set_build_mode(not bm.build_mode)
+
 func _on_shop_button_pressed() -> void:
 	var shop := get_tree().current_scene.get_node_or_null("PrepShop")
-	if shop != null and shop.has_method("toggle_shop"):
+	if shop:
 		shop.toggle_shop()
 
 func _on_journal_button_pressed() -> void:
-	var j := get_tree().current_scene.get_node_or_null("JournalUI")
-	if j != null and j.has_method("toggle_journal"):
-		j.toggle_journal()
+	var journal := get_tree().current_scene.get_node_or_null("JournalUI")
+	if journal:
+		journal.toggle_journal()

@@ -17,5 +17,4 @@ func _process(delta: float) -> void:
 		var was_open: bool = door.get_meta("is_open", false)
 		if is_near != was_open:
 			door.set_meta("is_open", is_near)
-			if street_map.has_method("set_door"):
-				street_map.set_door(door, is_near)
+			street_map.set_door(door, is_near)
