@@ -31,24 +31,24 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if current_recipe == null:
 		return
-	var cook_time := maxf(current_recipe.cook_time, 0.1)
 	if state == State.COOKING:
 		_timer += delta
-		prompt.text = "%d%%" % int((_timer / cook_time) * 100)
-		if _timer >= cook_time:
+		var effective_time := maxf(current_recipe.cook_time * _get_bonuses()["speed_mult"], 0.1)
+		prompt.text = "%d%%" % int((_timer / effective_time) * 100)
+		if _timer >= effective_time:
 			state = State.READY
 			_timer = 0
 			AudioDirector.play_sfx_id("order-ready", 0.0)
 			_update_prompt()
 		cook_bar.visible = true
-		cook_bar.value = (_timer / current_recipe.cook_time) * 100
+		cook_bar.value = (_timer / effective_time) * 100
 	elif state == State.READY:
 		_timer += delta
 		if _timer >= burn_time:
 			state = State.BURNT
 			_timer = 0
 			_update_prompt()
-		if _timer < 1.8:
+		if _timer < _get_bonuses()["perfect_window"]:
 			cook_bar.modulate = Color(1, 0.9, 0.3)
 			if _player != null:
 				prompt.text = "[E] PERFECT!"
@@ -159,7 +159,7 @@ func try_grab() -> Recipe:
 	if state == State.COOKING and _timer >= current_recipe.cook_time * 0.5:
 		last_quality = "undercooked"
 	elif state == State.READY:
-		last_quality = "perfect" if _timer < 1.8 else "good"
+		last_quality = "perfect" if _timer < _get_bonuses()["perfect_window"] else "good"
 	else:
 		return null
 	
@@ -174,3 +174,9 @@ func try_grab() -> Recipe:
 	dish_cooked.emit(dish, last_quality)
 	_update_prompt()
 	return dish
+
+func _get_bonuses() -> Dictionary:
+	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
+	if bm != null and bm.has_method("get_kitchen_bonuses"):
+		return bm.get_kitchen_bonuses()
+	return {"speed_mult": 1, "perfect_window": 1.9, "value_mult": 1}

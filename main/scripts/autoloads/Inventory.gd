@@ -44,3 +44,6 @@ func process_spoilage() -> void:
 			item["freshness"] = 0
 			item_spoiled.emit(id, lost)
 			stock_changed.emit(id, 0)
+
+func stock_clear() -> void:
+	stock.clear()

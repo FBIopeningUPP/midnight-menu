@@ -56,7 +56,7 @@ func _ready_upgrade_button() -> void:
 		upgrade_btn.text = "Upgrade: Cafe ($300)"
 		upgrade_btn.visible = true
 	elif Rating.restaurant_stage == 2:
-		upgrade_btn.text = "Upgrade: Restaurant ($540)"
+		upgrade_btn.text = "Upgrade: Restaurant ($650)"
 		upgrade_btn.visible = true
 	else:
 		upgrade_btn.visible = false
@@ -72,7 +72,7 @@ func _on_upgrade_pressed() -> void:
 				bm.expand_room(Rect2i(0, 0, 26, 18))
 			_ready_upgrade_button()
 			if dlg != null:
-				dlg.show_dialogue([{"speaker": "Milestone!", "text": "Your little diner is now the growing cafe new machines & room size unlcoedk"}])
+				dlg.show_dialogue([{"speaker": "Milestone!", "text": "Your little diner is now the growing cafe! New machines and a bigger room are unlocked."}])
 	elif Rating.restaurant_stage == 2:
 		if Economy.spend_money(650, "Upgraded to Popular Restaurant"):
 			Rating.restaurant_stage = 3

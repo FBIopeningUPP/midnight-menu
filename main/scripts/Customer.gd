@@ -47,9 +47,10 @@ func _physics_process(delta: float) -> void:
 				mood_label.text = "!"
 				AudioDirector.play_sfx_id("customer-unhappy", 0.04)
 				Rating.add_review(1)
-				target_table.clear_customer()
+				FX.play_sheet_once(get_parent(), "impact_ring_ember", global_position + Vector2(0, -8))
+				if target_table != null:
+					target_table.fail_order()
 				leave()
-			FX.play_sheet_once(get_parent(), "impact_ring_ember", global_position + Vector2(0, -8))
 		State.EATING:
 			pass
 		State.LEAVING:

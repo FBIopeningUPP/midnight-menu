@@ -73,11 +73,15 @@ func _serve_customer(quality: String = "good") -> void:
 			tag = "Raw... "
 	
 	var tip := 0
+	var value_mult := 1
 	var bm := get_tree().current_scene.get_node_or_null("BuildManager")
-	if bm != null and bm.has_method("get_total_atmosphere"):
-		tip = int(bm.get_total_atmosphere() / 3)
+	if bm != null:
+		if bm.has_method("get_total_atmosphere"):
+			tip = int(bm.get_total_atmosphere() / 3)
+		if bm.has_method("get_kitchen_bonuses"):
+			value_mult = bm.get_kitchen_bonuses()["value_mult"]
 	
-	var base_pay := int(round(wanted_recipe.price * mult))
+	var base_pay := int(round(wanted_recipe.price * mult * value_mult))
 	var total_pay := base_pay + tip
 	Economy.add_money(total_pay, wanted_recipe.display_name)
 	Rating.add_review(stars)
@@ -86,6 +90,13 @@ func _serve_customer(quality: String = "good") -> void:
 	AudioDirector.play_sfx_id("customer-happy")
 	FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -8))
 	AudioDirector.play_sfx(preload("res://assets/audio/sfx/cafe/cash-register.wav"))
+	if current_order_id != -1:
+		OrderBus.set_order_status(current_order_id, "served", stars)
+		current_order_id = -1
+	await get_tree().create_timer(3).timeout
+	if current_customer != null:
+		current_customer.leave()
+	clear_customer()
 	
 func serve_from_staff(staff: Node2D) -> void:
 	var q: String = staff.held_quality if "held_quality" in staff else "good"

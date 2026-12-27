@@ -13,6 +13,9 @@ func save_game() -> void:
 	var data := {
 		"version": SAVE_VERSION,
 		"day": GameClock.day,
+		"hour": GameClock.hour,
+		"minute": GameClock.minute,
+		"phase": int(GameClock.phase),
 		"money": Economy.money,
 		"stars": Rating.stars,
 		"reputation": Rating.reputation,
@@ -39,6 +42,10 @@ func load_game() -> bool:
 		return false
 	var data: Dictionary = _migrate(parsed)
 	GameClock.day = int(data.get("day", 1))
+	GameClock.hour = int(data.get("hour", 8))
+	GameClock.minute = int(data.get("minute", 0))
+	GameClock.phase = int(data.get("phase", 0)) as GameClock.Phase
+	GameClock.time_updated.emit(GameClock.day, GameClock.hour, GameClock.minute)
 	Economy.money = int(data.get("money", 250))
 	Rating.stars = float(data.get("stars", 2.5))
 	Rating.reputation = int(data.get("reputation", 0))

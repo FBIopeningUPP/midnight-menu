@@ -6,7 +6,10 @@ uid="uid://c6mlad031eo4g"
 
 [deps]
 
+files=["res://content_manifest.type.translation", "res://content_manifest.used.translation", "res://content_manifest.intended.translation", "res://content_manifest.wave.translation", "res://content_manifest.status.translation"]
+
 source_file="res://content_manifest.csv"
+dest_files=["res://content_manifest.type.translation", "res://content_manifest.used.translation", "res://content_manifest.intended.translation", "res://content_manifest.wave.translation", "res://content_manifest.status.translation"]
 
 [params]
 

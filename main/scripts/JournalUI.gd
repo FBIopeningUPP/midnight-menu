@@ -22,7 +22,7 @@ func _rebuild() -> void:
 		child.queue_free()
 	if Journal.entries.is_empty():
 		var empty := Label.new()
-		empty.text = "No clues yet. Server regulars to hear their stores"
+		empty.text = "No clues yet. Serve regulars to hear their stories."
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		entries_list.add_child(empty)
 		return

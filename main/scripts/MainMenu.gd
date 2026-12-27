@@ -33,7 +33,11 @@ func _on_new_game() -> void:
 	Economy.reset_daily_stats()
 	Rating.stars = 2.5
 	Rating.reputation = 0
+	Rating.reviews_count = 0
 	Rating.restaurant_stage = 1
 	Inventory.stock_clear()
 	OrderBus.reset_daily_stats()
+	Journal.clear_all()
+	SaveManager.pending_build = []
+	GameClock._timer = 0
 	get_tree().change_scene_to_file(DINER_SCENE)

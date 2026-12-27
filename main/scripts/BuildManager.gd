@@ -1,3 +1,4 @@
+class_name BuildManager
 extends Node2D
 
 signal build_mode_changed(active: bool)
@@ -146,6 +147,25 @@ func get_total_atmosphere() -> int:
 		var p: PropData = entry["prop"]
 		total += p.atmosphere
 	return total
+
+func get_kitchen_bonuses() -> Dictionary:
+	var speed_bonus := 0
+	var perfect_bonus := 0
+	var has_pro_range := false
+	
+	for entry in _placed:
+		var id: String = entry["prop"].id
+		if id.begins_with("espresso_") or id.begins_with("coffee_pot_"):
+			speed_bonus += 0.10
+		elif id == "cutting_board":
+			perfect_bonus += 0.8
+		elif id == "pro_range":
+			has_pro_range = true
+	return {
+		"speed_mult": 1.0 - minf(speed_bonus, 0.40),
+		"perfect_window": 1.8 + minf(perfect_bonus, 2.4),
+		"value_mult": 1.2 if has_pro_range else 1.0,
+	}
 
 func expand_room(new_bounds: Rect2i) -> void:
 	room_bounds = new_bounds

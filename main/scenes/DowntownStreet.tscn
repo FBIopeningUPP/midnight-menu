@@ -7,8 +7,10 @@
 [ext_resource type="Script" uid="uid://di67myx6755qi" path="res://scripts/DayNightTint.gd" id="16_daynight"]
 [ext_resource type="PackedScene" path="res://scenes/SupplierNPC.tscn" id="5_supplier"]
 [ext_resource type="PackedScene" path="res://scenes/RainFX.tscn" id="6_rainfx"]
+[ext_resource type="Script" path="res://scripts/DowntownStreet.gd" id="7_street"]
 
 [node name="DowntownStreet" type="Node2D" unique_id=1438236660]
+script = ExtResource("7_street")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 script = ExtResource("16_daynight")
@@ -28,6 +30,27 @@ position = Vector2(128, 164)
 
 [node name="SupplierNPC" parent="." instance=ExtResource("5_supplier")]
 position = Vector2(216, 164)
+
+[node name="ButcherNPC" parent="." instance=ExtResource("5_supplier")]
+position = Vector2(72, 164)
+supplier_name = "Butcher"
+ingredient_id = "patty"
+bulk_amount = 5
+bulk_cost = 14
+
+[node name="ProduceNPC" parent="." instance=ExtResource("5_supplier")]
+position = Vector2(280, 164)
+supplier_name = "Produce"
+ingredient_id = "potato"
+bulk_amount = 5
+bulk_cost = 7
+
+[node name="RoasterNPC" parent="." instance=ExtResource("5_supplier")]
+position = Vector2(336, 164)
+supplier_name = "Roaster"
+ingredient_id = "coffee_beans"
+bulk_amount = 5
+bulk_cost = 10
 
 [node name="RainFX" parent="." instance=ExtResource("6_rainfx")]
 position = Vector2(240, -15)

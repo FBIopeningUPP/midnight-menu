@@ -10,7 +10,7 @@ var _spawn_timer: float = 5
 func _ready() -> void:
 	GameClock.day_ended.connect(_on_day_ended)
 	GameClock.phase_changed.connect(_on_phase_music)
-	_on_phase_music("PREP")
+	_on_phase_music(["PREP", "SERVICE", "CLOSED"][GameClock.phase])
 	if GameClock.day == 1:
 		Journal.add_entry("grandma_note", "Grandma's Note", "The diner is yours now. Keep the lights on in Bellweather.")
 		$DialogueBox.show_dialogue([
