@@ -6,3 +6,4 @@ extends Resource
 @export var outfit_color: Color = Color.WHITE
 @export var favorite_recipe_id: String = ""
 @export_multiline var story_line: String = ""
+@export var portrait: Texture2D = null

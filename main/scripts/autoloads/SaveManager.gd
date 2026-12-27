@@ -19,6 +19,7 @@ func save_game() -> void:
 		"restaurant_stage": Rating.restaurant_stage,
 		"stock": Inventory.stock,
 		"build": build_data,
+		"journal": Journal.entries,
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -43,6 +44,7 @@ func load_game() -> bool:
 	Rating.reputation = int(data.get("reputation", 0))
 	Rating.restaurant_stage = int(data.get("restaurant_stage", 1))
 	Inventory.stock = _restore_stock(data.get("stock", {}))
+	Journal.entries.assign(data.get("journal", []))
 	
 	pending_build = data.get("build", [])
 	var bm := get_tree().current_scene.get_node_or_null("BuildManager")

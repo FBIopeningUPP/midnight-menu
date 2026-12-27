@@ -1,0 +1,41 @@
+extends CanvasLayer
+
+@onready var panel: PanelContainer = $Panel
+@onready var close_btn: Button = $Panel/VBox/Header/CloseBtn
+@onready var entries_list: VBoxContainer = $Panel/VBox/Scroll/EntriesList
+
+func _ready() -> void:
+	panel.visible = false
+	close_btn.pressed.connect(func(): UIAnim.pop_out(panel))
+	Journal.entry_added.connect(func(_e): if panel.visible : _rebuild())
+	UIAnim.attach_bounce(close_btn)
+	
+func toggle_journal() -> void:
+	if panel.visible:
+		UIAnim.pop_out(panel)
+	else:
+		_rebuild()
+		UIAnim.pop_in(panel)
+
+func _rebuild() -> void:
+	for child in entries_list.get_children():
+		child.queue_free()
+	if Journal.entries.is_empty():
+		var empty := Label.new()
+		empty.text = "No clues yet. Server regulars to hear their stores"
+		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		entries_list.add_child(empty)
+		return
+	for e in Journal.entries:
+		var title := Label.new()
+		title.text = "Day %d — %s" % [e.get("day", 1), e.get("title", "???")]
+		title.modulate = Color(1, 0.85, 0.5)
+		entries_list.add_child(title)
+		
+		var body := Label.new()
+		body.text = e.get("text", "")
+		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		entries_list.add_child(body)
+		
+		var sep := HSeparator.new()
+		entries_list.add_child(sep)

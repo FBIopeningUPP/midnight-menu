@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterProfile" format=3 uid="uid://nyql0ry7dckp"]
+
+[ext_resource type="Script" uid="uid://ba6yongpldei4" path="res://scripts/resources/CharacterProfile.gd" id="1_profile"]
+[ext_resource type="Texture2D" uid="uid://bwyqhfwxuxews" path="res://assets/sprites/characters/portraits/Pixelart Study - Expression Sheet - Profile - 32x32.png" id="2_portrait"]
+
+[sub_resource type="AtlasTexture" id="portrait_atlas"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_profile")
+id = "mina"
+display_name = "Mina"
+outfit_color = Color(0.788235, 0.482353, 0.517647, 1)
+favorite_recipe_id = "midnight_latte"
+story_line = "I still keep the ticket stub from that night in my desk. The platform clock stopped at 11:45."
+portrait = SubResource("portrait_atlas")

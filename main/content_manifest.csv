@@ -1,0 +1,17 @@
+id,type,used_path,intended_asset,wave,status
+diner_interior,tileset,res://assets/sprites/environments/diner_50s/50sdiner_set_withshadow.png,50s Diner Interior,A,final
+pro_kitchen,tileset,res://assets/sprites/environments/professional_kitchen/professional_kitchen_withshadows.png,Professional Kitchen,A,final
+downtown_street,map,res://assets/sprites/environments/downtown_streets/maps/downtown.json,Downtown Commercial Street,A,final
+dishes_core,sprites,res://assets/sprites/food/ghostpixxells_dishes/,Plated Dishes 1-56,A,final
+cafe_props,sprites,res://assets/sprites/food/cute_cafe_32x32/,Cafe Decor Props,A,final
+bar_items,sprites,res://assets/sprites/food/bar_and_cafe_items/,Espresso & Bar Machines,A,final
+ui_font,font,res://assets/fonts/Silkscreen-Regular.ttf,Pixel UI Font,A,final
+cooking_fx,vfx,res://assets/sprites/food/slopbot_cooking/anim/,Cooking Steam & Smoke FX,A,final
+reaction_fx,vfx,res://assets/sprites/vfx/tiny_pixel_fx/sheets_32px/,Reaction Pixel FX,A,final
+char_anims_wave1,character,res://assets/sprites/characters/eris_character_template/16x16/,5 Body Archetypes + Carry/Eat Anims,Wave 1,placeholder
+portraits_wave2,portrait,res://assets/sprites/characters/portraits/,30-40 Custom Character Busts,Wave 2,placeholder
+interiors_stage4_5,tileset,,Grand Restaurant & Rooftop Kit,Wave 3,missing
+districts_4_6,map,,Riverside / Industrial / Wealthy Hill Kits,Wave 4,missing
+old_station,map,,Old Bellweather Railway Station,Wave 5,missing
+recipes_57_150,sprites,,Expanded Dish Sprites (57-150),Wave 6,missing
+ambience_audio,audio,,Crowd Murmur / Rain Bed / Footsteps,Wave 7,missing

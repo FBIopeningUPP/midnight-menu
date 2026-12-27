@@ -10,11 +10,26 @@ var _spawn_timer: float = 5
 func _ready() -> void:
 	GameClock.day_ended.connect(_on_day_ended)
 	if GameClock.day == 1:
+		Journal.add_entry("grandma_note", "Grandma's Note", "The diner is yours now. Keep the lights on in Bellweather.")
 		$DialogueBox.show_dialogue([
 			{ "speaker": "Grandma's Note", "text": "The diner is yours now. Keep the lights on." },
 			{ "speaker": "Grandma's Note", "text": "Buy some buns and patties, then open for the evening shift." }
 		])
 	AudioDirector.play_music(preload("res://assets/audio/music/03_paper_lanterns.ogg"))
+	var extras := RecipeCatalog.build_extras()
+	for stove in get_tree().get_nodes_in_group("stove"):
+		for r in extras:
+			if not _has_recipe(stove.recipes, r.id):
+				stove.recipes.append(r)
+	for table in get_tree().get_nodes_in_group("table"):
+		for r in extras:
+			if not _has_recipe(table.menu_recipes, r.id):
+				table.menu_recipes.append(r)
+	var bm := get_node_or_null("BuildManager")
+	if bm != null:
+		for r in extras:
+			if not _has_recipe(bm.menu_recipes, r.id):
+				bm.menu_recipes.append(r)
 
 func _on_day_ended(_day: int) -> void:
 	var wages: int = 0
@@ -52,3 +67,9 @@ func _find_open_table() -> Node2D:
 		if not child.is_reserved and child.current_customer == null:
 			return child
 	return null
+
+func _has_recipe(arr: Array, id: String) -> bool:
+	for r in arr:
+		if r != null and r.id == id:
+			return true
+	return false

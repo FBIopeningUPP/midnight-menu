@@ -2,42 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cnahx115rr04k" path="res://scripts/PrepShop.gd" id="1_shop"]
 
-[sub_resource type="StyleBoxFlat" id="compact_normal"]
-content_margin_left = 3.0
-content_margin_top = 0.0
-content_margin_right = 3.0
-content_margin_bottom = 1.0
-bg_color = Color(0.14, 0.13, 0.18, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.38, 0.34, 0.46, 1)
-
-[sub_resource type="StyleBoxFlat" id="compact_hover"]
-content_margin_left = 3.0
-content_margin_top = 0.0
-content_margin_right = 3.0
-content_margin_bottom = 1.0
-bg_color = Color(0.22, 0.2, 0.28, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.62, 0.55, 0.78, 1)
-
-[sub_resource type="StyleBoxFlat" id="compact_pressed"]
-content_margin_left = 3.0
-content_margin_top = 0.0
-content_margin_right = 3.0
-content_margin_bottom = 1.0
-bg_color = Color(0.1, 0.09, 0.13, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.75, 0.66, 0.95, 1)
-
 [node name="PrepShop" type="CanvasLayer" unique_id=1312660328]
 script = ExtResource("1_shop")
 
@@ -59,64 +23,36 @@ layout_mode = 2
 text = "Stock"
 
 [node name="BuyBunBtn" type="Button" parent="Panel/VBox" unique_id=1275001484]
-theme_override_styles/focus = SubResource("compact_hover")
-theme_override_styles/hover = SubResource("compact_hover")
-theme_override_styles/normal = SubResource("compact_normal")
-theme_override_styles/pressed = SubResource("compact_pressed")
 unique_name_in_owner = true
 layout_mode = 2
 text = "Buy Bun ($2)"
 
 [node name="BuyPattyBtn" type="Button" parent="Panel/VBox" unique_id=1343681357]
-theme_override_styles/focus = SubResource("compact_hover")
-theme_override_styles/hover = SubResource("compact_hover")
-theme_override_styles/normal = SubResource("compact_normal")
-theme_override_styles/pressed = SubResource("compact_pressed")
 unique_name_in_owner = true
 layout_mode = 2
 text = "Buy Patty ($4)"
 
 [node name="BuyPotatoBtn" type="Button" parent="Panel/VBox" unique_id=1987436512]
-theme_override_styles/focus = SubResource("compact_hover")
-theme_override_styles/hover = SubResource("compact_hover")
-theme_override_styles/normal = SubResource("compact_normal")
-theme_override_styles/pressed = SubResource("compact_pressed")
 unique_name_in_owner = true
 layout_mode = 2
 text = "Buy Potato ($2)"
 
 [node name="BuyBeansBtn" type="Button" parent="Panel/VBox"]
-theme_override_styles/focus = SubResource("compact_hover")
-theme_override_styles/hover = SubResource("compact_hover")
-theme_override_styles/normal = SubResource("compact_normal")
-theme_override_styles/pressed = SubResource("compact_pressed")
 unique_name_in_owner = true
 layout_mode = 2
 text = "Buy Coffee Beans ($3)"
 
 [node name="HireWaiterBtn" type="Button" parent="Panel/VBox" unique_id=1205946121]
-theme_override_styles/focus = SubResource("compact_hover")
-theme_override_styles/hover = SubResource("compact_hover")
-theme_override_styles/normal = SubResource("compact_normal")
-theme_override_styles/pressed = SubResource("compact_pressed")
 unique_name_in_owner = true
 layout_mode = 2
 text = "Hire Waiter ($50)"
 
 [node name="HireChefBtn" type="Button" parent="Panel/VBox" unique_id=1205946122]
-theme_override_styles/focus = SubResource("compact_hover")
-theme_override_styles/hover = SubResource("compact_hover")
-theme_override_styles/normal = SubResource("compact_normal")
-theme_override_styles/pressed = SubResource("compact_pressed")
 unique_name_in_owner = true
 layout_mode = 2
 text = "Hire Chef ($60)"
 
 [node name="UpgradeBtn" type="Button" parent="Panel/VBox"]
-theme_override_styles/focus = SubResource("compact_hover")
-theme_override_styles/hover = SubResource("compact_hover")
-theme_override_styles/normal = SubResource("compact_normal")
-theme_override_styles/pressed = SubResource("compact_pressed")
 unique_name_in_owner = true
 layout_mode = 2
 text = "Upgrade to Cafe ($300)"

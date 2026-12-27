@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://nvaqmxwqgncb" path="res://assets/sprites/environments/downtown_streets/godot/streets_loader.gd" id="4_map"]
 [ext_resource type="Script" uid="uid://di67myx6755qi" path="res://scripts/DayNightTint.gd" id="16_daynight"]
 [ext_resource type="PackedScene" path="res://scenes/SupplierNPC.tscn" id="5_supplier"]
+[ext_resource type="PackedScene" path="res://scenes/RainFX.tscn" id="6_rainfx"]
 
 [node name="DowntownStreet" type="Node2D" unique_id=1438236660]
 
@@ -27,3 +28,6 @@ position = Vector2(128, 164)
 
 [node name="SupplierNPC" parent="." instance=ExtResource("5_supplier")]
 position = Vector2(216, 164)
+
+[node name="RainFX" parent="." instance=ExtResource("6_rainfx")]
+position = Vector2(240, -15)

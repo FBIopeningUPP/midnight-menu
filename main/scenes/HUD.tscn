@@ -57,3 +57,8 @@ text = "Save"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Shop"
+
+[node name="JournalButton" type="Button" parent="TopBar/Row" unique_id=912345604]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Journal"

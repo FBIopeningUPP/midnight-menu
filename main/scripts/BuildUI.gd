@@ -73,7 +73,7 @@ func _rebuild_items() -> void:
 		var is_selected: bool = (i == _bm.selected_idx and _bm.mode == _bm.Mode.PLACE)
 		
 		var card := Button.new()
-		card.custom_minimum_size = Vector2(96, 70)
+		card.custom_minimum_size = Vector2(60, 52)
 		card.disabled = locked
 		card.toggle_mode = true
 		card.button_pressed = is_selected
@@ -87,7 +87,7 @@ func _rebuild_items() -> void:
 		
 		var icon := TextureRect.new()
 		icon.texture = prop.texture 
-		icon.custom_minimum_size = Vector2(28, 28)
+		icon.custom_minimum_size = Vector2(20, 20)
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -98,7 +98,7 @@ func _rebuild_items() -> void:
 		var name_lbl := Label.new()
 		name_lbl.text = prop.display_name
 		name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_lbl.add_theme_font_size_override("font_size", 10)
+		name_lbl.add_theme_font_size_override("font_size", 8)
 		name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(name_lbl)
 		
@@ -107,10 +107,10 @@ func _rebuild_items() -> void:
 			info_lbl.text = "Stage %d" % prop.unlock_stage
 			info_lbl.modulate = Color(0.8, 0.6, 0.6)
 		else:
-			info_lbl.text = "$%d +%d Atmo" % [prop.cost, prop.atmosphere]
+			info_lbl.text = "$%d  +%d" % [prop.cost, prop.atmosphere]
 			info_lbl.modulate = Color(0.7, 1, 0.7) if can_afford else Color(1, 0.5, 0.6)
 		info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		info_lbl.add_theme_font_size_override("font_size", 9)
+		info_lbl.add_theme_font_size_override("font_size", 8)
 		info_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(info_lbl)
 		

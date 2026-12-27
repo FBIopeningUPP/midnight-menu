@@ -17,15 +17,29 @@
 [ext_resource type="Script" uid="uid://di67myx6755qi" path="res://scripts/DayNightTint.gd" id="16_daynight"]
 [ext_resource type="Script" uid="uid://ba6yongpldei4" path="res://scripts/resources/CharacterProfile.gd" id="17_profile"]
 [ext_resource type="Resource" path="res://resources/characters/old_bill.tres" id="18_bill"]
+[ext_resource type="Resource" path="res://resources/characters/mina.tres" id="24_mina"]
 [ext_resource type="Resource" path="res://resources/recipes/midnight_latte.tres" id="19_latte"]
 [ext_resource type="Script" uid="uid://dj7d34b80br01" path="res://scripts/resources/PropData.gd" id="20_propdata"]
 [ext_resource type="Resource" path="res://resources/props/diner_table.tres" id="21_table_prop"]
 [ext_resource type="Resource" path="res://resources/props/diner_stove.tres" id="22_stove_prop"]
 [ext_resource type="PackedScene" path="res://scenes/BuildUI.tscn" id="23_buildui"]
+[ext_resource type="PackedScene" path="res://scenes/JournalUI.tscn" id="25_journalui"]
+
+[sub_resource type="Gradient" id="light_gradient"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_texture"]
+gradient = SubResource("light_gradient")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="LittleDiner" type="Node2D" unique_id=1553978655]
 script = ExtResource("8_room")
-regulars = Array[ExtResource("17_profile")]([ExtResource("18_bill")])
+regulars = Array[ExtResource("17_profile")]([ExtResource("18_bill"), ExtResource("24_mina")])
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=918731832]
 script = ExtResource("16_daynight")
@@ -41,14 +55,32 @@ region_rect = Rect2(0, 0, 320, 240)
 position = Vector2(216, 88)
 recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
 
+[node name="Light" type="PointLight2D" parent="Stove"]
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.65
+texture = SubResource("light_texture")
+texture_scale = 2.0
+
 [node name="Table" parent="." unique_id=1441920147 instance=ExtResource("4_table")]
 position = Vector2(96, 168)
 menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
+
+[node name="Light" type="PointLight2D" parent="Table"]
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.65
+texture = SubResource("light_texture")
+texture_scale = 2.0
 
 [node name="Table2" parent="." unique_id=1336519287 instance=ExtResource("4_table")]
 position = Vector2(208, 168)
 table_id = 2
 menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
+
+[node name="Light" type="PointLight2D" parent="Table2"]
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.65
+texture = SubResource("light_texture")
+texture_scale = 2.0
 
 [node name="Player" parent="." unique_id=526247655 instance=ExtResource("1_player")]
 position = Vector2(160, 190)
@@ -77,3 +109,5 @@ menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResour
 room_bounds = Rect2i(0, 0, 20, 15)
 
 [node name="BuildUI" parent="." instance=ExtResource("23_buildui")]
+
+[node name="JournalUI" parent="." instance=ExtResource("25_journalui")]
