@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/RainFX.tscn" id="6_rainfx"]
 [ext_resource type="Script" path="res://scripts/DowntownStreet.gd" id="7_street"]
 [ext_resource type="PackedScene" path="res://scenes/PauseMenu.tscn" id="8_pausemenu"]
+[ext_resource type="Script" path="res://scripts/TrafficSpawner.gd" id="9_traffic"]
+[ext_resource type="Script" path="res://scripts/StreetWalkers.gd" id="10_walkers"]
 
 [sub_resource type="RectangleShape2D" id="bounds_top_shape"]
 size = Vector2(560, 16)
@@ -21,6 +23,21 @@ size = Vector2(16, 352)
 
 [sub_resource type="RectangleShape2D" id="bounds_right_shape"]
 size = Vector2(16, 352)
+
+[sub_resource type="RectangleShape2D" id="corner_right_grass_shape"]
+size = Vector2(32, 48)
+
+[sub_resource type="Gradient" id="street_light_gradient"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="street_light_texture"]
+gradient = SubResource("street_light_gradient")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="DowntownStreet" type="Node2D" unique_id=1438236660]
 y_sort_enabled = true
@@ -35,12 +52,20 @@ script = ExtResource("4_map")
 map_json = "res://assets/sprites/environments/downtown_streets/maps/downtown.json"
 
 [node name="DoorTrigger" parent="." unique_id=1673430119 instance=ExtResource("2_door")]
-position = Vector2(128, 160)
+position = Vector2(128, 134)
 target_scene = "res://scenes/LittleDiner.tscn"
 door_label = "DINER"
 
+[node name="Traffic" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("9_traffic")
+
+[node name="StreetWalkers" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("10_walkers")
+
 [node name="Player" parent="." unique_id=2009931366 instance=ExtResource("1_player")]
-position = Vector2(128, 182)
+position = Vector2(128, 150)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 enabled = true
@@ -56,29 +81,29 @@ limit_left = 0
 limit_top = 0
 limit_right = 544
 limit_bottom = 352
-zoom = Vector2(1.25, 1.25)
+zoom = Vector2(1, 1)
 
 [node name="Hud" parent="." unique_id=1902874945 instance=ExtResource("3_hud")]
 
 [node name="SupplierNPC" parent="." instance=ExtResource("5_supplier")]
-position = Vector2(216, 164)
+position = Vector2(208, 148)
 
 [node name="ButcherNPC" parent="." instance=ExtResource("5_supplier")]
-position = Vector2(72, 164)
+position = Vector2(48, 148)
 supplier_name = "Butcher"
 ingredient_id = "patty"
 bulk_amount = 5
 bulk_cost = 14
 
 [node name="ProduceNPC" parent="." instance=ExtResource("5_supplier")]
-position = Vector2(280, 164)
+position = Vector2(368, 148)
 supplier_name = "Produce"
 ingredient_id = "potato"
 bulk_amount = 5
 bulk_cost = 7
 
 [node name="RoasterNPC" parent="." instance=ExtResource("5_supplier")]
-position = Vector2(336, 164)
+position = Vector2(456, 148)
 supplier_name = "Roaster"
 ingredient_id = "coffee_beans"
 bulk_amount = 5
@@ -88,7 +113,7 @@ bulk_cost = 10
 collision_layer = 1
 
 [node name="Top" type="CollisionShape2D" parent="MapBounds"]
-position = Vector2(272, -8)
+position = Vector2(272, 72)
 shape = SubResource("bounds_top_shape")
 
 [node name="Bottom" type="CollisionShape2D" parent="MapBounds"]
@@ -102,6 +127,61 @@ shape = SubResource("bounds_left_shape")
 [node name="Right" type="CollisionShape2D" parent="MapBounds"]
 position = Vector2(552, 176)
 shape = SubResource("bounds_right_shape")
+
+[node name="RightGrass" type="CollisionShape2D" parent="MapBounds"]
+position = Vector2(528, 104)
+shape = SubResource("corner_right_grass_shape")
+
+[node name="StreetLights" type="Node2D" parent="."]
+
+[node name="LampLight1" type="PointLight2D" parent="StreetLights"]
+position = Vector2(72, 140)
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.35
+texture = SubResource("street_light_texture")
+texture_scale = 1.9
+
+[node name="LampLight2" type="PointLight2D" parent="StreetLights"]
+position = Vector2(408, 140)
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.35
+texture = SubResource("street_light_texture")
+texture_scale = 1.9
+
+[node name="LampLight3" type="PointLight2D" parent="StreetLights"]
+position = Vector2(56, 235)
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.35
+texture = SubResource("street_light_texture")
+texture_scale = 1.9
+
+[node name="LampLight4" type="PointLight2D" parent="StreetLights"]
+position = Vector2(232, 235)
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.35
+texture = SubResource("street_light_texture")
+texture_scale = 1.9
+
+[node name="LampLight5" type="PointLight2D" parent="StreetLights"]
+position = Vector2(520, 235)
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.35
+texture = SubResource("street_light_texture")
+texture_scale = 1.9
+
+[node name="LampLight6" type="PointLight2D" parent="StreetLights"]
+position = Vector2(206, 283)
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.35
+texture = SubResource("street_light_texture")
+texture_scale = 1.9
+
+[node name="CafeFrontLight" type="PointLight2D" parent="StreetLights"]
+position = Vector2(128, 132)
+color = Color(1, 0.823529, 0.541176, 1)
+energy = 0.4
+texture = SubResource("street_light_texture")
+texture_scale = 2.1
 
 [node name="RainFX" parent="Player/Camera2D" instance=ExtResource("6_rainfx")]
 position = Vector2(0, -150)

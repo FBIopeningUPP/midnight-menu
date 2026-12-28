@@ -83,6 +83,7 @@ func _register_existing_nodes() -> void:
 				_placed.append(entry)
 				for c in cells:
 					_occupied[c] = entry
+				_fit_prop_colliders(node, prop)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_build"):
@@ -188,35 +189,56 @@ func get_kitchen_bonuses() -> Dictionary:
 
 func expand_room(new_bounds: Rect2i) -> void:
 	room_bounds = new_bounds
+	var origin := Vector2(room_bounds.position) * CELL_SIZE
+	var w := room_bounds.size.x * CELL_SIZE
+	var h := room_bounds.size.y * CELL_SIZE
 	var floor_node := get_parent().get_node_or_null("Floor") as Sprite2D
 	if floor_node != null:
-		floor_node.position = Vector2(room_bounds.position * CELL_SIZE)
-		floor_node.region_rect = Rect2(Vector2.ZERO, Vector2(room_bounds.size * CELL_SIZE))
+		floor_node.position = origin
+		floor_node.region_rect = Rect2(Vector2.ZERO, Vector2(w, h))
 	var cam := get_parent().get_node_or_null("Player/Camera2D") as Camera2D
 	if cam:
 		cam.limit_left = room_bounds.position.x * CELL_SIZE
 		cam.limit_top = room_bounds.position.y * CELL_SIZE
 		cam.limit_right = room_bounds.end.x * CELL_SIZE
 		cam.limit_bottom = room_bounds.end.y * CELL_SIZE
-	var w := room_bounds.size.x * CELL_SIZE
-	var h := room_bounds.size.y * CELL_SIZE
 	var wall_top := get_parent().get_node_or_null("WallTop") as Sprite2D
 	if wall_top:
-		wall_top.position = Vector2.ZERO
+		wall_top.position = origin
 		wall_top.region_rect = Rect2(0, 0, w, 16)
 	var wall_bottom := get_parent().get_node_or_null("WallBottom") as Sprite2D
 	if wall_bottom:
-		wall_bottom.position = Vector2(0, h - 16)
+		wall_bottom.position = origin + Vector2(0, h - 16)
 		wall_bottom.region_rect = Rect2(0, 0, w, 16)
 	var wall_left := get_parent().get_node_or_null("WallLeft") as Sprite2D
 	if wall_left:
-		wall_left.position = Vector2.ZERO
+		wall_left.position = origin
 		wall_left.region_rect = Rect2(0, 0, 16, h)
 	var wall_right := get_parent().get_node_or_null("WallRight") as Sprite2D
 	if wall_right:
-		wall_right.position = Vector2(w - 16, 0)
+		wall_right.position = origin + Vector2(w - 16, 0)
 		wall_right.region_rect = Rect2(0, 0, 16, h)
+	var walls := get_parent().get_node_or_null("Walls")
+	if walls != null:
+		_resize_wall(walls.get_node_or_null("TopWall"), origin + Vector2(w * 0.5, 8), Vector2(w, 16))
+		_resize_wall(walls.get_node_or_null("BottomWall"), origin + Vector2(w * 0.5, h - 8), Vector2(w, 16))
+		_resize_wall(walls.get_node_or_null("LeftWall"), origin + Vector2(8, h * 0.5), Vector2(16, h))
+		_resize_wall(walls.get_node_or_null("RightWall"), origin + Vector2(w - 8, h * 0.5), Vector2(16, h))
+	var door := get_parent().get_node_or_null("DoorTrigger") as Node2D
+	if door != null:
+		door.position = origin + Vector2(w * 0.5, h - 24)
+	var door_spawn := get_parent().get_node_or_null("DoorSpawn") as Node2D
+	if door_spawn != null:
+		door_spawn.position = origin + Vector2(w * 0.5, h - 24)
 	_grid_overlay.queue_redraw()
+
+func _resize_wall(shape_node: CollisionShape2D, new_position: Vector2, new_size: Vector2) -> void:
+	if shape_node == null or not (shape_node.shape is RectangleShape2D):
+		return
+	var rect: RectangleShape2D = shape_node.shape.duplicate()
+	rect.size = new_size
+	shape_node.shape = rect
+	shape_node.position = new_position
 
 var floor_style_idx: int = 0
 const FLOOR_STYLES := [
@@ -351,7 +373,7 @@ func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 		if prop.blocks_walk:
 			var col := CollisionShape2D.new()
 			var rect := RectangleShape2D.new()
-			rect.size = Vector2(prop.footprint) * CELL_SIZE - Vector2(2, 2)
+			rect.size = _collider_size_for_prop(prop)
 			col.shape = rect
 			body.add_child(col)
 		node = body
@@ -360,7 +382,29 @@ func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 		if prop.texture != null:
 			s.texture = prop.texture
 		s.flip_h = flipped
+	_fit_prop_colliders(node, prop)
 	return node
+
+func _collider_size_for_prop(prop: PropData) -> Vector2:
+	var max_size := Vector2(prop.footprint) * CELL_SIZE
+	var visual_size := prop.texture.get_size() if prop.texture != null else max_size
+	var size := Vector2(minf(visual_size.x, max_size.x), minf(visual_size.y, max_size.y)) - Vector2(2, 2)
+	return Vector2(maxf(size.x, 6.0), maxf(size.y, 6.0))
+
+func _fit_prop_colliders(node: Node, prop: PropData) -> void:
+	if not prop.blocks_walk:
+		return
+	var size := _collider_size_for_prop(prop)
+	for child in node.get_children():
+		if child is CollisionShape2D and child.shape is RectangleShape2D:
+			var rect: RectangleShape2D = child.shape.duplicate()
+			rect.size = size
+			child.shape = rect
+	var zone := node.get_node_or_null("ServerZone/CollisionShape2D")
+	if zone != null and zone.shape is RectangleShape2D:
+		var zone_rect: RectangleShape2D = zone.shape.duplicate()
+		zone_rect.size = size + Vector2(16, 16)
+		zone.shape = zone_rect
 
 func _pickup_entry(entry: Dictionary) -> void:
 	_moving_entry = entry

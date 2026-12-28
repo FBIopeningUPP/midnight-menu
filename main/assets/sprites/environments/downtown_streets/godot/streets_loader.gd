@@ -117,6 +117,7 @@ func build_map(path: String) -> void:
 		var a: Dictionary = catalog["anims"][k]
 		if a["kind"] == "object" and not obj_anim.has(a["object"]):
 			obj_anim[a["object"]] = k
+	var obj_i := 0
 	for o in m["objects"]:
 		var e: Dictionary = catalog["objects"][o["id"]]
 		var foot_top := float(o["y"]) + float(e["h"]) - float(e["foot"][1]) * 16.0
@@ -132,7 +133,8 @@ func build_map(path: String) -> void:
 			sp.texture = _region(catalog["atlases"]["objects_" + e["sheet"]], Rect2(e["atlas"][0], e["atlas"][1], e["w"], e["h"]))
 			sp.centered = false
 			node = sp
-		node.name = e["type"]
+		node.name = "%s_%d" % [e["type"], obj_i]
+		obj_i += 1
 		node.position = Vector2(o["x"], o["y"] + e["h"])
 		node.set("offset", Vector2(0, -float(e["h"])))
 		ys.add_child(node)

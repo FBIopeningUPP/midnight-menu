@@ -17,9 +17,18 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		if not get_tree().paused and BuildManager.instance != null and BuildManager.instance.build_mode:
-			BuildManager.instance.set_build_mode(false)
-			return
+		if not get_tree().paused:
+			if BuildManager.instance != null and BuildManager.instance.build_mode:
+				BuildManager.instance.set_build_mode(false)
+				return
+			var shop := get_tree().current_scene.get_node_or_null("PrepShop")
+			if shop != null and shop.visible:
+				shop.visible = false
+				return
+			var journal := get_tree().current_scene.get_node_or_null("JournalUI")
+			if journal != null and journal.visible:
+				journal.visible = false
+				return
 		toggle_pause()
 
 func toggle_pause() -> void:

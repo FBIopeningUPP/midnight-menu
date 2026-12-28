@@ -91,7 +91,9 @@ func _serve_customer(quality: String = "good") -> void:
 	if current_order_id != -1:
 		OrderBus.set_order_status(current_order_id, "served", stars)
 		current_order_id = -1
-	await get_tree().create_timer(3).timeout
+	await get_tree().create_timer(2.2).timeout
+	dish_sprite.texture = preload("res://assets/sprites/food/ghostpixxells_dishes/01_dish.png")
+	await get_tree().create_timer(0.8).timeout
 	if current_customer != null:
 		current_customer.leave()
 	clear_customer()

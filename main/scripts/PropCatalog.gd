@@ -14,7 +14,7 @@ static func build_all(table_scene: PackedScene, stove_scene: PackedScene, sales_
 		load(COOK_DIR + "tiles/counter.png"), table_scene, 2, 1))
 	list.append(_make("diner_stove", "Diner Stove", PropData.Category.KITCHEN, 60, Vector2i(1, 1),
 		load(COOK_DIR + "tiles/stove.png"), stove_scene, 1, 1))
-	list.append(_make("sales_counter", "Sales Counter", PropData.Category.SEATING, 75, Vector2i(4, 2),
+	list.append(_make("sales_counter", "Sales Counter", PropData.Category.SEATING, 75, Vector2i(6, 3),
 		load("res://assets/sprites/props/sales_counter.png"), sales_counter_scene, 5, 1, true))
 	
 	var cook_props := [
@@ -76,9 +76,9 @@ static func build_all(table_scene: PackedScene, stove_scene: PackedScene, sales_
 	
 	if ResourceLoader.exists(DINER_ATLAS):
 		var diner_tex: Texture2D = load(DINER_ATLAS)
-		list.append(_make("diner_booth_red", "Red Booth", PropData.Category.SEATING, 65, Vector2i(2, 1),
+		list.append(_make("diner_booth_red", "Red Booth", PropData.Category.SEATING, 65, Vector2i(3, 3),
 			_crop(diner_tex, Rect2(36, 87, 42, 40)), table_scene, 4, 1, true))
-		list.append(_make("diner_sofa", "Diner Sofa", PropData.Category.SEATING, 55, Vector2i(2, 1),
+		list.append(_make("diner_sofa", "Diner Sofa", PropData.Category.SEATING, 55, Vector2i(3, 2),
 			_crop(diner_tex, Rect2(84, 99, 42, 26)), null, 5, 1, true))
 			
 	if ResourceLoader.exists(PRO_ATLAS):

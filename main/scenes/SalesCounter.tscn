@@ -5,7 +5,7 @@
 [ext_resource type="Theme" path="res://resources/pixel_label_theme.tres" id="9_theme"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sales_body"]
-size = Vector2(62, 30)
+size = Vector2(82, 38)
 
 [node name="SalesCounter" type="StaticBody2D" groups=["table"]]
 script = ExtResource("1_sales")

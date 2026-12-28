@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bvtopiid20py7" path="res://scripts/DoorTrigger.gd" id="1_door"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
-size = Vector2(20, 16)
+size = Vector2(28, 18)
 
 [node name="DoorTrigger" type="Area2D" unique_id=170496390]
 script = ExtResource("1_door")

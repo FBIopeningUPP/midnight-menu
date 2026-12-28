@@ -614,32 +614,17 @@
   },
   {
    "id": "umbrella_table_S",
-   "x": 96,
+   "x": 156,
    "y": 90
   },
   {
    "id": "cafe_chair_E",
-   "x": 90,
+   "x": 150,
    "y": 117
   },
   {
    "id": "cafe_chair_W",
-   "x": 118,
-   "y": 117
-  },
-  {
-   "id": "umbrella_table_S",
-   "x": 144,
-   "y": 90
-  },
-  {
-   "id": "cafe_chair_E",
-   "x": 138,
-   "y": 117
-  },
-  {
-   "id": "cafe_chair_W",
-   "x": 166,
+   "x": 178,
    "y": 117
   },
   {
@@ -654,7 +639,7 @@
   },
   {
    "id": "menu_board_S",
-   "x": 178,
+   "x": 90,
    "y": 120
   },
   {
