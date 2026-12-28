@@ -102,12 +102,10 @@ func _on_mystery_unlocked() -> void:
 	AudioDirector.play_music_id("10_last_piece")
 	Journal.add_entry(
 		"grandma_final",
-		"The 11:45 Train",
-		"Grandma hid the brass station key behind the fuse box. She signed the last ledger for the 11:45 night crew before they headed out."
+		"Grandma's Letter",
+		"The 11:45 train left the night the line shut down. Grandma hid the note and key behind the fuse box, and asked whoever reopened the diner to keep it going."
 	)
 	$DialogueBox.show_dialogue([
-		{ "speaker": "Grandma's Letter", "text": "If you're reading this, Bill still orders burgers, Mina still stares at her ticket stub, and Juno finally checked behind the fuse box." },
-		{ "speaker": "Grandma's Letter", "text": "That 11:45 train wasn't an accident. When the rail line shut down, the night crew — Arthur's brother, the signalmen, and three young cooks — caught the last run west for work." },
-		{ "speaker": "Grandma's Letter", "text": "Mina stopped the clock at 11:45 so they wouldn't be marked absent. I kept the key behind the fuse box in case the line ever reopened." },
-		{ "speaker": "Grandma's Letter", "text": "Unlock the old ticket room when you're ready. Until then, feed whoever steps off the rain-soaked street." },
+		{ "speaker": "Grandma's Letter", "text": "If Bill, Mina, and Juno told you about the 11:45 train, you know the truth now. The line shut down overnight and everyone left quietly." },
+		{ "speaker": "Grandma's Letter", "text": "I stayed because somebody had to feed whoever was left. Thanks for keeping the diner open." },
 	])

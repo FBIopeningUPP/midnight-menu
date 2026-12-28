@@ -8,6 +8,7 @@ var _lines: Array[Dictionary] = []
 var _idx: int = 0
 var _char_progress: float = 0.0
 var _typing: bool = false
+var _open: bool = false
 
 @onready var panel: PanelContainer = $Panel
 @onready var portrait_rect: TextureRect = $Panel/Row/Portrait
@@ -26,9 +27,10 @@ func show_dialogue(lines: Array) -> void:
 			incoming.append(line)
 	if incoming.is_empty():
 		return
-	if panel.visible:
+	if _open:
 		_lines.append_array(incoming)
 		return
+	_open = true
 	_lines = incoming
 	_idx = 0
 	UIAnim.slide_up_in(panel, 30.0)
@@ -36,7 +38,7 @@ func show_dialogue(lines: Array) -> void:
 
 
 func _process(delta: float) -> void:
-	if not panel.visible:
+	if not _open:
 		return
 
 	if _typing:
@@ -47,12 +49,12 @@ func _process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("interact"):
 		if _typing:
-			# finish line instantly on first press
 			text_label.visible_characters = -1
 			_typing = false
 			return
 		_idx += 1
 		if _idx >= _lines.size():
+			_open = false
 			UIAnim.slide_down_out(panel, 30.0)
 			dialogue_finished.emit()
 		else:
