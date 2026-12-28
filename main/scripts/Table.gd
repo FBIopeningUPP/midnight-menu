@@ -59,8 +59,8 @@ func _serve_customer(quality: String = "good") -> void:
 	if current_customer != null:
 		current_customer.start_eating()
 	
-	var mult := 1
-	var stars := 4
+	var mult := 1.0
+	var stars := 4.0
 	var tag := ""
 	match quality:
 		"perfect":
@@ -73,7 +73,7 @@ func _serve_customer(quality: String = "good") -> void:
 			tag = "Raw... "
 	
 	var tip := 0
-	var value_mult := 1
+	var value_mult := 1.0
 	var bm := BuildManager.instance
 	if bm:
 		tip = int(bm.get_total_atmosphere() / 3)
@@ -83,7 +83,7 @@ func _serve_customer(quality: String = "good") -> void:
 	var total_pay := base_pay + tip
 	Economy.add_money(total_pay, wanted_recipe.display_name)
 	Rating.add_review(stars)
-	order_label.text = "%d+$%d" % [tag, total_pay] if tip == 0 else "%s+$%s (+$%d tip)" % [tag, base_pay, tip]
+	order_label.text = "%s+$%d" % [tag, total_pay] if tip == 0 else "%s+$%d (+$%d tip)" % [tag, base_pay, tip]
 	AudioDirector.play_sfx_id("plate-place")
 	AudioDirector.play_sfx_id("customer-happy")
 	FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -8))

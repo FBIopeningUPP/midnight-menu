@@ -24,6 +24,7 @@
 [ext_resource type="Resource" path="res://resources/props/diner_stove.tres" id="22_stove_prop"]
 [ext_resource type="PackedScene" path="res://scenes/BuildUI.tscn" id="23_buildui"]
 [ext_resource type="PackedScene" path="res://scenes/JournalUI.tscn" id="25_journalui"]
+[ext_resource type="PackedScene" path="res://scenes/PauseMenu.tscn" id="26_pausemenu"]
 
 [sub_resource type="Gradient" id="light_gradient"]
 offsets = PackedFloat32Array(0, 1)
@@ -36,6 +37,18 @@ height = 128
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="wall_top_shape"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="wall_bottom_shape"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="wall_left_shape"]
+size = Vector2(16, 240)
+
+[sub_resource type="RectangleShape2D" id="wall_right_shape"]
+size = Vector2(16, 240)
 
 [node name="LittleDiner" type="Node2D" unique_id=1553978655]
 script = ExtResource("8_room")
@@ -82,10 +95,33 @@ energy = 0.65
 texture = SubResource("light_texture")
 texture_scale = 2.0
 
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, -8)
+shape = SubResource("wall_top_shape")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 248)
+shape = SubResource("wall_bottom_shape")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-8, 120)
+shape = SubResource("wall_left_shape")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(328, 120)
+shape = SubResource("wall_right_shape")
+
 [node name="Player" parent="." unique_id=526247655 instance=ExtResource("1_player")]
 position = Vector2(160, 190)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=39478805]
+limit_left = 0
+limit_top = 0
+limit_right = 320
+limit_bottom = 240
 
 [node name="Hud" parent="." unique_id=1701386640 instance=ExtResource("5_hud")]
 
@@ -111,3 +147,5 @@ room_bounds = Rect2i(0, 0, 20, 15)
 [node name="BuildUI" parent="." instance=ExtResource("23_buildui")]
 
 [node name="JournalUI" parent="." instance=ExtResource("25_journalui")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("26_pausemenu")]

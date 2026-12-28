@@ -61,15 +61,16 @@ func start_eating() -> void:
 	state = State.EATING
 	patience_bar.visible = false
 	if profile != null and profile.story_line != "":
-		Journal.add_entry(profile.id, profile.display_name, profile.story_line)
-		var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
-		if dlg != null:
-			dlg.show_dialogue([{
-				"speaker": profile.display_name,
-				"text": profile.story_line,
-				"portrait": profile.portrait,
-				"tint": profile.outfit_color,
-			}])
+		var is_new := Journal.add_entry(profile.id, profile.display_name, profile.story_line)
+		if is_new:
+			var dlg := get_tree().current_scene.get_node_or_null("DialogueBox")
+			if dlg != null:
+				dlg.show_dialogue([{
+					"speaker": profile.display_name,
+					"text": profile.story_line,
+					"portrait": profile.portrait,
+					"tint": profile.outfit_color,
+				}])
 	mood_label.text = "YUM"
 	FX.play_sheet_once(get_parent(), "heal_plus_ember", global_position + Vector2(0, -10))
 

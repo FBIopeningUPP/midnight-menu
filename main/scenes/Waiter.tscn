@@ -9,8 +9,8 @@ size = Vector2(12, 8)
 
 [node name="Waiter" type="CharacterBody2D" unique_id=1225658021]
 script = ExtResource("1_tmnip")
-collision_layer = 0
-collision_mask = 0
+collision_layer = 2
+collision_mask = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1992999865]
 sprite_frames = ExtResource("1_frames")

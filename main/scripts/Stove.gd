@@ -40,6 +40,7 @@ func _process(delta: float) -> void:
 			_timer = 0
 			AudioDirector.play_sfx_id("order-ready", 0.0)
 			_update_prompt()
+			return
 		cook_bar.visible = true
 		cook_bar.value = (_timer / effective_time) * 100
 	elif state == State.READY:
@@ -48,6 +49,7 @@ func _process(delta: float) -> void:
 			state = State.BURNT
 			_timer = 0
 			_update_prompt()
+			return
 		if _timer < _get_bonuses()["perfect_window"]:
 			cook_bar.modulate = Color(1, 0.9, 0.3)
 			if _player != null:
@@ -85,6 +87,8 @@ func _handle_interact() -> void:
 		State.BURNT:
 			state = State.IDLE
 			_timer = 0
+			cook_bar.visible = false
+			cook_bar.modulate = Color.WHITE
 	_update_prompt()
 
 func _update_prompt() -> void:

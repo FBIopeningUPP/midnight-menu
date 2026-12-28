@@ -43,6 +43,7 @@ func _ready() -> void:
 				break
 		if not found:
 			regulars.append(c)
+	Journal.mystery_unlocked.connect(_on_mystery_unlocked)
 
 func _on_phase_music(new_phase: String) -> void:
 	if new_phase == "PREP":
@@ -96,3 +97,16 @@ func _has_recipe(arr: Array, id: String) -> bool:
 		if r != null and r.id == id:
 			return true
 	return false
+
+func _on_mystery_unlocked() -> void:
+	AudioDirector.play_music_id("10_last_piece")
+	Journal.add_entry(
+		"grandma_final",
+		"The 11:45 Train",
+		"Grama hid the station key bheind the fuse box she kept the diner lit so bellweather would always have a home to come back to"
+	)
+	$DialogueBox.show_dialogue([
+		{ "speaker": "Grandma's Letter", "text": "You talked to Bill, Mina, and Juno. I knew you would." },
+		{ "speaker": "Grandma's Letter", "text": "The 11:45 train never vanished to break our hearts — it carried the people who kept this town alive." },
+		{ "speaker": "Grandma's Letter", "text": "The diner is truly yours now. Keep the lights on in Bellweather." },
+	])

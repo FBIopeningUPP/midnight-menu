@@ -152,8 +152,8 @@ func get_total_atmosphere() -> int:
 	return total
 
 func get_kitchen_bonuses() -> Dictionary:
-	var speed_bonus := 0
-	var perfect_bonus := 0
+	var speed_bonus := 0.0
+	var perfect_bonus := 0.0
 	var has_pro_range := false
 	
 	for entry in _placed:
@@ -176,6 +176,12 @@ func expand_room(new_bounds: Rect2i) -> void:
 	if floor_node != null:
 		floor_node.position = Vector2(room_bounds.position * CELL_SIZE)
 		floor_node.region_rect = Rect2(Vector2.ZERO, Vector2(room_bounds.size * CELL_SIZE))
+	var cam := get_parent().get_node_or_null("Player/Camera2D") as Camera2D
+	if cam:
+		cam.limit_left = room_bounds.position.x * CELL_SIZE
+		cam.limit_top = room_bounds.position.y * CELL_SIZE
+		cam.limit_right = room_bounds.end.x * CELL_SIZE
+		cam.limit_bottom = room_bounds.end.y * CELL_SIZE
 	_grid_overlay.queue_redraw()
 
 var floor_style_idx: int = 0
