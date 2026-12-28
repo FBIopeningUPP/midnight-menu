@@ -20,12 +20,16 @@ func _ready() -> void:
 
 
 func show_dialogue(lines: Array) -> void:
-	_lines.clear()
+	var incoming: Array[Dictionary] = []
 	for line in lines:
 		if line is Dictionary:
-			_lines.append(line)
-	if _lines.is_empty():
+			incoming.append(line)
+	if incoming.is_empty():
 		return
+	if panel.visible:
+		_lines.append_array(incoming)
+		return
+	_lines = incoming
 	_idx = 0
 	UIAnim.slide_up_in(panel, 30.0)
 	_show_current()

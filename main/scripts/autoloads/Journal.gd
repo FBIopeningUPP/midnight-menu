@@ -32,6 +32,7 @@ func has_entry(id: String) -> bool:
 
 func clear_all() -> void:
 	entries.clear()
+	mystery_solved = false
 
 func _all_key_clues_found() -> bool:
 	for clue_id in KEY_CLUES:

@@ -103,10 +103,11 @@ func _on_mystery_unlocked() -> void:
 	Journal.add_entry(
 		"grandma_final",
 		"The 11:45 Train",
-		"Grama hid the station key bheind the fuse box she kept the diner lit so bellweather would always have a home to come back to"
+		"Grandma hid the brass station key behind the fuse box. She signed the last ledger for the 11:45 night crew before they headed out."
 	)
 	$DialogueBox.show_dialogue([
-		{ "speaker": "Grandma's Letter", "text": "You talked to Bill, Mina, and Juno. I knew you would." },
-		{ "speaker": "Grandma's Letter", "text": "The 11:45 train never vanished to break our hearts — it carried the people who kept this town alive." },
-		{ "speaker": "Grandma's Letter", "text": "The diner is truly yours now. Keep the lights on in Bellweather." },
+		{ "speaker": "Grandma's Letter", "text": "If you're reading this, Bill still orders burgers, Mina still stares at her ticket stub, and Juno finally checked behind the fuse box." },
+		{ "speaker": "Grandma's Letter", "text": "That 11:45 train wasn't an accident. When the rail line shut down, the night crew — Arthur's brother, the signalmen, and three young cooks — caught the last run west for work." },
+		{ "speaker": "Grandma's Letter", "text": "Mina stopped the clock at 11:45 so they wouldn't be marked absent. I kept the key behind the fuse box in case the line ever reopened." },
+		{ "speaker": "Grandma's Letter", "text": "Unlock the old ticket room when you're ready. Until then, feed whoever steps off the rain-soaked street." },
 	])
