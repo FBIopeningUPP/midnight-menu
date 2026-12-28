@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/BuildUI.tscn" id="23_buildui"]
 [ext_resource type="PackedScene" path="res://scenes/JournalUI.tscn" id="25_journalui"]
 [ext_resource type="PackedScene" path="res://scenes/PauseMenu.tscn" id="26_pausemenu"]
+[ext_resource type="Texture2D" uid="uid://to30wlvq6kc7" path="res://assets/sprites/food/slopbot_cooking/tiles/wall.png" id="27_wall"]
 
 [sub_resource type="Gradient" id="light_gradient"]
 offsets = PackedFloat32Array(0, 1)
@@ -51,6 +52,7 @@ size = Vector2(16, 240)
 size = Vector2(16, 240)
 
 [node name="LittleDiner" type="Node2D" unique_id=1553978655]
+y_sort_enabled = true
 script = ExtResource("8_room")
 regulars = Array[ExtResource("17_profile")]([ExtResource("18_bill"), ExtResource("24_mina")])
 
@@ -58,11 +60,46 @@ regulars = Array[ExtResource("17_profile")]([ExtResource("18_bill"), ExtResource
 script = ExtResource("16_daynight")
 
 [node name="Floor" type="Sprite2D" parent="." unique_id=1632941969]
+modulate = Color(0.78, 0.72, 0.64, 1)
 texture_repeat = 2
 texture = ExtResource("2_floor")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 320, 240)
+
+[node name="WallTop" type="Sprite2D" parent="."]
+modulate = Color(0.52, 0.47, 0.55, 1)
+texture_repeat = 2
+texture = ExtResource("27_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 16)
+
+[node name="WallBottom" type="Sprite2D" parent="."]
+modulate = Color(0.52, 0.47, 0.55, 1)
+position = Vector2(0, 224)
+texture_repeat = 2
+texture = ExtResource("27_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 16)
+
+[node name="WallLeft" type="Sprite2D" parent="."]
+modulate = Color(0.52, 0.47, 0.55, 1)
+texture_repeat = 2
+texture = ExtResource("27_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 240)
+
+[node name="WallRight" type="Sprite2D" parent="."]
+modulate = Color(0.52, 0.47, 0.55, 1)
+position = Vector2(304, 0)
+texture_repeat = 2
+texture = ExtResource("27_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 240)
 
 [node name="Stove" parent="." unique_id=1951784222 instance=ExtResource("3_stove")]
 position = Vector2(216, 88)
@@ -70,9 +107,9 @@ recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("1
 
 [node name="Light" type="PointLight2D" parent="Stove"]
 color = Color(1, 0.823529, 0.541176, 1)
-energy = 0.65
+energy = 0.28
 texture = SubResource("light_texture")
-texture_scale = 2.0
+texture_scale = 1.5
 
 [node name="Table" parent="." unique_id=1441920147 instance=ExtResource("4_table")]
 position = Vector2(96, 168)
@@ -80,9 +117,9 @@ menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResour
 
 [node name="Light" type="PointLight2D" parent="Table"]
 color = Color(1, 0.823529, 0.541176, 1)
-energy = 0.65
+energy = 0.28
 texture = SubResource("light_texture")
-texture_scale = 2.0
+texture_scale = 1.5
 
 [node name="Table2" parent="." unique_id=1336519287 instance=ExtResource("4_table")]
 position = Vector2(208, 168)
@@ -91,9 +128,9 @@ menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResour
 
 [node name="Light" type="PointLight2D" parent="Table2"]
 color = Color(1, 0.823529, 0.541176, 1)
-energy = 0.65
+energy = 0.28
 texture = SubResource("light_texture")
-texture_scale = 2.0
+texture_scale = 1.5
 
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_layer = 1
@@ -118,10 +155,20 @@ shape = SubResource("wall_right_shape")
 position = Vector2(160, 190)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=39478805]
+enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_right_margin = 0.1
+drag_top_margin = 0.1
+drag_bottom_margin = 0.1
 limit_left = 0
 limit_top = 0
 limit_right = 320
 limit_bottom = 240
+zoom = Vector2(1.6, 1.6)
 
 [node name="Hud" parent="." unique_id=1701386640 instance=ExtResource("5_hud")]
 
@@ -133,8 +180,9 @@ position = Vector2(160, 224)
 [node name="PrepShop" parent="." unique_id=1503870417 instance=ExtResource("9_shop")]
 
 [node name="DoorTrigger" parent="." unique_id=1961020404 instance=ExtResource("13_door")]
-position = Vector2(160, 224)
+position = Vector2(160, 214)
 target_scene = "res://scenes/DowntownStreet.tscn"
+door_label = "STREET"
 
 [node name="DialogueBox" parent="." unique_id=279590237 instance=ExtResource("14_dialogue")]
 

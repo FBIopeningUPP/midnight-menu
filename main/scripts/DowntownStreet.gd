@@ -13,7 +13,8 @@ func _process(delta: float) -> void:
 	for door in street_map.doors:
 		if not (door is Node2D):
 			continue
-		var is_near := player.global_position.distance_to(door.global_position) < 28
+		var door_pos: Vector2 = street_map.door_center(door)
+		var is_near := player.global_position.distance_to(door_pos) < 28
 		var was_open: bool = door.get_meta("is_open", false)
 		if is_near != was_open:
 			door.set_meta("is_open", is_near)

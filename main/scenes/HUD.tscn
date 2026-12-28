@@ -41,12 +41,12 @@ vertical_alignment = 1
 [node name="ShiftButton" type="Button" parent="TopBar/Row" unique_id=635070825]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Open Diner"
+text = "Open"
 
 [node name="BuildButton" type="Button" parent="TopBar/Row" unique_id=912345601]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Build (B)"
+text = "Build"
 
 [node name="SaveButton" type="Button" parent="TopBar/Row" unique_id=912345602]
 unique_name_in_owner = true
@@ -61,4 +61,4 @@ text = "Shop"
 [node name="JournalButton" type="Button" parent="TopBar/Row" unique_id=912345604]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Journal"
+text = "Log"

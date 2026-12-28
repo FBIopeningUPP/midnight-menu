@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if _player_near and Input.is_action_just_pressed("interact"):
-		if Economy.spend_money(bulk_cost, "Bulk" + ingredient_id):
+		if Economy.spend_money(bulk_cost, "Bulk " + ingredient_id):
 			Inventory.add_ingredient(ingredient_id, bulk_amount)
 			prompt.text = "+%d %s!" % [bulk_amount, ingredient_id]
 

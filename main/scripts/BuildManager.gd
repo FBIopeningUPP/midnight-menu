@@ -7,6 +7,7 @@ signal build_mode_changed(active: bool)
 signal mode_changed(new_mode: String)
 signal selected_prop_changed(prop: PropData)
 signal atmosphere_changed(total: int)
+signal floor_style_changed(index: int)
 
 enum Mode {PLACE, MOVE, SELL}
 
@@ -28,6 +29,8 @@ var _placed: Array[Dictionary] = []
 var _moving_entry: Dictionary = {}
 var _hover_cell: Vector2i = Vector2i.ZERO
 var _last_valid: bool = false
+var _last_preview_cell: Vector2i = Vector2i(-9999, -9999)
+var _last_preview_mode: int = -1
 
 var _ghost: Sprite2D
 var _grid_overlay: Node2D
@@ -47,7 +50,8 @@ func _ready() -> void:
 	
 	var auto_props := PropCatalog.build_all(
 		preload("res://scenes/Table.tscn"),
-		preload("res://scenes/Stove.tscn")
+		preload("res://scenes/Stove.tscn"),
+		preload("res://scenes/SalesCounter.tscn")
 	)
 	for p in auto_props:
 		if _find_prop_by_id(p.id) == null:
@@ -93,8 +97,10 @@ func _process(delta: float) -> void:
 	elif Input.is_action_just_pressed("build_cancel"):
 		if not _moving_entry.is_empty():
 			_cancel_move()
-		else:
+		elif mode != Mode.PLACE:
 			_set_mode(Mode.PLACE)
+		else:
+			set_build_mode(false)
 	if Input.is_action_just_pressed("build_flip"):
 		flip_h = not flip_h
 		_ghost.flip_h = flip_h
@@ -127,6 +133,16 @@ func set_build_mode(active: bool) -> void:
 	_ghost.visible = active and mode == Mode.PLACE
 	_grid_overlay.visible = active
 	_grid_overlay.queue_redraw()
+	var cam := get_parent().get_node_or_null("Player/Camera2D") as Camera2D
+	if cam:
+		var target_zoom := Vector2(1.6, 1.6)
+		if active:
+			var vp := get_viewport_rect().size
+			var room_px := Vector2(room_bounds.size * CELL_SIZE)
+			var fit_zoom := maxf(vp.x / room_px.x, vp.y / room_px.y)
+			target_zoom = Vector2(fit_zoom, fit_zoom)
+		var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(cam, "zoom", target_zoom, 0.25)
 	build_mode_changed.emit(active)
 
 func select_prop(index: int) -> void:
@@ -182,6 +198,24 @@ func expand_room(new_bounds: Rect2i) -> void:
 		cam.limit_top = room_bounds.position.y * CELL_SIZE
 		cam.limit_right = room_bounds.end.x * CELL_SIZE
 		cam.limit_bottom = room_bounds.end.y * CELL_SIZE
+	var w := room_bounds.size.x * CELL_SIZE
+	var h := room_bounds.size.y * CELL_SIZE
+	var wall_top := get_parent().get_node_or_null("WallTop") as Sprite2D
+	if wall_top:
+		wall_top.position = Vector2.ZERO
+		wall_top.region_rect = Rect2(0, 0, w, 16)
+	var wall_bottom := get_parent().get_node_or_null("WallBottom") as Sprite2D
+	if wall_bottom:
+		wall_bottom.position = Vector2(0, h - 16)
+		wall_bottom.region_rect = Rect2(0, 0, w, 16)
+	var wall_left := get_parent().get_node_or_null("WallLeft") as Sprite2D
+	if wall_left:
+		wall_left.position = Vector2.ZERO
+		wall_left.region_rect = Rect2(0, 0, 16, h)
+	var wall_right := get_parent().get_node_or_null("WallRight") as Sprite2D
+	if wall_right:
+		wall_right.position = Vector2(w - 16, 0)
+		wall_right.region_rect = Rect2(0, 0, 16, h)
 	_grid_overlay.queue_redraw()
 
 var floor_style_idx: int = 0
@@ -191,12 +225,17 @@ const FLOOR_STYLES := [
 	Color(0.82, 0.9, 0.95),   # crisp pro kitchen slate
 	Color(0.95, 0.85, 0.9),   # cozy evening rose
 ]
+const FLOOR_STYLE_NAMES := ["Checker", "Warm", "Slate", "Rose"]
 
-func cycle_floor_style() -> void:
-	floor_style_idx = (floor_style_idx + 1) % FLOOR_STYLES.size()
+func set_floor_style(index: int) -> void:
+	floor_style_idx = posmod(index, FLOOR_STYLES.size())
 	var floor_node := get_parent().get_node_or_null("Floor") as Sprite2D
 	if floor_node != null:
 		floor_node.modulate = FLOOR_STYLES[floor_style_idx]
+	floor_style_changed.emit(floor_style_idx)
+
+func cycle_floor_style() -> void:
+	set_floor_style(floor_style_idx + 1)
 
 func world_to_cell(world_pos: Vector2) -> Vector2i:
 	return Vector2i(floori(world_pos.x / CELL_SIZE), floori(world_pos.y / CELL_SIZE))
@@ -259,8 +298,9 @@ func _can_place(prop: PropData, origin: Vector2i, check_cost: bool) -> bool:
 	if door != null:
 		door_cell = world_to_cell(door.global_position)
 	
+	var buildable := room_bounds.grow(-1)
 	for c in _footprint_cells(origin, prop.footprint):
-		if not room_bounds.has_point(c):
+		if not buildable.has_point(c):
 			return false
 		if _occupied.has(c):
 			return false
@@ -317,6 +357,8 @@ func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 		node = body
 	if node.has_node("Sprite2D"):
 		var s: Sprite2D = node.get_node("Sprite2D")
+		if prop.texture != null:
+			s.texture = prop.texture
 		s.flip_h = flipped
 	return node
 
@@ -325,6 +367,7 @@ func _pickup_entry(entry: Dictionary) -> void:
 	for c in entry["cells"]:
 		_occupied.erase(c)
 	entry["node"].visible = false
+	_grid_overlay.queue_redraw()
 	flip_h = entry["flip_h"]
 	_ghost.texture = entry["prop"].texture
 	_ghost.flip_h = flip_h
@@ -348,6 +391,7 @@ func _finish_move(new_origin: Vector2i) -> void:
 	
 	_moving_entry = {}
 	_ghost.visible = false
+	_grid_overlay.queue_redraw()
 
 func _cancel_move() -> void:
 	if _moving_entry.is_empty():
@@ -358,6 +402,7 @@ func _cancel_move() -> void:
 		_occupied[c] = _moving_entry
 	_moving_entry = {}
 	_ghost.visible = false
+	_grid_overlay.queue_redraw()
 
 func _sell_entry(entry: Dictionary) -> void:
 	var prop: PropData = entry["prop"]
@@ -396,21 +441,25 @@ func _update_preview() -> void:
 	var check_cost := (mode == Mode.PLACE)
 	_last_valid = _can_place(active_prop, _hover_cell, check_cost)
 	_ghost.modulate = Color(0.45, 1, 0.5, 0.7) if _last_valid else Color(1, 0.35, 0.35, 0.7)
-	_grid_overlay.queue_redraw()
+	if _hover_cell != _last_preview_cell or mode != _last_preview_mode:
+		_last_preview_cell = _hover_cell
+		_last_preview_mode = int(mode)
+		_grid_overlay.queue_redraw()
 
 func _draw_grid() -> void:
 	if not build_mode:
 		return
 	
 	var line_color := Color(1, 1, 1, 0.12)
-	var min_x := room_bounds.position.x * CELL_SIZE
-	var max_x := room_bounds.end.x * CELL_SIZE
-	var min_y := room_bounds.position.y * CELL_SIZE
-	var max_y := room_bounds.end.y * CELL_SIZE
+	var buildable := room_bounds.grow(-1)
+	var min_x := buildable.position.x * CELL_SIZE
+	var max_x := buildable.end.x * CELL_SIZE
+	var min_y := buildable.position.y * CELL_SIZE
+	var max_y := buildable.end.y * CELL_SIZE
 	
-	for x in range(room_bounds.position.x, room_bounds.end.x + 1):
+	for x in range(buildable.position.x, buildable.end.x + 1):
 		_grid_overlay.draw_line(Vector2(x * CELL_SIZE, min_y), Vector2(x * CELL_SIZE, max_y), line_color)
-	for y in range(room_bounds.position.y, room_bounds.end.y + 1):
+	for y in range(buildable.position.y, buildable.end.y + 1):
 		_grid_overlay.draw_line(Vector2(min_x, y * CELL_SIZE), Vector2(max_x, y * CELL_SIZE), line_color)
 	
 	if mode == Mode.SELL or (mode == Mode.MOVE and _moving_entry.is_empty()):

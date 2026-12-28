@@ -33,6 +33,14 @@ func _ready() -> void:
 	UIAnim.attach_bounce(save_button)
 	UIAnim.attach_bounce(shop_button)
 	UIAnim.attach_bounce(journal_button)
+	call_deferred("_connect_build_mode")
+
+func _connect_build_mode() -> void:
+	var bm := BuildManager.instance
+	if bm:
+		bm.build_mode_changed.connect(func(active: bool):
+			build_button.text = "Close" if active else "Build"
+		)
 
 func _on_money_changed(new_balance: int, _delta: int) -> void:
 	money_label.text = "$%d" % new_balance
@@ -46,10 +54,10 @@ func _on_time_updated(day: int, hour: int, minute: int) -> void:
 
 func _on_phase_changed(new_phase: String) -> void:
 	if new_phase == "PREP":
-		shift_button.text = "Open Diner"
+		shift_button.text = "Open"
 		shift_button.disabled = false
 	elif new_phase == "SERVICE":
-		shift_button.text = "Close Diner"
+		shift_button.text = "Close"
 		shift_button.disabled = false
 	else:
 		shift_button.text = "Closed"

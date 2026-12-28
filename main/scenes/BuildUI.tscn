@@ -2,63 +2,79 @@
 
 [ext_resource type="Script" uid="uid://b6a3826fuj5sc" path="res://scripts/BuildUI.gd" id="1_buildui"]
 
-[node name="BuildUI" type="CanvasLayer" unique_id=1146163404]
+[node name="BuildUI" type="CanvasLayer" unique_id=1431533234]
 script = ExtResource("1_buildui")
 
-[node name="Drawer" type="PanelContainer" parent="." unique_id=837671606]
+[node name="Drawer" type="PanelContainer" parent="." unique_id=515074920]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -96.0
-offset_right = -16.0
+offset_left = 10.0
+offset_top = -126.0
+offset_right = -10.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="VBox" type="VBoxContainer" parent="Drawer" unique_id=1683437119]
+[node name="VBox" type="VBoxContainer" parent="Drawer" unique_id=318791712]
 layout_mode = 2
+theme_override_constants/separation = 4
 
-[node name="TopRow" type="HBoxContainer" parent="Drawer/VBox" unique_id=139674195]
+[node name="TopRow" type="HBoxContainer" parent="Drawer/VBox" unique_id=1936562489]
 layout_mode = 2
+theme_override_constants/separation = 4
 
-[node name="CategoryTabs" type="HBoxContainer" parent="Drawer/VBox/TopRow" unique_id=741327467]
+[node name="CategoryTabs" type="HBoxContainer" parent="Drawer/VBox/TopRow" unique_id=2058460862]
 layout_mode = 2
+theme_override_constants/separation = 4
 
-[node name="Spacer" type="Control" parent="Drawer/VBox/TopRow" unique_id=867150911]
+[node name="Spacer" type="Control" parent="Drawer/VBox/TopRow" unique_id=965436152]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="AtmoLabel" type="Label" parent="Drawer/VBox/TopRow" unique_id=1355762310]
+[node name="AtmoLabel" type="Label" parent="Drawer/VBox/TopRow" unique_id=1299270093]
 layout_mode = 2
 text = "Atmo: 0"
 
-[node name="PlaceBtn" type="Button" parent="Drawer/VBox/TopRow" unique_id=978843595]
+[node name="ModeRow" type="HBoxContainer" parent="Drawer/VBox" unique_id=1085912958]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PlaceBtn" type="Button" parent="Drawer/VBox/ModeRow" unique_id=1217901681]
 layout_mode = 2
 text = "Place"
 
-[node name="MoveBtn" type="Button" parent="Drawer/VBox/TopRow" unique_id=1921798256]
+[node name="MoveBtn" type="Button" parent="Drawer/VBox/ModeRow" unique_id=201904288]
 layout_mode = 2
 text = "Move (M)"
 
-[node name="SellBtn" type="Button" parent="Drawer/VBox/TopRow" unique_id=728658649]
+[node name="SellBtn" type="Button" parent="Drawer/VBox/ModeRow" unique_id=1188465788]
 layout_mode = 2
 text = "Sell (X)"
 
-[node name="FloorBtn" type="Button" parent="Drawer/VBox/TopRow" unique_id=912345701]
+[node name="FloorBtn" type="Button" parent="Drawer/VBox/ModeRow" unique_id=775864851]
 layout_mode = 2
-text = "Floor"
+text = "Floor (F)"
 
-[node name="Scroll" type="ScrollContainer" parent="Drawer/VBox" unique_id=131215035]
+[node name="ModeSpacer" type="Control" parent="Drawer/VBox/ModeRow" unique_id=513037013]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseBtn" type="Button" parent="Drawer/VBox/ModeRow"]
+layout_mode = 2
+text = "Close (B)"
+
+[node name="HintLabel" type="Label" parent="Drawer/VBox/ModeRow" unique_id=2095990561]
+layout_mode = 2
+text = "R flip"
+horizontal_alignment = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Drawer/VBox" unique_id=1455730742]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 vertical_scroll_mode = 0
 
-[node name="ItemRow" type="HBoxContainer" parent="Drawer/VBox/Scroll" unique_id=954490201]
+[node name="ItemRow" type="HBoxContainer" parent="Drawer/VBox/Scroll" unique_id=1055646225]
 layout_mode = 2
-
-[node name="HintLabel" type="Label" parent="Drawer/VBox" unique_id=1351260867]
-layout_mode = 2
-text = "B Close | R Flip | Scroll/Tab Cycle | Right-Click Cancel"
-horizontal_alignment = 1
+theme_override_constants/separation = 4

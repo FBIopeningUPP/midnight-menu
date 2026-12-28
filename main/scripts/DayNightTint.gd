@@ -1,8 +1,8 @@
 extends CanvasModulate
 
-@export var morning_color: Color = Color(1, 1, 1)
-@export var evening_color: Color = Color(1, 0.88, 0.75)
-@export var midnight_color: Color = Color(0.55, 0.6, 0.8)
+@export var morning_color: Color = Color(0.92, 0.88, 0.8)
+@export var evening_color: Color = Color(0.88, 0.72, 0.58)
+@export var midnight_color: Color = Color(0.5, 0.56, 0.78)
 
 func _ready() -> void:
 	GameClock.time_updated.connect(_on_time_updated)

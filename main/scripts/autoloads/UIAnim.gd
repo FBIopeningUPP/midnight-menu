@@ -1,5 +1,8 @@
 extends Node
 
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
 func pop_in(control: Control, duration: float = 0.22) -> void:
 	AudioDirector.play_sfx_id("menu-open", 0.02)
 	control.visible = true

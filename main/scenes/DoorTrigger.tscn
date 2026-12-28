@@ -10,3 +10,19 @@ script = ExtResource("1_door")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=835321419]
 shape = SubResource("RectangleShape2D_door")
+
+[node name="Mat" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -10.0
+offset_top = -4.0
+offset_right = 10.0
+offset_bottom = 4.0
+color = Color(0.94902, 0.756863, 0.490196, 0.4)
+
+[node name="PromptLabel" type="Label" parent="."]
+offset_left = -28.0
+offset_top = -22.0
+offset_right = 28.0
+offset_bottom = -10.0
+text = "▼ Exit"
+horizontal_alignment = 1
