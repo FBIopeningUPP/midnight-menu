@@ -74,9 +74,9 @@ func _build_comment(quality: String, wait_ratio: float, saw_dirty: bool, score: 
 	if saw_dirty:
 		return "Table wasnt wiped down"
 	if wait_ratio < 0.25:
-		return "long wait almosft left"
+		return "long wait, almost left"
 	if quality == "perfect" and score >= 4.5:
 		return "best late night plate in town"
 	if score >= 4:
-		return "warm quick woudl come back"
+		return "warm, quick, would come back"
 	return "decent spot nothing fancy"

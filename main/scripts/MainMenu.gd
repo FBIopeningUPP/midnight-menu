@@ -66,9 +66,12 @@ func _on_new_game() -> void:
 	Rating.reputation = 0
 	Rating.reviews_count = 0
 	Rating.restaurant_stage = 1
+	Rating.reset_daily_reviews()
+	Economy.roll_next_day_market()
 	Inventory.stock_clear()
 	OrderBus.reset_daily_stats()
 	Journal.clear_all()
 	SaveManager.pending_build = []
+	SaveManager.pending_staff = []
 	GameClock._timer = 0
 	_fade_to_diner()

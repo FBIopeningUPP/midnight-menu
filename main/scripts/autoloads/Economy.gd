@@ -61,11 +61,11 @@ func get_price_trend(id: String) -> String:
 	
 func get_bulk_price(id: String, qty: int) -> int:
 	var unit := float(get_price(id))
-	var discount := 1
+	var discount := 1.0
 	if qty >= 10:
 		discount = 0.7
 	elif qty >= 5:
-		discount = 0
+		discount = 0.9
 	return maxi(1, int(round(unit * qty * discount)))
 
 func get_spawn_interval() -> float:

@@ -12,6 +12,14 @@ var _spawn_timer: float = 5
 
 func _ready() -> void:
 	GameClock.day_ended.connect(_on_day_ended)
+	if not SaveManager.pending_staff.is_empty():
+		var waiter_scene := preload("res://scenes/Waiter.tscn")
+		var chef_scene := preload("res://scenes/Chef.tscn")
+		for role in SaveManager.pending_staff:
+			var s: Node2D = waiter_scene.instantiate() if role == "waiter" else chef_scene.instantiate()
+			s.global_position = Vector2(160, 120)
+			add_child(s)
+		SaveManager.pending_staff = []
 	GameClock.phase_changed.connect(_on_phase_music)
 	_on_phase_music(["PREP", "SERVICE", "CLOSED"][GameClock.phase])
 	if GameClock.day == 1:

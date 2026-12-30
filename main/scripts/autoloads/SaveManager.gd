@@ -9,6 +9,7 @@ signal game_loaded
 signal recovered_from_backup
 
 var pending_build: Array = []
+var pending_staff: Array = []
 
 func save_game() -> void:
 	var build_data: Array = []
@@ -57,6 +58,7 @@ func build_save_dict(build_data: Array) -> Dictionary:
 			"weather": Economy.weather,
 			"prices": Economy.current_prices.duplicate(true),
 			"build": build_data.duplicate(true),
+			"staff": _collect_staff_data(),
 		},
 	}
 
@@ -79,6 +81,7 @@ func apply_save_dict(data: Dictionary) -> void:
 	Economy.current_prices = w["prices"].duplicate(true)
 	
 	pending_build = w["build"]
+	pending_staff = w.get("staff", [])
 	var bm := _get_build_manager()
 	if bm:
 		bm.load_save_data(pending_build)
@@ -165,6 +168,17 @@ func _restore_stock(raw: Variant) -> Dictionary:
 			"spoil_rate": clampf(float(item.get("spoil_rate", 0.2)), 0.01, 1),
 		}
 	return restored
+
+func _collect_staff_data() -> Array:
+	var staff_data: Array = []
+	var scene := get_tree().current_scene
+	if scene != null:
+		for child in scene.get_children():
+			if child.name.begins_with("Waiter"):
+				staff_data.append("waiter")
+			elif child.name.begins_with("Chef"):
+				staff_data.append("chef")
+	return staff_data
 
 func _get_build_manager() -> BuildManager:
 	return BuildManager.instance
