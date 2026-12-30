@@ -117,7 +117,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 16, 240)
 
 [node name="Stove" parent="." unique_id=1951784222 instance=ExtResource("3_stove")]
-position = Vector2(216, 88)
+position = Vector2(224, 72)
 recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
 
 [node name="Light" type="PointLight2D" parent="Stove"]
@@ -127,7 +127,7 @@ texture = SubResource("light_texture")
 texture_scale = 1.5
 
 [node name="Table" parent="." unique_id=1441920147 instance=ExtResource("4_table")]
-position = Vector2(104, 168)
+position = Vector2(96, 152)
 menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
 
 [node name="Light" type="PointLight2D" parent="Table"]
@@ -137,7 +137,7 @@ texture = SubResource("light_texture")
 texture_scale = 1.5
 
 [node name="Table2" parent="." unique_id=1336519287 instance=ExtResource("4_table")]
-position = Vector2(200, 168)
+position = Vector2(224, 152)
 table_id = 2
 menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
 

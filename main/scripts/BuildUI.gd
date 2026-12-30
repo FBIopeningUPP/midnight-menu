@@ -45,6 +45,8 @@ func _ready() -> void:
 	sell_btn.pressed.connect(func(): _bm._set_mode(_bm.Mode.SELL))
 	floor_btn.pressed.connect(func(): _bm.cycle_floor_style())
 	close_btn.pressed.connect(func(): _bm.set_build_mode(false))
+	for b in [place_btn, move_btn, sell_btn, floor_btn, close_btn]:
+		UIAnim.attach_bounce(b, 1.04)
 	
 	_build_category_tabs()
 	_on_atmosphere_changed(_bm.get_total_atmosphere())
@@ -59,6 +61,7 @@ func _build_category_tabs() -> void:
 		btn.button_pressed = (cat_val == _active_cat)
 		btn.pressed.connect(_on_category_pressed.bind(cat_val))
 		cat_tabs.add_child(btn)
+		UIAnim.attach_bounce(btn, 1.04)
 		_cat_buttons[cat_val] = btn
 
 func _on_category_pressed(cat_val: int) -> void:
@@ -82,7 +85,7 @@ func _rebuild_items() -> void:
 			continue
 		
 		var card := Button.new()
-		card.custom_minimum_size = Vector2(60, 52)
+		card.custom_minimum_size = Vector2(78, 62)
 		card.toggle_mode = true
 		card.pressed.connect(func(): _bm.select_prop(i))
 		
@@ -94,7 +97,7 @@ func _rebuild_items() -> void:
 		
 		var icon := TextureRect.new()
 		icon.texture = prop.texture
-		icon.custom_minimum_size = Vector2(20, 20)
+		icon.custom_minimum_size = Vector2(28, 28)
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -102,6 +105,8 @@ func _rebuild_items() -> void:
 		
 		var name_lbl := Label.new()
 		name_lbl.text = prop.display_name
+		name_lbl.clip_text = true
+		name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_lbl.add_theme_font_size_override("font_size", 8)
 		name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -121,7 +126,7 @@ func _rebuild_items() -> void:
 func _build_floor_cards() -> void:
 	for i in _bm.FLOOR_STYLES.size():
 		var card := Button.new()
-		card.custom_minimum_size = Vector2(60, 52)
+		card.custom_minimum_size = Vector2(78, 62)
 		card.toggle_mode = true
 		card.pressed.connect(func(): _bm.set_floor_style(i))
 		var vb := VBoxContainer.new()
@@ -130,7 +135,7 @@ func _build_floor_cards() -> void:
 		vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		card.add_child(vb)
 		var swatch := ColorRect.new()
-		swatch.custom_minimum_size = Vector2(20, 20)
+		swatch.custom_minimum_size = Vector2(28, 28)
 		swatch.color = _bm.FLOOR_STYLES[i] * Color(0.78, 0.72, 0.64)
 		swatch.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE

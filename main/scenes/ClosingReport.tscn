@@ -26,6 +26,7 @@ theme_override_constants/separation = 6
 [node name="TitleLabel" type="Label" parent="Panel/VBox" unique_id=1694413506]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.62, 1)
 text = "Day Complete"
 horizontal_alignment = 1
 
