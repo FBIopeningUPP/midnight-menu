@@ -1,7 +1,7 @@
 class_name RecipeCatalog
 extends RefCounted
 
-const DISH_DIR := "res://assets/sprites/food/ghostpixells_dishes/"
+const DISH_DIR := "res://assets/sprites/food/ghostpixxells_dishes/"
 
 static func build_extras() -> Array[Recipe]:
 	var list: Array[Recipe] = []

@@ -26,13 +26,23 @@ func _ready() -> void:
 	current_prices = BASE_PRICES.duplicate()
 
 func add_money(amount: int, reason: String = "Sale") -> void:
-	if amount <= 0 or money < amount:
+	if amount <= 0:
 		return
-	money -= amount
+	money += amount
 	daily_revenue += amount
+	_log_tx(reason, amount)
+	money_changed.emit(money, amount)
+
+func spend_money(amount: int, reason: String = "Purchase") -> bool:
+	if amount <= 0:
+		return true
+	if money < amount:
+		return false
+	money -= amount
+	daily_expenses += amount
 	_log_tx(reason, -amount)
 	money_changed.emit(money, -amount)
-	return
+	return true
 
 func record_demand(ingredient_id: String, qty: int = 1) -> void:
 	demand_counts[ingredient_id] = int(demand_counts.get(ingredient_id, 0)) + qty

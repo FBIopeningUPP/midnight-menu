@@ -2,7 +2,7 @@ extends Actor2D
 
 enum State {IDLE, GOING_TO_STOVE, GOING_TO_TABLE, GOING_TO_CLEAN, RESTING}
 
-@export var base_speed: float = 7
+@export var base_speed: float = 70
 @export var wage: int = 15
 
 var state: State = State.IDLE

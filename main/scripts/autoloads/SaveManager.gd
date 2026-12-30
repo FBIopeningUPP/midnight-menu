@@ -2,7 +2,7 @@ extends Node
 
 const SAVE_PATH := "user://midnight_menu_save.json"
 const BACKUP_PATH := "user://midnight_menu_save.json.bak"
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 
 signal game_saved
 signal game_loaded
@@ -86,6 +86,8 @@ func apply_save_dict(data: Dictionary) -> void:
 
 func migrate(raw: Dictionary) -> Dictionary:
 	var ver := int(raw.get("version", 1))
+	if ver >= 2 or raw.has("player"):
+		return raw
 	if ver == 1:
 		return {
 			"version": 2,
