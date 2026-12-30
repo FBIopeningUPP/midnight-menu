@@ -2,6 +2,10 @@ extends Actor2D
 
 enum State {IDLE, GOING_TO_STOVE, RESTING}
 
+@export var wage: int = 20
+var skill_level: int = 1
+var happiness: float = 100
+
 var state: State = State.IDLE
 var target_stove: Node2D = null
 var target_recipe: Recipe = null

@@ -56,11 +56,9 @@ func _on_phase_music(new_phase: String) -> void:
 
 func _on_day_ended(_day: int) -> void:
 	var wages: int = 0
-	for child in get_children():
-		if child.is_in_group("waiter"):
-			wages += WAITER_WAGE
-		elif child.is_in_group("chef"):
-			wages += CHEF_WAGE
+	for staff in get_tree().get_nodes_in_group("staff"):
+		if "wage" in staff:
+			wages += int(staff.wage)
 	if wages > 0:
 		Economy.spend_money(wages, "Staff Wages")
 
