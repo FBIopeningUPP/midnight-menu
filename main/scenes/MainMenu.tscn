@@ -1,10 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://d0a8kkud4on1u"]
 
 [ext_resource type="Script" uid="uid://cf7lcaxeuvnyx" path="res://scripts/MainMenu.gd" id="1_mainmenu"]
 
 [sub_resource type="StyleBoxEmpty" id="card_empty"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1084316385]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mainmenu")
 
-[node name="BG" type="ColorRect" parent="."]
+[node name="BG" type="ColorRect" parent="." unique_id=1931516641]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.05, 0.06, 0.1, 1)
 
-[node name="LiveBG" type="SubViewportContainer" parent="."]
+[node name="LiveBG" type="SubViewportContainer" parent="." unique_id=1616152569]
 modulate = Color(0.4, 0.42, 0.55, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -33,12 +33,12 @@ grow_vertical = 2
 mouse_filter = 2
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="LiveBG"]
+[node name="SubViewport" type="SubViewport" parent="LiveBG" unique_id=1146285840]
 handle_input_locally = false
-size = Vector2i(320, 240)
+size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=981715326]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,56 +46,56 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Card" type="PanelContainer" parent="Center"]
-theme_override_styles/panel = SubResource("card_empty")
+[node name="Card" type="PanelContainer" parent="Center" unique_id=478999263]
 layout_mode = 2
+theme_override_styles/panel = SubResource("card_empty")
 
-[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+[node name="VBox" type="VBoxContainer" parent="Center/Card" unique_id=1354806880]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="TitleLabel" type="Label" parent="Center/Card/VBox"]
+[node name="TitleLabel" type="Label" parent="Center/Card/VBox" unique_id=776751205]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "MIDNIGHT MENU"
 horizontal_alignment = 1
 
-[node name="SubLabel" type="Label" parent="Center/Card/VBox"]
+[node name="SubLabel" type="Label" parent="Center/Card/VBox" unique_id=1603547555]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Bellweather Diner"
 horizontal_alignment = 1
 
-[node name="HintLabel" type="Label" parent="Center/Card/VBox"]
+[node name="HintLabel" type="Label" parent="Center/Card/VBox" unique_id=1735325328]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.78, 0.85, 0.85)
 theme_override_font_sizes/font_size = 8
 text = "WASD • E • Esc"
 horizontal_alignment = 1
 
-[node name="ContinueBtn" type="Button" parent="Center/Card/VBox"]
+[node name="ContinueBtn" type="Button" parent="Center/Card/VBox" unique_id=1358395044]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Continue"
 
-[node name="NewGameBtn" type="Button" parent="Center/Card/VBox"]
+[node name="NewGameBtn" type="Button" parent="Center/Card/VBox" unique_id=1131059720]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "New Game"
 
-[node name="QuitBtn" type="Button" parent="Center/Card/VBox"]
+[node name="QuitBtn" type="Button" parent="Center/Card/VBox" unique_id=1887651502]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit"
 
-[node name="FadeRect" type="ColorRect" parent="."]
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1470251946]
 visible = false
 layout_mode = 1
 anchors_preset = 15

@@ -1,47 +1,94 @@
 extends Actor2D
 
-enum State {IDLE, GOING_TO_STOVE}
+enum State {IDLE, GOING_TO_STOVE, RESTING}
 
 var state: State = State.IDLE
 var target_stove: Node2D = null
 var target_recipe: Recipe = null
+var current_order_id: int = -1
+
+var fatigue: float = 0
+var skill_xp: float = 0
 
 func _ready() -> void:
 	add_to_group("chef")
 	sprite.modulate = Color(1, 0.95, 0.85)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if GameClock.phase != GameClock.Phase.SERVICE:
+		_release_current()
 		state = State.IDLE
 		play_idle()
 		return
+	
+	if state == State.RESTING:
+		play_idle()
+		fatigue = maxf(0, fatigue - delta * 18)
+		if fatigue <= 10:
+			state = State.IDLE
+		return
+	
+	fatigue = minf(100, fatigue + delta * 1.4)
+	if fatigue >= 95 and state == State.IDLE:
+		state = State.RESTING
+		return
+	
 	match state:
 		State.IDLE:
-			_find_order_to_cook()
+			_claim_work()
 		State.GOING_TO_STOVE:
 			if target_stove == null or target_stove.state != target_stove.State.IDLE:
+				_release_current()
 				state = State.IDLE
 				return
 			move_toward_pos(target_stove.global_position + Vector2(0, 14))
 			if global_position.distance_to(target_stove.global_position + Vector2(0, 14)) < 10:
-				_start_cooking_on_stove()
+				_commit_and_cook()
 				state = State.IDLE
 
-func _find_order_to_cook() -> void:
-	var needed_recipe: Recipe = null
-	for node in get_tree().get_nodes_in_group("table"):
-		if node.wanted_recipe != null and not node._eating:
-			needed_recipe = node.wanted_recipe
-			break
-	if needed_recipe == null:
+func _claim_work() -> void:
+	var free_stove := _find_free_stove()
+	if free_stove == null:
 		return
-
-	for stove in get_tree().get_nodes_in_group("stove"):
-		if stove.state == stove.State.IDLE and needed_recipe in stove.recipes:
-			target_stove = stove
-			target_recipe = needed_recipe
+	var ord := OrderBus.claim_next_order(name, free_stove.recipes)
+	if ord.is_empty():
+		return
+	
+	for r in free_stove.recipes:
+		if r != null and r.id == ord["recipe_id"]:
+			target_recipe = r
+			target_stove = free_stove
+			current_order_id = ord["id"]
 			state = State.GOING_TO_STOVE
 			return
+	
+	OrderBus.release_order(ord["id"])
 
-func _start_cooking_on_stove() -> void:
-	target_stove.try_cook(target_recipe)
+func _commit_and_cook() -> void:
+	var ord := OrderBus.get_order(current_order_id)
+	if not ord.is_empty() and not ord["reserved"].is_empty():
+		Inventory.release_dict(ord["reserved"])
+		ord["reserved"] = {}
+	
+	if target_stove.try_cook(target_recipe):
+		skill_xp += 1
+		fatigue = minf(100, fatigue + 4)
+	else:
+		OrderBus.release_order(current_order_id)
+	
+	current_order_id = -1
+	target_stove = null
+	target_recipe = null
+
+func _release_current() -> void:
+	if current_order_id != -1:
+		OrderBus.release_order(current_order_id)
+		current_order_id = -1
+	target_stove = null
+	target_recipe = null
+
+func _find_free_stove() -> Node2D:
+	for s in get_tree().get_nodes_in_group("stove"):
+		if s.state == s.State.IDLE:
+			return s
+	return null

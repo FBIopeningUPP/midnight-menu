@@ -1,6 +1,6 @@
 extends Actor2D
 
-enum State {IDLE, GOING_TO_STOVE, GOING_TO_TABLE}
+enum State {IDLE, GOING_TO_STOVE, GOING_TO_TABLE, GOING_TO_CLEAN, RESTING}
 
 var state: State = State.IDLE
 var held_recipe: Recipe = null
