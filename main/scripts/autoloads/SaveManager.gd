@@ -1,29 +1,24 @@
 extends Node
 
 const SAVE_PATH := "user://midnight_menu_save.json"
+const BACKUP_PATH := "user://midnight_menu_save.json.bak"
 const SAVE_VERSION := 1
+
 signal game_saved
 signal game_loaded
+signal recovered_from_backup
+
 var pending_build: Array = []
+
 func save_game() -> void:
 	var build_data: Array = []
 	var bm := _get_build_manager()
 	if bm:
 		build_data = bm.get_save_data()
-	var data := {
-		"version": SAVE_VERSION,
-		"day": GameClock.day,
-		"hour": GameClock.hour,
-		"minute": GameClock.minute,
-		"phase": int(GameClock.phase),
-		"money": Economy.money,
-		"stars": Rating.stars,
-		"reputation": Rating.reputation,
-		"restaurant_stage": Rating.restaurant_stage,
-		"stock": Inventory.stock,
-		"build": build_data,
-		"journal": Journal.entries,
-	}
+	
+	var data := build_save_dict(build_data)
+	_backup_existing_save()
+	
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_error("SaveManager: couldnt open save file for writing")
@@ -32,38 +27,127 @@ func save_game() -> void:
 	game_saved.emit()
 
 func load_game() -> bool:
-	if not FileAccess.file_exists(SAVE_PATH):
-		return false
-	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if file == null:
-		return false
-	var parsed = JSON.parse_string(file.get_as_text())
-	if typeof(parsed) != TYPE_DICTIONARY:
-		return false
-	var data: Dictionary = _migrate(parsed)
-	GameClock.day = int(data.get("day", 1))
-	GameClock.hour = int(data.get("hour", 8))
-	GameClock.minute = int(data.get("minute", 0))
-	GameClock.phase = int(data.get("phase", 0)) as GameClock.Phase
-	GameClock.time_updated.emit(GameClock.day, GameClock.hour, GameClock.minute)
-	Economy.money = int(data.get("money", 250))
-	Rating.stars = float(data.get("stars", 2.5))
-	Rating.reputation = int(data.get("reputation", 0))
-	Rating.restaurant_stage = int(data.get("restaurant_stage", 1))
-	Inventory.stock = _restore_stock(data.get("stock", {}))
-	Journal.entries.assign(data.get("journal", []))
+	var data := _read_json_dict(SAVE_PATH)
+	if data.is_empty():
+		data = _read_json_dict(BACKUP_PATH)
+		if data.is_empty():
+			return false
+		recovered_from_backup.emit()
 	
-	pending_build = data.get("build", [])
+	data = migrate(data)
+	data = validate(data)
+	apply_save_dict(data)
+	game_loaded.emit()
+	return true
+
+func build_save_dict(build_data: Array) -> Dictionary:
+	return {
+		"version": SAVE_VERSION,
+		"player": {
+			"money": Economy.money,
+			"stars": Rating.stars,
+			"reputation": Rating.reputation,
+			"stock": Inventory.stock.duplicate(true),
+			"journal": Journal.entries.duplicate(true),
+			"mystery_solved": Journal.mystery_solved,
+		},
+		"world": {
+			"day": GameClock.day,
+			"restaurant_stage": Rating.restaurant_stage,
+			"weather": Economy.weather,
+			"prices": Economy.current_prices.duplicate(true),
+			"build": build_data.duplicate(true),
+		},
+	}
+
+func apply_save_dict(data: Dictionary) -> void:
+	var p: Dictionary = data["player"]
+	var w: Dictionary = data["world"]
+	
+	Economy.money = int(p["money"])
+	Rating.stars = float(p["stars"])
+	Rating.reputation = int(p["reputation"])
+	Inventory.stock = _restore_stock(p["stock"])
+	Inventory.reserved.clear()
+	
+	Journal.entries.assign(p["journal"])
+	Journal.mystery_solved = bool(p["mystery_solved"])
+	
+	GameClock.day = int(w["day"])
+	Rating.restaurant_stage = int(w["restaurant_stage"])
+	Economy.weather = str(w["weather"])
+	Economy.current_prices = w["prices"].duplicate(true)
+	
+	pending_build = w["build"]
 	var bm := _get_build_manager()
 	if bm:
 		bm.load_save_data(pending_build)
 		pending_build = []
-	
-	game_loaded.emit()
-	return true
 
-func _get_build_manager() -> Node:
-	return BuildManager.instance
+func migrate(raw: Dictionary) -> Dictionary:
+	var ver := int(raw.get("version", 1))
+	if ver == 1:
+		return {
+			"version": 2,
+			"player": {
+				"money": raw.get("money", 250),
+				"stars": raw.get("stars", 2.5),
+				"reputation": raw.get("reputation", 0),
+				"stock": raw.get("stock", {}),
+				"journal": raw.get("journal", []),
+				"mystery_solved": raw.get("mystery_solved", false),
+			},
+			"world": {
+				"day": raw.get("day", 1),
+				"restaurant_stage": raw.get("restaurant_stage", 1),
+				"weather": "clear",
+				"prices": Economy.BASE_PRICES.duplicate(),
+				"build": raw.get("build", []),
+			},
+		}
+	return raw
+func validate(data: Dictionary) -> Dictionary:
+	var p: Dictionary = data.get("player", {}) if typeof(data.get("player")) == TYPE_DICTIONARY else {}
+	var w: Dictionary = data.get("world", {}) if typeof(data.get("world")) == TYPE_DICTIONARY else {}
+	p["money"] = maxi(0, int(p.get("money", 250)))
+	p["stars"] = clampf(float(p.get("stars", 2.5)), 1.0, 5.0)
+	p["reputation"] = maxi(0, int(p.get("reputation", 0)))
+	p["stock"] = _restore_stock(p.get("stock", {}))
+	p["journal"] = p.get("journal", []) if typeof(p.get("journal")) == TYPE_ARRAY else []
+	p["mystery_solved"] = bool(p.get("mystery_solved", false))
+	w["day"] = maxi(1, int(w.get("day", 1)))
+	w["restaurant_stage"] = clampi(int(w.get("restaurant_stage", 1)), 1, 5)
+	var weather_val := str(w.get("weather", "clear"))
+	w["weather"] = weather_val if weather_val in Economy.WEATHERS else "clear"
+	w["prices"] = w.get("prices", Economy.BASE_PRICES.duplicate()) if typeof(w.get("prices")) == TYPE_DICTIONARY else Economy.BASE_PRICES.duplicate()
+	w["build"] = w.get("build", []) if typeof(w.get("build")) == TYPE_ARRAY else []
+	return {
+		"version": SAVE_VERSION,
+		"player": p,
+		"world": w,
+	}
+
+func _backup_existing_save() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	var src := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if src == null:
+		return
+	var dst := FileAccess.open(BACKUP_PATH, FileAccess.WRITE)
+	if dst == null:
+		return
+	dst.store_string(src.get_as_text())
+
+func _read_json_dict(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {}
+	var parsed = JSON.parse_string(file.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return {}
+	return parsed
 
 func _restore_stock(raw: Variant) -> Dictionary:
 	var restored := {}
@@ -74,15 +158,11 @@ func _restore_stock(raw: Variant) -> Dictionary:
 		if typeof(item) != TYPE_DICTIONARY:
 			continue
 		restored[id] = {
-			"amount": int(item.get("amount", 0)),
-			"freshness": float(item.get("freshness", 1)),
-			"spoil_rate": float(item.get("spoil_rate", 0.2)),
+			"amount": maxi(0, int(item.get("amount", 0))),
+			"freshness": clampf(float(item.get("freshness", 1)), 0, 1),
+			"spoil_rate": clampf(float(item.get("spoil_rate", 0.2)), 0.01, 1),
 		}
 	return restored
 
-
-func _migrate(data: Dictionary) -> Dictionary:
-	var ver: int = data.get("version", 1)
-	if ver < SAVE_VERSION:
-		data["version"] = SAVE_VERSION
-	return data
+func _get_build_manager() -> BuildManager:
+	return BuildManager.instance

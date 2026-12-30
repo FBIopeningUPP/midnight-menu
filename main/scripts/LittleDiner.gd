@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 		return
 	_spawn_timer -= delta
 	if _spawn_timer <= 0:
-		_spawn_timer = spawn_interval
+		_spawn_timer = Economy.get_spawn_interval()
 		_try_spawn_customer()
 
 func _try_spawn_customer() -> void:

@@ -113,12 +113,21 @@ func _serve_customer(quality: String = "good") -> void:
 	var base_pay := int(round(wanted_recipe.price * mult * value_mult))
 	var total_pay := base_pay + tip
 	Economy.add_money(total_pay, wanted_recipe.display_name)
-
-	var review_score := 4.0
+	
+	var review_score := 4
 	if current_customer != null:
 		current_customer.start_eating(quality)
-		review_score = current_customer.get_review_score()
-	Rating.add_review(review_score)
+		var wait_r: float = clampf(current_customer.patience / current_customer.max_patience, 0, 1)
+		var who: String = current_customer.profile.display_name if current_customer.profile != null else current_customer.personality_id.capitalize()
+		var staff_mood := 100
+		for st in get_tree().get_nodes_in_group("staff"):
+			if "happiness" in st:
+				staff_mood = minf(staff_mood, float(st.happiness))
+		review_score = Rating.submit_detailed_review(
+			who, quality, wait_r, current_customer._saw_dirty, total_pay <= 25, staff_mood
+		)
+	else:
+		Rating.add_review(review_score)
 
 	order_label.text = "%s+$%d" % [tag, total_pay] if tip == 0 else "%s+$%d (+$%d tip)" % [tag, base_pay, tip]
 	AudioDirector.play_sfx_id("plate-place")

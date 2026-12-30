@@ -16,10 +16,12 @@ const RESTAURANT_UPGRADE_COST := 650
 @onready var hire_chef_btn: Button = $Panel/VBox/HireChefBtn
  
 func _ready() -> void:
-	buy_bun_btn.pressed.connect(func(): _buy("bun", 2))
-	buy_patty_bun.pressed.connect(func(): _buy("patty", 4))
-	buy_potato_btn.pressed.connect(func(): _buy("potato", 2))
-	buy_beans_btn.pressed.connect(func(): _buy("coffee_beans", 3))
+	buy_bun_btn.pressed.connect(func(): _buy("bun", Economy.get_price("bun")))
+	buy_patty_bun.pressed.connect(func(): _buy("patty", Economy.get_price("patty")))
+	buy_potato_btn.pressed.connect(func(): _buy("potato", Economy.get_price("potato")))
+	buy_beans_btn.pressed.connect(func(): _buy("coffee_beans", Economy.get_price("coffee_beans")))
+	Economy.market_updated.connect(func(_w): _refresh_prices())
+	_refresh_prices()
 	Inventory.stock_changed.connect(_on_stock_changed)
 	GameClock.phase_changed.connect(_on_phase_changed)
 	hire_waiter_btn.pressed.connect(func(): _hire(waiter_scene, 50, "Hired Waiter"))
@@ -30,6 +32,7 @@ func _ready() -> void:
 	_refresh_stock()
 
 func _buy(id: String, cost: int) -> void:
+	Economy.record_demand(id, 1)
 	if Economy.spend_money(cost, "Bought " + id):
 		Inventory.add_ingredient(id, 1)
 
@@ -89,3 +92,9 @@ func toggle_shop() -> void:
 		UIAnim.pop_out(panel)
 	else:
 		UIAnim.pop_in(panel)
+
+func _refresh_prices() -> void:
+	buy_bun_btn.text = "Bun $%d%s" % [Economy.get_price("bun"), Economy.get_price_trend("bun")]
+	buy_patty_bun.text = "Patty $%d%s" % [Economy.get_price("patty"), Economy.get_price_trend("patty")]
+	buy_potato_btn.text = "Potato $%d%s" % [Economy.get_price("potato"), Economy.get_price_trend("potato")]
+	buy_beans_btn.text = "Beans $%d%s" % [Economy.get_price("beans"), Economy.get_price_trend("beans")]

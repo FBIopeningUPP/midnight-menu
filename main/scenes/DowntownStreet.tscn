@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/PauseMenu.tscn" id="8_pausemenu"]
 [ext_resource type="Script" path="res://scripts/TrafficSpawner.gd" id="9_traffic"]
 [ext_resource type="Script" path="res://scripts/StreetWalkers.gd" id="10_walkers"]
+[ext_resource type="PackedScene" path="res://scenes/JournalUI.tscn" id="11_journalui"]
 
 [sub_resource type="RectangleShape2D" id="bounds_top_shape"]
 size = Vector2(560, 16)
@@ -84,6 +85,8 @@ limit_bottom = 352
 zoom = Vector2(1, 1)
 
 [node name="Hud" parent="." unique_id=1902874945 instance=ExtResource("3_hud")]
+
+[node name="JournalUI" parent="." instance=ExtResource("11_journalui")]
 
 [node name="SupplierNPC" parent="." instance=ExtResource("5_supplier")]
 position = Vector2(208, 148)

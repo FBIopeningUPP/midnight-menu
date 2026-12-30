@@ -77,14 +77,25 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 320, 16)
 
-[node name="WallBottom" type="Sprite2D" parent="."]
+[node name="WallBottomLeft" type="Sprite2D" parent="."]
+z_index = -10
 modulate = Color(0.52, 0.47, 0.55, 1)
 position = Vector2(0, 224)
 texture_repeat = 2
 texture = ExtResource("27_wall")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 320, 16)
+region_rect = Rect2(0, 0, 144, 16)
+
+[node name="WallBottomRight" type="Sprite2D" parent="."]
+z_index = -10
+modulate = Color(0.52, 0.47, 0.55, 1)
+position = Vector2(176, 224)
+texture_repeat = 2
+texture = ExtResource("27_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 144, 16)
 
 [node name="WallLeft" type="Sprite2D" parent="."]
 z_index = -10
@@ -194,7 +205,7 @@ door_label = "STREET"
 script = ExtResource("15_build")
 catalog = Array[ExtResource("20_propdata")]([ExtResource("21_table_prop"), ExtResource("22_stove_prop")])
 menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte")])
-room_bounds = Rect2i(0, 0, 20, 15)
+room_bounds = Rect2i(1, 1, 18, 13)
 
 [node name="BuildUI" parent="." instance=ExtResource("23_buildui")]
 
