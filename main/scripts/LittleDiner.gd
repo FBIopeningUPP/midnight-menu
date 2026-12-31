@@ -1,14 +1,11 @@
 extends Node2D
 
-const WAITER_WAGE := 15
-const CHEF_WAGE := 20
-
 @export var customer_scene: PackedScene = preload("res://scenes/Customer.tscn")
-@export var spawn_interval: float = 5
 @export var regulars: Array[CharacterProfile] = []
-var _spawn_timer: float = 5
+var _spawn_timer: float = 5.0
 
 @onready var door_spawn: Marker2D = $DoorSpawn
+
 
 func _ready() -> void:
 	GameClock.day_ended.connect(_on_day_ended)
@@ -20,30 +17,26 @@ func _ready() -> void:
 			s.global_position = Vector2(160, 120)
 			add_child(s)
 		SaveManager.pending_staff = []
+
 	GameClock.phase_changed.connect(_on_phase_music)
 	_on_phase_music(["PREP", "SERVICE", "CLOSED"][GameClock.phase])
+
 	if GameClock.day == 1:
 		Journal.add_entry("grandma_note", "Grandma's Note", "The diner is yours now. Keep the lights on in Bellweather.")
 		$DialogueBox.show_dialogue([
 			{ "speaker": "Grandma's Note", "text": "The diner is yours now. Keep the lights on." },
 			{ "speaker": "Grandma's Note", "text": "Buy some buns and patties, then open for the evening shift." }
 		])
+
 	var extras := RecipeCatalog.build_extras()
 	for stove in get_tree().get_nodes_in_group("stove"):
-		for r in extras:
-			if not _has_recipe(stove.recipes, r.id):
-				stove.recipes.append(r)
+		_merge_recipes(stove.recipes, extras)
 	for table in get_tree().get_nodes_in_group("table"):
-		for r in extras:
-			if not _has_recipe(table.menu_recipes, r.id):
-				table.menu_recipes.append(r)
-	var bm := get_node_or_null("BuildManager")
-	if bm != null:
-		for r in extras:
-			if not _has_recipe(bm.menu_recipes, r.id):
-				bm.menu_recipes.append(r)
-	var extra_regulars := CharacterCatalog.build_extras()
-	for c in extra_regulars:
+		_merge_recipes(table.menu_recipes, extras)
+	if BuildManager.instance:
+		_merge_recipes(BuildManager.instance.menu_recipes, extras)
+
+	for c in CharacterCatalog.build_extras():
 		var found := false
 		for existing in regulars:
 			if existing != null and existing.id == c.id:
@@ -51,7 +44,9 @@ func _ready() -> void:
 				break
 		if not found:
 			regulars.append(c)
+
 	Journal.mystery_unlocked.connect(_on_mystery_unlocked)
+
 
 func _on_phase_music(new_phase: String) -> void:
 	if new_phase == "PREP":
@@ -62,35 +57,37 @@ func _on_phase_music(new_phase: String) -> void:
 	else:
 		AudioDirector.play_sfx_id("jingle-cafe-close", 0.0)
 
+
 func _on_day_ended(_day: int) -> void:
-	var wages: int = 0
+	var wages := 0
 	for staff in get_tree().get_nodes_in_group("staff"):
 		if "wage" in staff:
 			wages += int(staff.wage)
 	if wages > 0:
 		Economy.spend_money(wages, "Staff Wages")
 
+
 func _process(delta: float) -> void:
 	if GameClock.phase != GameClock.Phase.SERVICE:
 		return
 	_spawn_timer -= delta
-	if _spawn_timer <= 0:
+	if _spawn_timer <= 0.0:
 		_spawn_timer = Economy.get_spawn_interval()
 		_try_spawn_customer()
+
 
 func _try_spawn_customer() -> void:
 	var open_table := _find_open_table()
 	if open_table == null:
 		return
-	open_table.is_reserved = true
 	var customer := customer_scene.instantiate()
 	customer.global_position = door_spawn.global_position
-	customer.target_table = open_table
 	customer.exit_pos = door_spawn.global_position
 	if not regulars.is_empty() and randf() < 0.35:
 		customer.profile = regulars.pick_random()
 	add_child(customer)
 	AudioDirector.play_sfx_id("door-bell", 0.03)
+
 
 func _find_open_table() -> Node2D:
 	for child in get_tree().get_nodes_in_group("table"):
@@ -98,11 +95,16 @@ func _find_open_table() -> Node2D:
 			return child
 	return null
 
-func _has_recipe(arr: Array, id: String) -> bool:
-	for r in arr:
-		if r != null and r.id == id:
-			return true
-	return false
+
+func _merge_recipes(target: Array, extras: Array[Recipe]) -> void:
+	for r in extras:
+		var exists := false
+		for existing in target:
+			if existing != null and existing.id == r.id:
+				exists = true
+				break
+		if not exists:
+			target.append(r)
 
 func _on_mystery_unlocked() -> void:
 	AudioDirector.play_music_id("10_last_piece")

@@ -10,6 +10,7 @@ var is_dirty: bool = false
 var _eating: bool = false
 var _player: Node2D = null
 var current_order_id: int = -1
+var seat_offset: Vector2 = Vector2(0, 14)
 
 @onready var order_label: Label = $OrderLabel
 @onready var serve_zone: Area2D = $ServerZone
@@ -32,6 +33,9 @@ func _process(_delta: float) -> void:
 	if not _eating and wanted_recipe != null and _player.held_recipe == wanted_recipe:
 		_serve_customer()
 
+
+func get_seat_position() -> Vector2:
+	return global_position + seat_offset
 
 func seat_customer(customer: Node2D) -> void:
 	current_customer = customer

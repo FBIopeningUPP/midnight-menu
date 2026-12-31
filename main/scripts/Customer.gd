@@ -131,7 +131,7 @@ func _physics_process(delta: float) -> void:
 				queue_free()
 
 func _walk_to_seat(_delta: float) -> void:
-	var seat := target_table.global_position + Vector2(0, 14)
+	var seat: Vector2 = target_table.get_seat_position() if target_table.has_method("get_seat_position") else target_table.global_position + Vector2(0, 14)
 	move_toward_pos(seat)
 	if global_position.distance_to(seat) < 6.0:
 		if target_table.is_dirty:
@@ -200,19 +200,6 @@ func start_eating(quality: String = "good") -> void:
 
 func get_tip_multiplier() -> float:
 	return _p()["tip"]
-
-func get_review_score() -> float:
-	var base := 4.0
-	if _last_quality == "perfect":
-		base = 5.0
-	elif _last_quality == "undercooked":
-		base = 2.5
-	var wait_ratio := clampf(patience / max_patience, 0.0, 1.0)
-	if wait_ratio < 0.25:
-		base -= 1.0
-	if _saw_dirty:
-		base -= 0.8 * _p()["clean_sens"]
-	return clampf(base, 1.0, 5.0)
 
 func leave() -> void:
 	_set_state(State.LEAVING)

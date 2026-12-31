@@ -5,7 +5,7 @@
 [ext_resource type="Theme" path="res://resources/pixel_label_theme.tres" id="9_theme"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3lj6i"]
-size = Vector2(16, 16)
+size = Vector2(14, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s4wov"]
 size = Vector2(28, 28)
@@ -29,8 +29,10 @@ show_percentage = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1778719649]
 shape = SubResource("RectangleShape2D_3lj6i")
+position = Vector2(0, 3)
 
 [node name="InteractZone" type="Area2D" parent="." unique_id=436214237]
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=367397853]
 shape = SubResource("RectangleShape2D_s4wov")

@@ -8,8 +8,9 @@
 size = Vector2(12, 8)
 
 [node name="Customer" type="CharacterBody2D"]
-collision_layer = 0
-collision_mask = 0
+motion_mode = 1
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_customer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

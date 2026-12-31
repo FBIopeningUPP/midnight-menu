@@ -78,8 +78,9 @@ func _physics_process(delta: float) -> void:
 				_update_held_ui()
 				state = State.IDLE
 				return
-			move_toward_pos(target_table.global_position + Vector2(0, 14))
-			if global_position.distance_to(target_table.global_position + Vector2(0, 14)) < 12:
+			var seat := _seat_pos(target_table)
+			move_toward_pos(seat)
+			if global_position.distance_to(seat) < 12:
 				target_table.serve_from_staff(self)
 				held_label.text = ""
 				_gain_xp(1.0)
@@ -91,8 +92,9 @@ func _physics_process(delta: float) -> void:
 				target_table = null
 				state = State.IDLE
 				return
-			move_toward_pos(target_table.global_position + Vector2(0, 14))
-			if global_position.distance_to(target_table.global_position + Vector2(0, 14)) < 12:
+			var seat := _seat_pos(target_table)
+			move_toward_pos(seat)
+			if global_position.distance_to(seat) < 12:
 				target_table.clean_table()
 				target_table = null
 				_gain_xp(0.5)
@@ -134,6 +136,9 @@ func _gain_xp(amount: float) -> void:
 		skill_level += 1
 		wage += 3
 		FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -10))
+
+func _seat_pos(table: Node2D) -> Vector2:
+	return table.get_seat_position() if table.has_method("get_seat_position") else table.global_position + Vector2(0, 14)
 
 func _update_held_ui() -> void:
 	held_label.text = held_recipe.display_name if held_recipe != null else ""

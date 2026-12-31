@@ -8,7 +8,7 @@ const BAR_DIR := "res://assets/sprites/food/bar_and_cafe_items/"
 const COOK_DIR := "res://assets/sprites/food/slopbot_cooking/"
 
 static func build_all(table_scene: PackedScene, stove_scene: PackedScene, sales_counter_scene: PackedScene) -> Array[PropData]:
-	var list: Array[PropData] = []
+	var list: Array[PropData]
 	
 	list.append(_make("diner_table", "Diner Table", PropData.Category.SEATING, 40, Vector2i(1, 1),
 		load(COOK_DIR + "tiles/counter.png"), table_scene, 2, 1))
@@ -25,11 +25,7 @@ static func build_all(table_scene: PackedScene, stove_scene: PackedScene, sales_
 		["pot_decor", "Cooking Pot", PropData.Category.KITCHEN, 15, "tools/pot.png", 1, 1, false],
 		["pan_decor", "Frying Pan", PropData.Category.KITCHEN, 15, "tools/pan.png", 1, 1, false],
 	]
-	for d in cook_props:
-		var path: String = BAR_DIR + d[4]
-		if ResourceLoader.exists(path):
-			list.append(_make(d[0], d[1], d[2], d[3], Vector2i(1, 1), load(path), null, d[5], d[6], d[7]))
-
+	_append_batch(list, COOK_DIR, cook_props, true)
 	
 	var bar_props := [
 		["coffee_pot_1", "Coffee Pot I", PropData.Category.DRINKS, 35, "Coffe Pot Machine 1.png", 2, 1],
@@ -58,21 +54,19 @@ static func build_all(table_scene: PackedScene, stove_scene: PackedScene, sales_
 		["glass_4", "Glassware IV", PropData.Category.DECOR, 20, "Glass 4.png", 3, 2],
 	]
 	for b in range(1, 7):
-		bar_props.append(["bottle_%d" % b, "Bar Bottle %d" % b, PropData.Category.DECOR, 18, "Liquor Bottle %d.png" % b, 2, 2])
-	for d in bar_props:
-		var path: String = BAR_DIR + d[4]
-		if ResourceLoader.exists(path):
-			list.append(_make(d[0], d[1], d[2], d[3], Vector2i(1, 1), load(path), null, d[5], d[6], false))
+		bar_props.append(["bottle_%d" % b, "Bar Bottle %d" % b, PropData.Category.DECOR, 18, "Liqour Bottle %d.png" % b, 2, 2])
+	_append_batch(list, BAR_DIR, bar_props, false)
 	
+	var cafe_props := [
+		["donuts_2", "Donut Box", PropData.Category.DECOR, 28, "Dounuts2.png", 3, 1],
+		["donuts_3", "Pastry Tray", PropData.Category.DECOR, 32, "Dounuts3.png", 3, 1],
+		["summer_drink", "Iced Drink", PropData.Category.DECOR, 24, "SummerDrinks2.png", 2, 1],
+		["autumn_2", "Autumn Mug", PropData.Category.DECOR, 22, "autumnItem2.png", 3, 1],
+		["autumn_10", "Autumn Decor", PropData.Category.DECOR, 26, "autumnItem10.png", 3, 1],
+	]
 	for i in range(1, 26):
-		var path := "%sCuteCafeFree%d.png" % [CAFE_DIR, i]
-		if ResourceLoader.exists(path):
-			list.append(_make("cute_face_%d" % i, "Cafe Item %d" % i, PropData.Category.DECOR,
-				25 + (i % 4) * 10, Vector2i(1, 1), load(path), null, 2 + (i % 3), 1 if i <= 10 else 2, false))
-	for extra in [["donuts_2", "Donut Box", "Dounuts2.png", 28, 3], ["donuts_3", "Pastry Tray", "Dounuts3.png", 32, 3], ["summer_drink", "Iced Drink", "SummerDrinks2.png", 24, 2], ["autumn_2", "Autumn Mug", "autumnItem2.png", 22, 3], ["autumn_10", "Autumn Decor", "autumnItem10.png", 26, 3]]:
-		var ep: String = CAFE_DIR + extra[2]
-		if ResourceLoader.exists(ep):
-			list.append(_make(extra[0], extra[1], PropData.Category.DECOR, extra[3], Vector2i(1, 1), load(ep), null, extra[4], 1, false))
+		cafe_props.append(["cute_cafe_%d" % i, "Cafe Item %d" % i, PropData.Category.DECOR, 25 + (i % 4) * 10, "CuteCafeFree%d.png" % i, 2 + (i % 3), 1 if 1 <= 10 else 2])
+	_append_batch(list, CAFE_DIR, cafe_props, false)
 	
 	if ResourceLoader.exists(DINER_ATLAS):
 		var diner_tex: Texture2D = load(DINER_ATLAS)
@@ -80,12 +74,21 @@ static func build_all(table_scene: PackedScene, stove_scene: PackedScene, sales_
 			_crop(diner_tex, Rect2(36, 87, 42, 40)), table_scene, 4, 1, true))
 		list.append(_make("diner_sofa", "Diner Sofa", PropData.Category.SEATING, 55, Vector2i(3, 2),
 			_crop(diner_tex, Rect2(84, 99, 42, 26)), null, 5, 1, true))
-			
+	
 	if ResourceLoader.exists(PRO_ATLAS):
 		var pro_tex: Texture2D = load(PRO_ATLAS)
 		list.append(_make("pro_range", "Pro Range", PropData.Category.KITCHEN, 140, Vector2i(2, 1),
-			_slice(pro_tex, 0, 0, 2, 1), stove_scene, 3, 3, true))
+			_crop(pro_tex, Rect2(0, 0, 32, 16)), stove_scene, 3, 3, true))
+	
 	return list
+
+static func _append_batch(list: Array[PropData], base_dir: String, rows: Array, default_blocks: bool) -> void:
+	for d in rows:
+		var path: String = base_dir + d[4]
+		if not ResourceLoader.exists(path):
+			continue
+		var blocks: bool = d[7] if d.size() > 7 else default_blocks
+		list.append(_make(d[0], d[1], d[2], d[3], Vector2i(1, 1), load(path), null, d[5], d[6], blocks))
 
 static func _crop(atlas: Texture2D, region: Rect2) -> AtlasTexture:
 	var at := AtlasTexture.new()
@@ -93,17 +96,11 @@ static func _crop(atlas: Texture2D, region: Rect2) -> AtlasTexture:
 	at.region = region
 	return at
 
-static func _slice(atlas: Texture2D, tile_x: int, tile_y: int, tiles_w: int, tiles_h: int) -> AtlasTexture:
-	var at := AtlasTexture.new()
-	at.atlas = atlas
-	at.region = Rect2(tile_x * 16, tile_y * 16, tiles_w * 16, tiles_h * 16)
-	return at
-
 static func _make(
 	id: String,
 	display_name: String,
 	category: PropData.Category,
-	cost: int, 
+	cost: int,
 	footprint: Vector2i,
 	texture: Texture2D,
 	scene: PackedScene,
@@ -123,4 +120,3 @@ static func _make(
 	p.unlock_stage = unlock_stage
 	p.blocks_walk = blocks_walk
 	return p
-	

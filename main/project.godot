@@ -28,7 +28,6 @@ AudioDirector="*uid://b8le3wpuwviaq"
 FX="*res://scripts/autoloads/FX.gd"
 UIAnim="*res://scripts/autoloads/UIAnim.gd"
 Journal="*res://scripts/autoloads/Journal.gd"
-AssetRegistry="*res://scripts/autoloads/AssetRegistry.gd"
 
 [display]
 
@@ -328,6 +327,12 @@ build_cancel={
 [input_devices]
 
 joypads/ignore_joypad_on_unfocused_application=true
+
+[layer_names]
+
+2d_physics/layer_1="World"
+2d_physics/layer_2="Props"
+2d_physics/layer_3="Actors"
 
 [physics]
 

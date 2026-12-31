@@ -1,7 +1,6 @@
 extends Node
 
 signal money_changed(new_balance: int, delta: int)
-signal transaction_recorded(label: String, amount: int)
 signal market_updated(weather: String)
 
 const BASE_PRICES := {
@@ -58,15 +57,6 @@ func get_price_trend(id: String) -> String:
 	elif cur < base:
 		return "↓"
 	return ""
-	
-func get_bulk_price(id: String, qty: int) -> int:
-	var unit := float(get_price(id))
-	var discount := 1.0
-	if qty >= 10:
-		discount = 0.7
-	elif qty >= 5:
-		discount = 0.9
-	return maxi(1, int(round(unit * qty * discount)))
 
 func get_spawn_interval() -> float:
 	var base := 6
@@ -101,4 +91,3 @@ func reset_daily_stats() -> void:
 
 func _log_tx(label: String, amount: int) -> void:
 	daily_transactions.append({"Label": label, "amount": amount})
-	transaction_recorded.emit(label, amount)

@@ -8,19 +8,23 @@ extends CharacterBody2D
 func move_in_dir(dir: Vector2) -> void:
 	velocity = dir * speed
 	move_and_slide()
-	if dir.x != 0:
-		sprite.flip_h = dir.x < 0
-	if sprite.sprite_frames != null:
-		if dir.length() > 0.1 and sprite.sprite_frames.has_animation("walk"):
-			sprite.play("walk")
-		elif sprite.sprite_frames.has_animation("idle"):
-			sprite.play("idle")
+	if absf(dir.x) > 0.01:
+		sprite.flip_h = dir.x < 0.0
+	_play_anim("walk" if dir.length_squared() > 0.01 else "idle")
 
 func move_toward_pos(pos: Vector2) -> void:
-	var dir := (pos - global_position).normalized()
-	move_in_dir(dir)
+	var to_target := pos - global_position
+	if to_target.length_squared() < 0.01:
+		play_idle()
+		return
+	move_in_dir(to_target.normalized())
 
 func play_idle() -> void:
 	velocity = Vector2.ZERO
-	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("idle"):
-		sprite.play("idle")
+	_play_anim("idle")
+
+func _play_anim(anim_name: String) -> void:
+	if sprite.sprite_frames == null:
+		return
+	if sprite.sprite_frames.has_animation(anim_name) and sprite.animation != anim_name:
+		sprite.play(anim_name)

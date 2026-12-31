@@ -11,6 +11,7 @@ size = Vector2(28, 28)
 size = Vector2(10, 6)
 
 [node name="SupplierNPC" type="Area2D" unique_id=477253809]
+collision_mask = 4
 script = ExtResource("3_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=263252785]
@@ -23,7 +24,7 @@ frame = 25
 shape = SubResource("RectangleShape2D_npc")
 
 [node name="FeetCollider" type="StaticBody2D" parent="."]
-collision_layer = 1
+collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FeetCollider"]
