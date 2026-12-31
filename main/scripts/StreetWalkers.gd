@@ -19,6 +19,7 @@ func _ready() -> void:
 		spr.sprite_frames = FRAMES
 		spr.modulate = d[5]
 		spr.position = Vector2(d[0], d[1])
+		spr.offset = Vector2(0, -8)
 		spr.play("walk")
 		add_child(spr)
 

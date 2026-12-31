@@ -146,13 +146,13 @@ func build_map(path: String) -> void:
 			shadow_layer.add_child(sh)
 		if e.get("solid") != null:
 			var body := StaticBody2D.new()
-			body.collision_layer = 2
+			body.collision_layer = 1
 			body.collision_mask = 0
 			var cs := CollisionShape2D.new()
 			var rs := RectangleShape2D.new()
 			rs.size = Vector2(e["solid"][2], e["solid"][3])
 			cs.shape = rs
-			cs.position = Vector2(float(e["solid"][0]) + rs.size.x / 2.0, float(e["solid"][1]) + rs.size.y / 2.0 - float(e["h"]))
+			cs.position = Vector2(float(e["solid"][0]) + rs.size.x / 2.0, float(e["solid"][1]) + rs.size.y / 2.0 - float(e["foot"][1]) * 16.0)
 			body.add_child(cs)
 			node.add_child(body)
 		if e.has("door"):

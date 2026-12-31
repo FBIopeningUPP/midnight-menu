@@ -385,28 +385,44 @@ func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 	_fit_prop_colliders(node, prop)
 	return node
 
-func _collider_size_for_prop(prop: PropData) -> Vector2:
+func _visual_size_for_prop(prop: PropData) -> Vector2:
 	var max_size := Vector2(prop.footprint) * CELL_SIZE
-	var visual_size := prop.texture.get_size() if prop.texture != null else max_size
-	var size := Vector2(minf(visual_size.x, max_size.x), minf(visual_size.y, max_size.y)) - Vector2(2, 2)
-	return Vector2(maxf(size.x, 6.0), maxf(size.y, 6.0))
+	if prop.texture == null:
+		return max_size
+	var texture_size := prop.texture.get_size()
+	return Vector2(minf(texture_size.x, max_size.x), minf(texture_size.y, max_size.y))
+
+func _collider_size_for_prop(prop: PropData) -> Vector2:
+	var visual_size := _visual_size_for_prop(prop)
+	var width := maxf(6.0, roundf(visual_size.x - 2.0))
+	var height := maxf(6.0, roundf(visual_size.y * 0.625))
+	return Vector2(width, height)
+
+func _collider_offset_for_prop(prop: PropData) -> float:
+	var visual_height := _visual_size_for_prop(prop).y
+	var collider_height := _collider_size_for_prop(prop).y
+	return roundf(visual_height * 0.5 - collider_height * 0.5)
 
 func _fit_prop_colliders(node: Node, prop: PropData) -> void:
 	if not prop.blocks_walk:
 		return
 	var size := _collider_size_for_prop(prop)
+	var offset_y := _collider_offset_for_prop(prop)
 	for child in node.get_children():
 		if child is CollisionShape2D and child.shape is RectangleShape2D:
 			var rect: RectangleShape2D = child.shape.duplicate()
 			rect.size = size
 			child.shape = rect
+			child.position = Vector2(0, offset_y)
 	var zone := node.get_node_or_null("ServerZone/CollisionShape2D")
 	if zone != null and zone.shape is RectangleShape2D:
+		var seat_y := offset_y + size.y * 0.5 + 6.0
 		var zone_rect: RectangleShape2D = zone.shape.duplicate()
-		zone_rect.size = size + Vector2(16, 16)
+		zone_rect.size = Vector2(_visual_size_for_prop(prop).x + 16.0, 24.0)
 		zone.shape = zone_rect
+		zone.position = Vector2(0, seat_y)
 	if "seat_offset" in node:
-		node.seat_offset = Vector2(0, size.y * 0.5 + 8.0)
+		node.seat_offset = Vector2(0, offset_y + size.y * 0.5 + 6.0)
 
 func _pickup_entry(entry: Dictionary) -> void:
 	_moving_entry = entry

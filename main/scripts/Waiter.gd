@@ -138,7 +138,8 @@ func _gain_xp(amount: float) -> void:
 		FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -10))
 
 func _seat_pos(table: Node2D) -> Vector2:
-	return table.get_seat_position() if table.has_method("get_seat_position") else table.global_position + Vector2(0, 14)
+	var seat: Vector2 = table.get_seat_position() if table.has_method("get_seat_position") else table.global_position + Vector2(0, 14)
+	return seat + Vector2(0, 8)
 
 func _update_held_ui() -> void:
 	held_label.text = held_recipe.display_name if held_recipe != null else ""

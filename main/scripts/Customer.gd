@@ -132,6 +132,9 @@ func _physics_process(delta: float) -> void:
 
 func _walk_to_seat(_delta: float) -> void:
 	var seat: Vector2 = target_table.get_seat_position() if target_table.has_method("get_seat_position") else target_table.global_position + Vector2(0, 14)
+	if absf(global_position.x - seat.x) > 4.0 and global_position.y > seat.y + 6.0:
+		move_toward_pos(Vector2(seat.x, global_position.y))
+		return
 	move_toward_pos(seat)
 	if global_position.distance_to(seat) < 6.0:
 		if target_table.is_dirty:

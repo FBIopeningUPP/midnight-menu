@@ -66,7 +66,7 @@ y_sort_enabled = true
 script = ExtResource("10_walkers")
 
 [node name="Player" parent="." unique_id=2009931366 instance=ExtResource("1_player")]
-position = Vector2(128, 150)
+position = Vector2(128, 158)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 enabled = true
