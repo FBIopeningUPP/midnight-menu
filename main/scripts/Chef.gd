@@ -9,7 +9,7 @@ var skill_level: int = 1
 var happiness: float = 100
 
 var state: State = State.IDLE
-var target_stove: Node2D = null
+var target_stove: Stove = null
 var target_recipe: Recipe = null
 var current_order_id: int = -1
 var role: String = "chef"
@@ -93,8 +93,9 @@ func _release_current() -> void:
 	target_stove = null
 	target_recipe = null
 
-func _find_free_stove() -> Node2D:
-	for s in get_tree().get_nodes_in_group("stove"):
-		if s.state == s.State.IDLE:
-			return s
+func _find_free_stove() -> Stove:
+	for node in get_tree().get_nodes_in_group("stove"):
+		var stove := node as Stove
+		if stove != null and stove.state == stove.State.IDLE:
+			return stove
 	return null

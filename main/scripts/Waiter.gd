@@ -12,8 +12,8 @@ enum State {IDLE, GOING_TO_STOVE, GOING_TO_TABLE, GOING_TO_CLEAN, RESTING}
 var state: State = State.IDLE
 var held_recipe: Recipe = null
 var held_quality: String = "good"
-var target_stove: Node2D = null
-var target_table: Node2D = null
+var target_stove: Stove = null
+var target_table: Table = null
 var role: String = "waiter"
 var fatigue: float = 0
 var happiness: float = 100
@@ -106,32 +106,36 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				
 func _find_work() -> void:
-	for stove in get_tree().get_nodes_in_group("stove"):
-		if stove.state == stove.State.READY:
-			var urgent := _find_most_urgent(stove.current_recipe)
-			if urgent != null:
-				target_stove = stove
-				target_table = urgent
-				state = State.GOING_TO_STOVE
-				return
+	for node in get_tree().get_nodes_in_group("stove"):
+		var stove := node as Stove
+		if stove == null or stove.state != stove.State.READY:
+			continue
+		var urgent := _find_most_urgent(stove.current_recipe)
+		if urgent != null:
+			target_stove = stove
+			target_table = urgent
+			state = State.GOING_TO_STOVE
+			return
 	
-	for t in get_tree().get_nodes_in_group("table"):
-		if t.is_dirty and t.current_customer == null:
-			target_table = t
+	for node in get_tree().get_nodes_in_group("table"):
+		var table := node as Table
+		if table != null and table.is_dirty and table.current_customer == null:
+			target_table = table
 			state = State.GOING_TO_CLEAN
 			return
 	play_idle()
 
-func _find_most_urgent(recipe: Recipe) -> Node2D:
-	var best: Node2D = null
+func _find_most_urgent(recipe: Recipe) -> Table:
+	var best: Table = null
 	var lowest_patience := INF
-	for t in get_tree().get_nodes_in_group("table"):
-		if t.wanted_recipe != recipe or not t.is_waiting_for_food():
+	for node in get_tree().get_nodes_in_group("table"):
+		var table := node as Table
+		if table == null or table.wanted_recipe != recipe or not table.is_waiting_for_food():
 			continue
-		var customer_patience: float = t.current_customer.patience if t.current_customer != null else 999
+		var customer_patience: float = table.current_customer.patience if table.current_customer != null else 999
 		if customer_patience < lowest_patience:
 			lowest_patience = customer_patience
-			best = t
+			best = table
 	return best
 
 func _gain_xp(amount: float) -> void:

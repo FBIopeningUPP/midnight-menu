@@ -36,12 +36,10 @@ func _ready() -> void:
 		GameClock.midnight_special_id = "midnight_latte"
 	
 	for child in get_children():
-		if "recipes" in child:
+		if child is Stove:
 			child.recipes = menu_recipes
-		elif "menu_recipes" in child:
+		elif child is Table:
 			child.menu_recipes = menu_recipes
-	for table in get_tree().get_nodes_in_group("table"):
-		table.menu_recipes = menu_recipes
 	if BuildManager.instance:
 		BuildManager.instance.menu_recipes = menu_recipes
 
@@ -87,9 +85,9 @@ func _try_spawn_customer() -> void:
 	AudioDirector.play_sfx_id("door-bell", 0.03)
 
 
-func _find_open_table() -> Node2D:
+func _find_open_table() -> Table:
 	for child in get_children():
-		if "current_customer" in child and not child.is_reserved and child.current_customer == null:
+		if child is Table and not child.is_reserved and child.current_customer == null:
 			return child
 	return null
 

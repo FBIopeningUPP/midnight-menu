@@ -32,7 +32,9 @@ var _last_preview_cell: Vector2i = Vector2i(-9999, -9999)
 var _last_preview_mode: int = -1
 
 var _ghost: Sprite2D
-var _grid_overlay: Node2D
+var _grid_overlay: BuildOverlay
+var _room_controller: RoomController
+var _room_visuals: RoomVisuals
 
 func _ready() -> void:
 	instance = self
@@ -41,11 +43,15 @@ func _ready() -> void:
 	_ghost.z_index = 20
 	add_child(_ghost)
 	
-	_grid_overlay = Node2D.new()
+	_grid_overlay = BuildOverlay.new()
+	_grid_overlay.manager = self
 	_grid_overlay.visible = false
 	_grid_overlay.z_index = 19
-	_grid_overlay.draw.connect(_draw_grid)
 	add_child(_grid_overlay)
+	_room_controller = RoomController.new()
+	add_child(_room_controller)
+	_room_visuals = RoomVisuals.new()
+	add_child(_room_visuals)
 	
 	if not catalog.is_empty():
 		_update_ghost()
@@ -117,16 +123,7 @@ func set_build_mode(active: bool) -> void:
 	_ghost.visible = active and mode == Mode.PLACE
 	_grid_overlay.visible = active
 	_grid_overlay.queue_redraw()
-	var cam := get_parent().get_node_or_null("Player/Camera2D") as Camera2D
-	if cam:
-		var target_zoom := Vector2(1.6, 1.6)
-		if active:
-			var vp := get_viewport_rect().size
-			var room_px := Vector2(room_bounds.size * CELL_SIZE)
-			var fit_zoom := maxf(vp.x / room_px.x, vp.y / room_px.y)
-			target_zoom = Vector2(fit_zoom, fit_zoom)
-		var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tw.tween_property(cam, "zoom", target_zoom, 0.25)
+	_room_visuals.zoom_camera(get_parent(), active, room_bounds)
 	build_mode_changed.emit(active)
 
 func select_prop(index: int) -> void:
@@ -146,64 +143,14 @@ func cycle_prop(step: int) -> void:
 
 func expand_room(new_bounds: Rect2i) -> void:
 	room_bounds = new_bounds
-	var origin := Vector2(room_bounds.position) * CELL_SIZE
-	var w := room_bounds.size.x * CELL_SIZE
-	var h := room_bounds.size.y * CELL_SIZE
-	var floor_node := get_parent().get_node_or_null("Floor") as Sprite2D
-	if floor_node != null:
-		floor_node.position = origin
-		floor_node.region_rect = Rect2(Vector2.ZERO, Vector2(w, h))
-	var cam := get_parent().get_node_or_null("Player/Camera2D") as Camera2D
-	if cam:
-		cam.limit_left = room_bounds.position.x * CELL_SIZE
-		cam.limit_top = room_bounds.position.y * CELL_SIZE
-		cam.limit_right = room_bounds.end.x * CELL_SIZE
-		cam.limit_bottom = room_bounds.end.y * CELL_SIZE
-	var wall_top := get_parent().get_node_or_null("WallTop") as Sprite2D
-	if wall_top:
-		wall_top.position = origin
-		wall_top.region_rect = Rect2(0, 0, w, 16)
-	var wall_bottom := get_parent().get_node_or_null("WallBottom") as Sprite2D
-	if wall_bottom:
-		wall_bottom.position = origin + Vector2(0, h - 16)
-		wall_bottom.region_rect = Rect2(0, 0, w, 16)
-	var wall_left := get_parent().get_node_or_null("WallLeft") as Sprite2D
-	if wall_left:
-		wall_left.position = origin
-		wall_left.region_rect = Rect2(0, 0, 16, h)
-	var wall_right := get_parent().get_node_or_null("WallRight") as Sprite2D
-	if wall_right:
-		wall_right.position = origin + Vector2(w - 16, 0)
-		wall_right.region_rect = Rect2(0, 0, 16, h)
-	var walls := get_parent().get_node_or_null("Walls")
-	if walls != null:
-		_resize_wall(walls.get_node_or_null("TopWall"), origin + Vector2(w * 0.5, 8), Vector2(w, 16))
-		_resize_wall(walls.get_node_or_null("BottomWall"), origin + Vector2(w * 0.5, h - 8), Vector2(w, 16))
-		_resize_wall(walls.get_node_or_null("LeftWall"), origin + Vector2(8, h * 0.5), Vector2(16, h))
-		_resize_wall(walls.get_node_or_null("RightWall"), origin + Vector2(w - 8, h * 0.5), Vector2(16, h))
-	var door := get_parent().get_node_or_null("DoorTrigger") as Node2D
-	if door != null:
-		door.position = origin + Vector2(w * 0.5, h - 24)
-	var door_spawn := get_parent().get_node_or_null("DoorSpawn") as Node2D
-	if door_spawn != null:
-		door_spawn.position = origin + Vector2(w * 0.5, h - 24)
+	_room_controller.resize(get_parent(), room_bounds)
 	_grid_overlay.queue_redraw()
-
-func _resize_wall(shape_node: CollisionShape2D, new_position: Vector2, new_size: Vector2) -> void:
-	if shape_node == null or not (shape_node.shape is RectangleShape2D):
-		return
-	var rect: RectangleShape2D = shape_node.shape.duplicate()
-	rect.size = new_size
-	shape_node.shape = rect
-	shape_node.position = new_position
 
 var floor_style_idx: int = 0
 
 func set_floor_style(index: int) -> void:
-	floor_style_idx = posmod(index, DinerStats.FLOOR_STYLES.size())
-	var floor_node := get_parent().get_node_or_null("Floor") as Sprite2D
-	if floor_node != null:
-		floor_node.modulate = DinerStats.FLOOR_STYLES[floor_style_idx]
+	_room_visuals.set_floor_style(get_parent(), index)
+	floor_style_idx = _room_visuals.floor_style_idx
 	floor_style_changed.emit(floor_style_idx)
 
 func cycle_floor_style() -> void:
@@ -317,7 +264,7 @@ func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 		if prop.blocks_walk:
 			var col := CollisionShape2D.new()
 			var rect := RectangleShape2D.new()
-			rect.size = Vector2(12, 8)
+			rect.size = prop.collider_size
 			col.shape = rect
 			col.position = prop.collider_offset
 			body.add_child(col)
@@ -413,27 +360,6 @@ func _update_preview() -> void:
 		_last_preview_mode = int(mode)
 		_grid_overlay.queue_redraw()
 
-func _draw_grid() -> void:
-	if not build_mode:
-		return
-	
-	var line_color := Color(1, 1, 1, 0.12)
-	var buildable := room_bounds.grow(-1)
-	var min_x := buildable.position.x * CELL_SIZE
-	var max_x := buildable.end.x * CELL_SIZE
-	var min_y := buildable.position.y * CELL_SIZE
-	var max_y := buildable.end.y * CELL_SIZE
-	
-	for x in range(buildable.position.x, buildable.end.x + 1):
-		_grid_overlay.draw_line(Vector2(x * CELL_SIZE, min_y), Vector2(x * CELL_SIZE, max_y), line_color)
-	for y in range(buildable.position.y, buildable.end.y + 1):
-		_grid_overlay.draw_line(Vector2(min_x, y * CELL_SIZE), Vector2(max_x, y * CELL_SIZE), line_color)
-	
-	if mode == Mode.SELL or (mode == Mode.MOVE and _moving_entry == null):
-		var col := Color(1, 0.3, 0.3, 0.35) if mode == Mode.SELL else Color(0.4, 0.8, 1, 0.35)
-		var rect := Rect2(Vector2(_hover_cell * CELL_SIZE), Vector2(CELL_SIZE, CELL_SIZE))
-		_grid_overlay.draw_rect(rect, col, true)
-	
 func get_save_data() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry in placed:

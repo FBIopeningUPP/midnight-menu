@@ -42,11 +42,6 @@ func release_dict(ings: Dictionary) -> void:
 		else:
 			reserved[id] = left
 
-func commit_reserved_dict(ings: Dictionary) -> void:
-	release_dict(ings)
-	for id in ings:
-		use_ingredient(id, int(ings[id]))
-
 func use_ingredient(id: String, amount: int = 1) -> bool:
 	if not has_ingredient(id, amount):
 		return false

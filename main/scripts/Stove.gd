@@ -1,3 +1,4 @@
+class_name Stove
 extends StaticBody2D
 
 const STAND_OFFSET := Vector2(0, 14)

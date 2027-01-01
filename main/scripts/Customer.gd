@@ -29,7 +29,7 @@ const PERSONALITIES := {
 var state: State = State.SPAWNING
 var personality_id: String = "office_worker"
 var group_size: int = 1
-var target_table: Node2D = null
+var target_table: Table = null
 var exit_pos: Vector2 = Vector2.ZERO
 var entry_pos: Vector2 = Vector2.ZERO
 var patience: float = 30.0
@@ -148,17 +148,18 @@ func _walk_to_seat(_delta: float) -> void:
 		patience_bar.visible = true
 		_set_state(State.WAITING_FOR_ORDER)
 
-func _pick_best_table() -> Node2D:
+func _pick_best_table() -> Table:
 	if target_table != null and not target_table.is_dirty:
 		return target_table
 	if target_table != null:
 		return target_table
 
-	var best: Node2D = null
+	var best: Table = null
 	var best_score := -999.0
 	var p := _p()
-	for t in get_tree().get_nodes_in_group("table"):
-		if t.is_reserved or t.current_customer != null:
+	for node in get_tree().get_nodes_in_group("table"):
+		var t := node as Table
+		if t == null or t.is_reserved or t.current_customer != null:
 			continue
 		var score := 10.0
 		if t.is_dirty:
@@ -206,9 +207,6 @@ func start_eating(quality: String = "good") -> void:
 
 func get_tip_multiplier() -> float:
 	return _p()["tip"]
-
-func leave() -> void:
-	_set_state(State.LEAVING)
 
 func _set_state(s: State) -> void:
 	state = s

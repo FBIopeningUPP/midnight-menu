@@ -2,14 +2,6 @@ extends CanvasLayer
 
 @export var build_manager_path: NodePath = ^"../BuildManager"
 const CARD_SCENE := preload("res://scenes/BuildCard.tscn")
-const CATEGORIES := {
-	"All": -1,
-	"Seating": PropData.Category.SEATING,
-	"Kitchen": PropData.Category.KITCHEN,
-	"Drinks": PropData.Category.DRINKS,
-	"Decor": PropData.Category.DECOR,
-	"Floor": PropData.Category.FLOOR,
-}
 
 var _active_cat: int = -1
 var _bm: Node = null
@@ -18,7 +10,12 @@ var _cards: Array[BuildCard] = []
 var _floor_cards: Array[BuildCard] = []
 
 @onready var drawer: PanelContainer = $Drawer
-@onready var cat_tabs: HBoxContainer = $Drawer/VBox/TopRow/CategoryTabs
+@onready var all_btn: Button = $Drawer/VBox/TopRow/CategoryTabs/AllBtn
+@onready var seating_btn: Button = $Drawer/VBox/TopRow/CategoryTabs/SeatingBtn
+@onready var kitchen_btn: Button = $Drawer/VBox/TopRow/CategoryTabs/KitchenBtn
+@onready var drinks_btn: Button = $Drawer/VBox/TopRow/CategoryTabs/DrinksBtn
+@onready var decor_btn: Button = $Drawer/VBox/TopRow/CategoryTabs/DecorBtn
+@onready var floor_tab_btn: Button = $Drawer/VBox/TopRow/CategoryTabs/FloorBtn
 @onready var atmo_label: Label = $Drawer/VBox/TopRow/AtmoLabel
 @onready var place_btn: Button = $Drawer/VBox/ModeRow/PlaceBtn
 @onready var move_btn: Button = $Drawer/VBox/ModeRow/MoveBtn
@@ -56,19 +53,17 @@ func _ready() -> void:
 
 
 func _wire_category_tabs() -> void:
-	var map := {
-		-1: $Drawer/VBox/TopRow/CategoryTabs/AllBtn,
-		PropData.Category.SEATING: $Drawer/VBox/TopRow/CategoryTabs/SeatingBtn,
-		PropData.Category.KITCHEN: $Drawer/VBox/TopRow/CategoryTabs/KitchenBtn,
-		PropData.Category.DRINKS: $Drawer/VBox/TopRow/CategoryTabs/DrinksBtn,
-		PropData.Category.DECOR: $Drawer/VBox/TopRow/CategoryTabs/DecorBtn,
-		PropData.Category.FLOOR: $Drawer/VBox/TopRow/CategoryTabs/FloorBtn,
-	}
-	for cat_val in map.keys():
-		var btn: Button = map[cat_val]
-		btn.pressed.connect(_on_category_pressed.bind(cat_val))
-		UIAnim.attach_bounce(btn, 1.04)
-		_cat_buttons[cat_val] = btn
+	_wire_tab(all_btn, -1)
+	_wire_tab(seating_btn, PropData.Category.SEATING)
+	_wire_tab(kitchen_btn, PropData.Category.KITCHEN)
+	_wire_tab(drinks_btn, PropData.Category.DRINKS)
+	_wire_tab(decor_btn, PropData.Category.DECOR)
+	_wire_tab(floor_tab_btn, PropData.Category.FLOOR)
+
+func _wire_tab(btn: Button, cat_val: int) -> void:
+	btn.pressed.connect(_on_category_pressed.bind(cat_val))
+	UIAnim.attach_bounce(btn, 1.04)
+	_cat_buttons[cat_val] = btn
 
 
 func _on_category_pressed(cat_val: int) -> void:
