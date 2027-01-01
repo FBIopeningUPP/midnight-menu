@@ -46,6 +46,9 @@ func _ready() -> void:
 			regulars.append(c)
 
 	Journal.mystery_unlocked.connect(_on_mystery_unlocked)
+	
+	if GameClock.midnight_special_id == "":
+		GameClock.midnight_special_id = "midnight_latte"
 
 
 func _on_phase_music(new_phase: String) -> void:

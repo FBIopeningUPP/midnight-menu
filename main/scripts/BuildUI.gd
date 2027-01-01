@@ -139,13 +139,13 @@ func _rebuild_items() -> void:
 
 
 func _build_floor_cards() -> void:
-	for i in _bm.FLOOR_STYLES.size():
+	for i in DinerStats.FLOOR_STYLES.size():
 		var swatch := ColorRect.new()
 		swatch.custom_minimum_size = Vector2(28, 28)
-		swatch.color = _bm.FLOOR_STYLES[i] * Color(0.78, 0.72, 0.64)
+		swatch.color = DinerStats.FLOOR_STYLES[i] * Color(0.78, 0.72, 0.64)
 		swatch.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 
-		var card := _make_card(func(): _bm.set_floor_style(i), swatch, _bm.FLOOR_STYLE_NAMES[i])
+		var card := _make_card(func(): _bm.set_floor_style(i), swatch, DinerStats.FLOOR_STYLE_NAMES[i])
 		_floor_cards.append({ "card": card, "index": i })
 
 	_update_floor_card_states()

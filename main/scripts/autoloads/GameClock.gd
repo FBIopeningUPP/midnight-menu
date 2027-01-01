@@ -10,7 +10,7 @@ var day: int = 1
 var hour: int = 0
 var minute: int = 0
 var phase: Phase = Phase.PREP
-
+var midnight_special_id: String = ""
 var mins_per_sec: float = 2
 var paused: bool = false
 
@@ -31,6 +31,7 @@ func start_service() -> void:
 	minute = 0
 	phase_changed.emit("SERVICE")
 	time_updated.emit(day, hour, minute)
+	midnight_special_id = ""
 
 func close_restaurant() -> void:
 	phase = Phase.CLOSED
@@ -44,6 +45,7 @@ func next_day() -> void:
 	phase = Phase.PREP
 	phase_changed.emit("PREP")
 	time_updated.emit(day, hour, minute)
+	midnight_special_id = ""
 
 func _tick_minutes(amount: int) -> void:
 	minute += amount

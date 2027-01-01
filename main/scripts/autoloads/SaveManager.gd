@@ -59,50 +59,50 @@ func build_save_dict(build_data: Array) -> Dictionary:
 
 
 func apply_save_dict(data: Dictionary) -> void:
-	var p: Dictionary = data["player"]
-	var w: Dictionary = data["world"]
+	var player_data: Dictionary = data["player"]
+	var world_data: Dictionary = data["world"]
 
-	Economy.money = int(p["money"])
-	Rating.stars = float(p["stars"])
-	Rating.reputation = int(p["reputation"])
-	Inventory.stock = _restore_stock(p["stock"])
+	Economy.money = int(player_data["money"])
+	Rating.stars = float(player_data["stars"])
+	Rating.reputation = int(player_data["reputation"])
+	Inventory.stock = _restore_stock(player_data["stock"])
 	Inventory.reserved.clear()
 
-	Journal.entries.assign(p["journal"])
-	Journal.mystery_solved = bool(p["mystery_solved"])
+	Journal.entries.assign(player_data["journal"])
+	Journal.mystery_solved = bool(player_data["mystery_solved"])
 
-	GameClock.day = int(w["day"])
-	Rating.restaurant_stage = int(w["restaurant_stage"])
-	Economy.weather = str(w["weather"])
-	Economy.current_prices = w["prices"].duplicate(true)
+	GameClock.day = int(world_data["day"])
+	Rating.restaurant_stage = int(world_data["restaurant_stage"])
+	Economy.weather = str(world_data["weather"])
+	Economy.current_prices = world_data["prices"].duplicate(true)
 
-	pending_build = w["build"]
-	pending_staff = w.get("staff", [])
+	pending_build = world_data["build"]
+	pending_staff = world_data.get("staff", [])
 	if BuildManager.instance:
 		BuildManager.instance.load_save_data(pending_build)
 		pending_build = []
 
 
 func validate(data: Dictionary) -> Dictionary:
-	var p: Dictionary = data.get("player", {}) if typeof(data.get("player")) == TYPE_DICTIONARY else {}
-	var w: Dictionary = data.get("world", {}) if typeof(data.get("world")) == TYPE_DICTIONARY else {}
+	var player_data: Dictionary = data.get("player", {}) if typeof(data.get("player")) == TYPE_DICTIONARY else {}
+	var world_data: Dictionary = data.get("world", {}) if typeof(data.get("world")) == TYPE_DICTIONARY else {}
 
-	p["money"] = maxi(0, int(p.get("money", 250)))
-	p["stars"] = clampf(float(p.get("stars", 2.5)), 1.0, 5.0)
-	p["reputation"] = maxi(0, int(p.get("reputation", 0)))
-	p["stock"] = _restore_stock(p.get("stock", {}))
-	p["journal"] = p.get("journal", []) if typeof(p.get("journal")) == TYPE_ARRAY else []
-	p["mystery_solved"] = bool(p.get("mystery_solved", false))
+	player_data["money"] = maxi(0, int(player_data.get("money", 250)))
+	player_data["stars"] = clampf(float(player_data.get("stars", 2.5)), 1.0, 5.0)
+	player_data["reputation"] = maxi(0, int(player_data.get("reputation", 0)))
+	player_data["stock"] = _restore_stock(player_data.get("stock", {}))
+	player_data["journal"] = player_data.get("journal", []) if typeof(player_data.get("journal")) == TYPE_ARRAY else []
+	player_data["mystery_solved"] = bool(player_data.get("mystery_solved", false))
 
-	w["day"] = maxi(1, int(w.get("day", 1)))
-	w["restaurant_stage"] = clampi(int(w.get("restaurant_stage", 1)), 1, 5)
-	var weather_val := str(w.get("weather", "clear"))
-	w["weather"] = weather_val if weather_val in Economy.WEATHERS else "clear"
-	w["prices"] = w.get("prices", Economy.BASE_PRICES.duplicate()) if typeof(w.get("prices")) == TYPE_DICTIONARY else Economy.BASE_PRICES.duplicate()
-	w["build"] = w.get("build", []) if typeof(w.get("build")) == TYPE_ARRAY else []
-	w["staff"] = w.get("staff", []) if typeof(w.get("staff")) == TYPE_ARRAY else []
+	world_data["day"] = maxi(1, int(world_data.get("day", 1)))
+	world_data["restaurant_stage"] = clampi(int(world_data.get("restaurant_stage", 1)), 1, 5)
+	var weather_val := str(world_data.get("weather", "clear"))
+	world_data["weather"] = weather_val if weather_val in Economy.WEATHERS else "clear"
+	world_data["prices"] = world_data.get("prices", Economy.BASE_PRICES.duplicate()) if typeof(world_data.get("prices")) == TYPE_DICTIONARY else Economy.BASE_PRICES.duplicate()
+	world_data["build"] = world_data.get("build", []) if typeof(world_data.get("build")) == TYPE_ARRAY else []
+	world_data["staff"] = world_data.get("staff", []) if typeof(world_data.get("staff")) == TYPE_ARRAY else []
 
-	return { "version": SAVE_VERSION, "player": p, "world": w }
+	return { "version": SAVE_VERSION, "player": player_data, "world": world_data }
 
 
 func _backup_existing_save() -> void:
@@ -142,11 +142,7 @@ func _restore_stock(raw: Variant) -> Dictionary:
 
 func _collect_staff_data() -> Array:
 	var staff_data: Array = []
-	var scene := get_tree().current_scene
-	if scene != null:
-		for child in scene.get_children():
-			if child.name.begins_with("Waiter"):
-				staff_data.append("waiter")
-			elif child.name.begins_with("Chef"):
-				staff_data.append("chef")
+	for staff in get_tree().get_nodes_in_group("staff"):
+		if "role" in staff:
+			staff_data.append(staff.role)
 	return staff_data

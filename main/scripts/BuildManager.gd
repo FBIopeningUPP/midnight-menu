@@ -13,7 +13,6 @@ enum Mode {PLACE, MOVE, SELL}
 
 const CELL_SIZE: int = 16
 const SELL_REFUND_RATE: float = 0.7
-const BASE_PERFECT_WINDOW := 1.8
 @export var catalog: Array[PropData] = []
 @export var menu_recipes: Array[Recipe] = []
 @export var room_bounds: Rect2i = Rect2i(0, 0, 20, 15)
@@ -162,30 +161,9 @@ func cycle_prop(step: int) -> void:
 	selected_prop_changed.emit(catalog[selected_idx])
 
 func get_total_atmosphere() -> int:
-	var total := 0
-	for entry in _placed:
-		var p: PropData = entry["prop"]
-		total += p.atmosphere
-	return total
-
+	return DinerStats.get_total_atmosphere(_placed)
 func get_kitchen_bonuses() -> Dictionary:
-	var speed_bonus := 0.0
-	var perfect_bonus := 0.0
-	var has_pro_range := false
-	
-	for entry in _placed:
-		var id: String = entry["prop"].id
-		if id.begins_with("espresso_") or id.begins_with("coffee_pot_"):
-			speed_bonus += 0.10
-		elif id == "cutting_board":
-			perfect_bonus += 0.8
-		elif id == "pro_range":
-			has_pro_range = true
-	return {
-		"speed_mult": 1.0 - minf(speed_bonus, 0.40),
-		"perfect_window": 1.8 + minf(perfect_bonus, 2.4),
-		"value_mult": 1.2 if has_pro_range else 1.0,
-	}
+	return DinerStats.get_kitchen_bonuses(_placed)
 
 func expand_room(new_bounds: Rect2i) -> void:
 	room_bounds = new_bounds
@@ -241,19 +219,12 @@ func _resize_wall(shape_node: CollisionShape2D, new_position: Vector2, new_size:
 	shape_node.position = new_position
 
 var floor_style_idx: int = 0
-const FLOOR_STYLES := [
-	Color(1.0, 1.0, 1.0),     # classic diner checker
-	Color(1.0, 0.9, 0.78),    # warm wood/cafe tint
-	Color(0.82, 0.9, 0.95),   # crisp pro kitchen slate
-	Color(0.95, 0.85, 0.9),   # cozy evening rose
-]
-const FLOOR_STYLE_NAMES := ["Checker", "Warm", "Slate", "Rose"]
 
 func set_floor_style(index: int) -> void:
-	floor_style_idx = posmod(index, FLOOR_STYLES.size())
+	floor_style_idx = posmod(index, DinerStats.FLOOR_STYLES.size())
 	var floor_node := get_parent().get_node_or_null("Floor") as Sprite2D
 	if floor_node != null:
-		floor_node.modulate = FLOOR_STYLES[floor_style_idx]
+		floor_node.modulate = DinerStats.FLOOR_STYLES[floor_style_idx]
 	floor_style_changed.emit(floor_style_idx)
 
 func cycle_floor_style() -> void:

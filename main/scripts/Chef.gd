@@ -10,7 +10,7 @@ var state: State = State.IDLE
 var target_stove: Node2D = null
 var target_recipe: Recipe = null
 var current_order_id: int = -1
-
+var role: String = "chef"
 var fatigue: float = 0
 var skill_xp: float = 0
 

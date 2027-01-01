@@ -42,6 +42,8 @@ func seat_customer(customer: Node2D) -> void:
 	is_reserved = true
 	order_label.text = "..."
 
+func is_waiting_for_food() -> bool:
+	return wanted_recipe != null and not _eating
 
 func place_customer_order(budget: int = 999) -> void:
 	_eating = false
@@ -117,6 +119,10 @@ func _serve_customer(quality: String = "good") -> void:
 	var base_pay := int(round(wanted_recipe.price * mult * value_mult))
 	var total_pay := base_pay + tip
 	Economy.add_money(total_pay, wanted_recipe.display_name)
+	
+	if (GameClock.hour >= 23 or GameClock.hour < 3) and wanted_recipe.id == GameClock.midnight_special_id:
+		base_pay = int(round(base_pay * 1.5))
+		tag = "MIDNIGHT!" + tag
 	
 	var review_score := 4
 	if current_customer != null:

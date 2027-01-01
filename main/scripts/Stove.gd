@@ -183,4 +183,4 @@ func _get_bonuses() -> Dictionary:
 	var bm := BuildManager.instance
 	if bm:
 		return bm.get_kitchen_bonuses()
-	return {"speed_mult": 1, "perfect_window": BuildManager.BASE_PERFECT_WINDOW, "value_mult": 1}
+	return {"speed_mult": 1, "perfect_window": DinerStats.BASE_PERFECT_WINDOW, "value_mult": 1}

@@ -10,7 +10,7 @@ var held_recipe: Recipe = null
 var held_quality: String = "good"
 var target_stove: Node2D = null
 var target_table: Node2D = null
-
+var role: String = "waiter"
 var fatigue: float = 0
 var happiness: float = 100
 var skill_xp: float = 0
@@ -122,11 +122,11 @@ func _find_most_urgent(recipe: Recipe) -> Node2D:
 	var best: Node2D = null
 	var lowest_patience := INF
 	for t in get_tree().get_nodes_in_group("table"):
-		if t.wanted_recipe != recipe or t._eating:
+		if t.wanted_recipe != recipe or not t.is_waiting_for_food():
 			continue
-		var pat: float = t.current_customer.patience if t.current_customer != null else 999
-		if pat < lowest_patience:
-			lowest_patience = pat
+		var customer_patience: float = t.current_customer.patience if t.customer_customer != null else 999
+		if customer_patience < lowest_patience:
+			lowest_patience = customer_patience
 			best = t
 	return best
 
