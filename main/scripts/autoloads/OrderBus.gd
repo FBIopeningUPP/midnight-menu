@@ -1,25 +1,14 @@
 extends Node
 
-class OrderTicker:
-	var id: int
-	var customer_id: String
-	var recipe_id: String
-	var table_id: int
-	var status: String = "queued"
-	var quality: float = 1
-	var assigned_chef: String = ""
-	var reserved: Dictionary = {}
-	var time_left: float = 45
-
-signal order_placed(order: OrderTicker)
-signal order_updated(order: OrderTicker)
-signal order_completed(order: OrderTicker)
-signal order_failed(order: OrderTicker)
-signal order_expired(order: OrderTicker)
+signal order_placed(order: OrderTicket)
+signal order_updated(order: OrderTicket)
+signal order_completed(order: OrderTicket)
+signal order_failed(order: OrderTicket)
+signal order_expired(order: OrderTicket)
 
 const DEFAULT_EXPIRE_SEC := 45.0
 
-var active_orders: Array[OrderTicker] = []
+var active_orders: Array[OrderTicket] = []
 var _next_id: int = 1
 var completed_today: int = 0
 var failed_today: int = 0
@@ -31,7 +20,7 @@ func _process(delta: float) -> void:
 		return
 	var expired_ids: Array[int] = []
 	for order in active_orders:
-		if order.status == "served" or order.status == "failed":
+		if order.status == OrderTicket.Status.SERVED or order.status == OrderTicket.Status.FAILED:
 			continue
 		order.time_left -= delta
 		if order.time_left <= 0.0:
@@ -41,11 +30,11 @@ func _process(delta: float) -> void:
 		var ord := get_order(oid)
 		if ord != null:
 			order_expired.emit(ord)
-		set_order_status(oid, "failed")
+		set_order_status(oid, OrderTicket.Status.FAILED)
 
 
-func place_order(customer_id: String, recipe_id: String, table_id: int = -1, expires_in: float = DEFAULT_EXPIRE_SEC) -> OrderTicker:
-	var order := OrderTicker.new()
+func place_order(customer_id: String, recipe_id: String, table_id: int = -1, expires_in: float = DEFAULT_EXPIRE_SEC) -> OrderTicket:
+	var order := OrderTicket.new()
 	order.id = _next_id
 	order.customer_id = customer_id
 	order.recipe_id = recipe_id
@@ -56,17 +45,17 @@ func place_order(customer_id: String, recipe_id: String, table_id: int = -1, exp
 	return order
 
 
-func get_order(order_id: int) -> OrderTicker:
+func get_order(order_id: int) -> OrderTicket:
 	for order in active_orders:
 		if order.id == order_id:
 			return order
 	return null
 
 
-func claim_next_order(chef_id: String, available_recipes: Array[Recipe]) -> OrderTicker:
-	var best: OrderTicker = null
+func claim_next_order(chef_id: String, available_recipes: Array[Recipe]) -> OrderTicket:
+	var best: OrderTicket = null
 	for order in active_orders:
-		if order.status != "queued" or order.assigned_chef != "":
+		if order.status != OrderTicket.Status.QUEUED or order.assigned_chef != "":
 			continue
 		if best != null and order.time_left >= best.time_left:
 			continue
@@ -77,7 +66,7 @@ func claim_next_order(chef_id: String, available_recipes: Array[Recipe]) -> Orde
 			best = order
 			best.assigned_chef = chef_id
 			best.reserved = recipe.ingredients.duplicate()
-			best.status = "cooking"
+			best.status = OrderTicket.Status.COOKING
 			order_updated.emit(best)
 			return best
 	return null
@@ -91,12 +80,12 @@ func release_order(order_id: int) -> void:
 		Inventory.release_dict(order.reserved)
 		order.reserved = {}
 	order.assigned_chef = ""
-	if order.status == "cooking":
-		order.status = "queued"
+	if order.status == OrderTicket.Status.COOKING:
+		order.status = OrderTicket.Status.QUEUED
 	order_updated.emit(order)
 
 
-func set_order_status(order_id: int, new_status: String, quality: float = -1.0) -> void:
+func set_order_status(order_id: int, new_status: OrderTicket.Status, quality: float = -1.0) -> void:
 	for i in range(active_orders.size() - 1, -1, -1):
 		var order := active_orders[i]
 		if order.id != order_id:
@@ -106,7 +95,7 @@ func set_order_status(order_id: int, new_status: String, quality: float = -1.0) 
 			order.quality = quality
 		order_updated.emit(order)
 
-		if new_status == "served":
+		if new_status == OrderTicket.Status.SERVED:
 			if not order.reserved.is_empty():
 				Inventory.release_dict(order.reserved)
 				order.reserved = {}
@@ -115,7 +104,7 @@ func set_order_status(order_id: int, new_status: String, quality: float = -1.0) 
 			var rid: String = order.recipe_id
 			dish_counts[rid] = dish_counts.get(rid, 0) + 1
 			order_completed.emit(order)
-		elif new_status == "failed":
+		elif new_status == OrderTicket.Status.FAILED:
 			if not order.reserved.is_empty():
 				Inventory.release_dict(order.reserved)
 				order.reserved = {}

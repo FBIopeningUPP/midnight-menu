@@ -1,5 +1,9 @@
 extends Actor2D
 
+const SEAT_REACH := 6.0
+const ENTRY_REACH := 6.0
+const EXIT_REACH := 8.0
+
 enum State {
 	SPAWNING,
 	ENTERING,
@@ -70,7 +74,7 @@ func _physics_process(delta: float) -> void:
 
 		State.ENTERING:
 			move_toward_pos(entry_pos)
-			if global_position.distance_to(entry_pos) < 6.0:
+			if global_position.distance_to(entry_pos) < ENTRY_REACH:
 				_set_state(State.FINDING_TABLE)
 
 		State.FINDING_TABLE:
@@ -126,7 +130,7 @@ func _physics_process(delta: float) -> void:
 
 		State.LEAVING:
 			move_toward_pos(exit_pos)
-			if global_position.distance_to(exit_pos) < 8.0:
+			if global_position.distance_to(exit_pos) < EXIT_REACH:
 				queue_free()
 
 func _walk_to_seat(_delta: float) -> void:
@@ -135,7 +139,7 @@ func _walk_to_seat(_delta: float) -> void:
 		move_toward_pos(Vector2(seat.x, global_position.y))
 		return
 	move_toward_pos(seat)
-	if global_position.distance_to(seat) < 6.0:
+	if global_position.distance_to(seat) < SEAT_REACH:
 		if target_table.is_dirty:
 			_saw_dirty = true
 			patience -= 6.0 * _p()["clean_sens"]

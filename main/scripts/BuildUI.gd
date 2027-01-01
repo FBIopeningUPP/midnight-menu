@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 @export var build_manager_path: NodePath = ^"../BuildManager"
-
+const CARD_SCENE := preload("res://scenes/BuildCard.tscn")
 const CATEGORIES := {
 	"All": -1,
 	"Seating": PropData.Category.SEATING,
@@ -14,8 +14,8 @@ const CATEGORIES := {
 var _active_cat: int = -1
 var _bm: Node = null
 var _cat_buttons: Dictionary = {}
-var _cards: Array[Dictionary] = []
-var _floor_cards: Array[Dictionary] = []
+var _cards: Array[BuildCard] = []
+var _floor_cards: Array[BuildCard] = []
 
 @onready var drawer: PanelContainer = $Drawer
 @onready var cat_tabs: HBoxContainer = $Drawer/VBox/TopRow/CategoryTabs
@@ -75,104 +75,41 @@ func _on_category_pressed(cat_val: int) -> void:
 	_rebuild_items()
 
 
-func _make_card(on_press: Callable, preview: Control, title: String, extra_lbl: Label = null) -> Button:
-	var card := Button.new()
-	card.custom_minimum_size = Vector2(78, 62)
-	card.toggle_mode = true
-	card.pressed.connect(on_press)
-
-	var vb := VBoxContainer.new()
-	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	card.add_child(vb)
-
-	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vb.add_child(preview)
-
-	var name_lbl := Label.new()
-	name_lbl.text = title
-	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_lbl.clip_text = true
-	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name_lbl.add_theme_font_size_override("font_size", 8)
-	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vb.add_child(name_lbl)
-
-	if extra_lbl != null:
-		extra_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		extra_lbl.add_theme_font_size_override("font_size", 8)
-		extra_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		vb.add_child(extra_lbl)
-
-	item_row.add_child(card)
-	UIAnim.attach_bounce(card)
-	return card
-
-
 func _rebuild_items() -> void:
 	for child in item_row.get_children():
 		item_row.remove_child(child)
 		child.queue_free()
 	_cards.clear()
 	_floor_cards.clear()
+	
 	if _active_cat == PropData.Category.FLOOR:
-		_build_floor_cards()
+		for i in DinerStats.FLOOR_STYLES.size():
+			var card: BuildCard = CARD_SCENE.instantiate()
+			item_row.add_child(card)
+			card.setup_floor(DinerStats.FLOOR_STYLES[i] * Color(0.78, 0.72, 0.64), DinerStats.FLOOR_STYLE_NAMES[i], i, _bm.set_floor_style)
+			_floor_cards.append(card)
+		_update_floor_card_states()
 		return
-
+	
 	for i in _bm.catalog.size():
 		var prop: PropData = _bm.catalog[i]
 		if _active_cat != -1 and prop.category != _active_cat:
 			continue
-
-		var icon := TextureRect.new()
-		icon.texture = prop.texture
-		icon.custom_minimum_size = Vector2(28, 28)
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-
-		var info_lbl := Label.new()
-		var card := _make_card(func(): _bm.select_prop(i), icon, prop.display_name, info_lbl)
-		_cards.append({ "card": card, "icon": icon, "info": info_lbl, "prop": prop, "index": i })
-
+		var card: BuildCard = CARD_SCENE.instantiate()
+		item_row.add_child(card)
+		card.setup_prop(prop, i, _bm.select_prop)
+		_cards.append(card)
 	_update_card_states()
 
-
-func _build_floor_cards() -> void:
-	for i in DinerStats.FLOOR_STYLES.size():
-		var swatch := ColorRect.new()
-		swatch.custom_minimum_size = Vector2(28, 28)
-		swatch.color = DinerStats.FLOOR_STYLES[i] * Color(0.78, 0.72, 0.64)
-		swatch.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-
-		var card := _make_card(func(): _bm.set_floor_style(i), swatch, DinerStats.FLOOR_STYLE_NAMES[i])
-		_floor_cards.append({ "card": card, "index": i })
-
-	_update_floor_card_states()
-
-
 func _update_floor_card_states() -> void:
-	for data in _floor_cards:
-		data.card.button_pressed = (data.index == _bm.floor_style_idx)
+	for card: BuildCard in _floor_cards:
+		card.button_pressed = (card.item_index == _bm.floor_style_idx)
 
 
 func _update_card_states() -> void:
 	_update_floor_card_states()
-	for data in _cards:
-		var prop: PropData = data.prop
-		var card: Button = data.card
-		var locked: bool = prop.unlock_stage > Rating.restaurant_stage
-		card.disabled = locked
-		card.button_pressed = (data.index == _bm.selected_idx and _bm.mode == _bm.Mode.PLACE)
-		data.icon.modulate = Color(0.4, 0.4, 0.4) if locked else Color.WHITE
-		var info_lbl: Label = data.info
-		if locked:
-			info_lbl.text = "Stage %d" % prop.unlock_stage
-			info_lbl.modulate = Color(0.8, 0.6, 0.6)
-		else:
-			info_lbl.text = "$%d  +%d" % [prop.cost, prop.atmosphere]
-			info_lbl.modulate = Color(0.7, 1, 0.7) if Economy.money >= prop.cost else Color(1, 0.5, 0.6)
-
+	for card: BuildCard in _cards:
+		card.refresh_prop_state(_bm.selected_idx, _bm.mode == _bm.Mode.PLACE)
 
 func _on_mode_changed(new_mode: String) -> void:
 	place_btn.modulate = Color(0.6, 1, 0.6) if new_mode == "PLACE" else Color.WHITE

@@ -24,7 +24,7 @@ func get_available(id: String) -> int:
 	return maxi(0, get_amount(id) - int(reserved.get(id, 0)))
 
 func has_ingredient(id: String, needed: int = 1) -> bool:
-	return stock[id]["amount"] >= needed
+	return get_available(id) >= needed
 
 func reserve_dict(ings: Dictionary) -> bool:
 	for id in ings:

@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+const STAND_OFFSET := Vector2(0, 14)
+
 signal dish_cooked(recipe: Recipe, quality: String)
 
 enum State {IDLE, COOKING, READY, BURNT}
@@ -9,6 +11,7 @@ var _recipe_idx: int = 0
 var current_recipe: Recipe:
 	get: return recipes[_recipe_idx] if not recipes.is_empty() else null
 @export var burn_time: float = 4
+@export var build_prop_id: String = "diner_stove"
 
 var state: State = State.IDLE
 var _timer: float = 0
@@ -33,7 +36,7 @@ func _process(delta: float) -> void:
 		return
 	if state == State.COOKING:
 		_timer += delta
-		var effective_time := maxf(current_recipe.cook_time * _get_bonuses()["speed_mult"], 0.1)
+		var effective_time := maxf(current_recipe.cook_time * _get_bonuses().speed_mult, 0.1)
 		prompt.text = "%d%%" % int((_timer / effective_time) * 100)
 		if _timer >= effective_time:
 			state = State.READY
@@ -50,7 +53,7 @@ func _process(delta: float) -> void:
 			_timer = 0
 			_update_prompt()
 			return
-		if _timer < _get_bonuses()["perfect_window"]:
+		if _timer < _get_bonuses().perfect_window:
 			cook_bar.modulate = Color(1, 0.9, 0.3)
 			if _player != null:
 				prompt.text = "[E] PERFECT!"
@@ -163,7 +166,7 @@ func try_grab() -> Recipe:
 	if state == State.COOKING and _timer >= current_recipe.cook_time * 0.5:
 		last_quality = "undercooked"
 	elif state == State.READY:
-		last_quality = "perfect" if _timer < _get_bonuses()["perfect_window"] else "good"
+		last_quality = "perfect" if _timer < _get_bonuses().perfect_window else "good"
 	else:
 		return null
 	
@@ -179,10 +182,10 @@ func try_grab() -> Recipe:
 	_update_prompt()
 	return dish
 
-func _get_bonuses() -> Dictionary:
+func _get_bonuses() -> KitchenBonuses:
 	if BuildManager.instance:
 		return DinerStats.get_kitchen_bonuses(BuildManager.instance.placed)
-	return {"speed_mult": 1, "perfect_window": DinerStats.BASE_PERFECT_WINDOW, "value_mult": 1}
+	return KitchenBonuses.new()
 
 func get_stand_pos() -> Vector2:
-	return global_position + Vector2(0, 14)
+	return global_position + STAND_OFFSET

@@ -1,5 +1,7 @@
 extends Actor2D
 
+const STOVE_REACH := 10.0
+
 enum State {IDLE, GOING_TO_STOVE, RESTING}
 
 @export var wage: int = 20
@@ -46,7 +48,7 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				return
 			move_toward_pos(target_stove.get_stand_pos())
-			if global_position.distance_to(target_stove.get_stand_pos()) < 10:
+			if global_position.distance_to(target_stove.get_stand_pos()) < STOVE_REACH:
 				_commit_and_cook()
 				state = State.IDLE
 

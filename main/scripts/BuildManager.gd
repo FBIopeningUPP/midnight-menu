@@ -22,10 +22,10 @@ var mode: Mode = Mode.PLACE
 var selected_idx: int = 0
 var flip_h: bool = false
 
-var _occupied: Dictionary = {}
-var placed: Array[Dictionary] = []
+var _occupied: Dictionary[Vector2i, PlacedProp] = {}
+var placed: Array[PlacedProp] = []
 
-var _moving_entry: Dictionary = {}
+var _moving_entry: PlacedProp = null
 var _hover_cell: Vector2i = Vector2i.ZERO
 var _last_valid: bool = false
 var _last_preview_cell: Vector2i = Vector2i(-9999, -9999)
@@ -55,25 +55,18 @@ func _ready() -> void:
 		SaveManager.pending_build = []
 
 func _register_existing_nodes() -> void:
-	for group_name in ["table", "stove"]:
-		for node in get_tree().get_nodes_in_group(group_name):
-			if node is Node2D and node.get_parent() == get_parent():
-				var cell := world_to_cell(node.global_position)
-				var prop_id := "diner_table" if group_name == "table" else "diner_stove"
-				var prop := _find_prop_by_id(prop_id)
-				if prop == null:
-					continue
-				var cells := _footprint_cells(cell, prop.footprint)
-				var entry := {
-					"node": node,
-					"prop": prop,
-					"origin": cell,
-					"cells": cells,
-					"flip_h": false,
-				}
-				placed.append(entry)
-				for c in cells:
-					_occupied[c] = entry
+	for node in get_parent().get_children():
+		if not (node is Node2D) or not ("build_prop_id" in node):
+			continue
+		var prop := _find_prop_by_id(node.build_prop_id)
+		if prop == null:
+			continue
+		var cell := world_to_cell(node.global_position)
+		var cells := _footprint_cells(cell, prop.footprint)
+		var entry := PlacedProp.new(node, prop, cell, cells, false)
+		placed.append(entry)
+		for c in cells:
+			_occupied[c] = entry
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_build"):
@@ -86,7 +79,7 @@ func _process(delta: float) -> void:
 	elif Input.is_action_just_pressed("build_sell"):
 		set_mode(Mode.SELL)
 	elif Input.is_action_just_pressed("build_cancel"):
-		if not _moving_entry.is_empty():
+		if _moving_entry != null:
 			_cancel_move()
 		elif mode != Mode.PLACE:
 			set_mode(Mode.PLACE)
@@ -118,7 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			cycle_prop(1)
 			
 func set_build_mode(active: bool) -> void:
-	if not active and not _moving_entry.is_empty():
+	if not active and _moving_entry != null:
 		_cancel_move()
 	build_mode = active
 	_ghost.visible = active and mode == Mode.PLACE
@@ -150,9 +143,6 @@ func cycle_prop(step: int) -> void:
 	selected_idx = (selected_idx + step + catalog.size()) % catalog.size()
 	_update_ghost()
 	selected_prop_changed.emit(catalog[selected_idx])
-
-func get_total_atmosphere() -> int:
-	return DinerStats.get_total_atmosphere(placed)
 
 func expand_room(new_bounds: Rect2i) -> void:
 	room_bounds = new_bounds
@@ -229,10 +219,10 @@ func cell_to_world(cell: Vector2i, footprint: Vector2i) -> Vector2:
 	)
 
 func set_mode(new_mode: Mode) -> void:
-	if not _moving_entry.is_empty() and new_mode != Mode.MOVE:
+	if _moving_entry != null and new_mode != Mode.MOVE:
 		_cancel_move()
 	mode = new_mode
-	_ghost.visible = build_mode and (mode == Mode.PLACE or not _moving_entry.is_empty())
+	_ghost.visible = build_mode and (mode == Mode.PLACE or _moving_entry != null)
 	var label := "PLACE" if mode == Mode.PLACE else ("MOVE" if mode == Mode.MOVE else "SELL")
 	mode_changed.emit(label)
 	_grid_overlay.queue_redraw()
@@ -246,11 +236,11 @@ func _handle_click() -> void:
 			if _can_place(prop, _hover_cell, true):
 				_place_prop(prop, _hover_cell, flip_h, true)
 		Mode.MOVE:
-			if _moving_entry.is_empty():
+			if _moving_entry == null:
 				if _occupied.has(_hover_cell):
 					_pickup_entry(_occupied[_hover_cell])
 			else:
-				var prop: PropData = _moving_entry["prop"]
+				var prop: PropData = _moving_entry.prop
 				if _can_place(prop, _hover_cell, false):
 					_finish_move(_hover_cell)
 		Mode.SELL:
@@ -301,13 +291,7 @@ func _place_prop(prop: PropData, origin: Vector2i, flipped: bool, charge: bool) 
 	AudioDirector.play_sfx_id("cup-place", 0.05)
 	
 	var cells := _footprint_cells(origin, prop.footprint)
-	var entry := {
-		"node": node,
-		"prop": prop,
-		"origin": origin,
-		"cells": cells,
-		"flip_h": flipped,
-	}
+	var entry := PlacedProp.new(node, prop, origin, cells, flipped)
 	placed.append(entry)
 	for c in cells:
 		_occupied[c] = entry
@@ -333,8 +317,9 @@ func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 		if prop.blocks_walk:
 			var col := CollisionShape2D.new()
 			var rect := RectangleShape2D.new()
-			rect.size = _collider_size_for_prop(prop)
+			rect.size = Vector2(12, 8)
 			col.shape = rect
+			col.position = prop.collider_offset
 			body.add_child(col)
 		node = body
 	if node.has_node("Sprite2D"):
@@ -344,38 +329,20 @@ func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 		s.flip_h = flipped
 	return node
 
-func _visual_size_for_prop(prop: PropData) -> Vector2:
-	var max_size := Vector2(prop.footprint) * CELL_SIZE
-	if prop.texture == null:
-		return max_size
-	var texture_size := prop.texture.get_size()
-	return Vector2(minf(texture_size.x, max_size.x), minf(texture_size.y, max_size.y))
-
-func _collider_size_for_prop(prop: PropData) -> Vector2:
-	var visual_size := _visual_size_for_prop(prop)
-	var width := maxf(6.0, roundf(visual_size.x - 2.0))
-	var height := maxf(6.0, roundf(visual_size.y * 0.625))
-	return Vector2(width, height)
-
-func _collider_offset_for_prop(prop: PropData) -> float:
-	var visual_height := _visual_size_for_prop(prop).y
-	var collider_height := _collider_size_for_prop(prop).y
-	return roundf(visual_height * 0.5 - collider_height * 0.5)
-
-func _pickup_entry(entry: Dictionary) -> void:
+func _pickup_entry(entry: PlacedProp) -> void:
 	_moving_entry = entry
-	for c in entry["cells"]:
+	for c in entry.cells:
 		_occupied.erase(c)
-	entry["node"].visible = false
+	entry.node.visible = false
 	_grid_overlay.queue_redraw()
-	flip_h = entry["flip_h"]
-	_ghost.texture = entry["prop"].texture
+	flip_h = entry.flip_h
+	_ghost.texture = entry.prop.texture
 	_ghost.flip_h = flip_h
 	_ghost.visible = true
 
 func _finish_move(new_origin: Vector2i) -> void:
-	var prop: PropData = _moving_entry["prop"]
-	var node: Node2D = _moving_entry["node"]
+	var prop: PropData = _moving_entry.prop
+	var node: Node2D = _moving_entry.node
 	var new_cells := _footprint_cells(new_origin, prop.footprint)
 	
 	node.global_position = cell_to_world(new_origin, prop.footprint)
@@ -383,40 +350,40 @@ func _finish_move(new_origin: Vector2i) -> void:
 	if node.has_node("Sprite2D"):
 		node.get_node("Sprite2D").flip_h = flip_h
 	
-	_moving_entry["origin"] = new_origin
-	_moving_entry["cells"] = new_cells
-	_moving_entry["flip_h"] = flip_h
+	_moving_entry.origin = new_origin
+	_moving_entry.cells = new_cells
+	_moving_entry.flip_h = flip_h
 	for c in new_cells:
 		_occupied[c] = _moving_entry
 	
-	_moving_entry = {}
+	_moving_entry = null
 	_ghost.visible = false
 	_grid_overlay.queue_redraw()
 
 func _cancel_move() -> void:
-	if _moving_entry.is_empty():
+	if _moving_entry == null:
 		return
-	var node: Node2D = _moving_entry["node"]
+	var node: Node2D = _moving_entry.node
 	node.visible = true
-	for c in _moving_entry["cells"]:
+	for c in _moving_entry.cells:
 		_occupied[c] = _moving_entry
-	_moving_entry = {}
+	_moving_entry = null
 	_ghost.visible = false
 	_grid_overlay.queue_redraw()
 
-func _sell_entry(entry: Dictionary) -> void:
-	var prop: PropData = entry["prop"]
-	for c in entry["cells"]:
+func _sell_entry(entry: PlacedProp) -> void:
+	var prop: PropData = entry.prop
+	for c in entry.cells:
 		_occupied.erase(c)
 	placed.erase(entry)
-	entry["node"].queue_free()
-	FX.play_sheet_once(get_parent(), "dash_dust_mono", entry["node"].global_position)
+	entry.node.queue_free()
+	FX.play_sheet_once(get_parent(), "dash_dust_mono", entry.node.global_position)
 	AudioDirector.play_sfx_id("coins", 0.05)
 	
 	var refund := int(round(prop.cost * SELL_REFUND_RATE))
 	if refund > 0:
 		Economy.add_money(refund, "Sold " + prop.display_name)
-	atmosphere_changed.emit(get_total_atmosphere())
+	atmosphere_changed.emit(DinerStats.get_total_atmosphere(placed))
 
 func _update_ghost() -> void:
 	var prop := _current_prop()
@@ -427,8 +394,8 @@ func _update_ghost() -> void:
 	_ghost.flip_h = flip_h
 
 func _update_preview() -> void:
-	var active_prop: PropData = _moving_entry["prop"] if not _moving_entry.is_empty() else _current_prop()
-	if mode == Mode.SELL or (mode == Mode.MOVE and _moving_entry.is_empty()):
+	var active_prop: PropData = _moving_entry.prop if _moving_entry != null else _current_prop()
+	if mode == Mode.SELL or (mode == Mode.MOVE and _moving_entry == null):
 		_ghost.visible = false
 		_grid_overlay.queue_redraw()
 		return
@@ -462,7 +429,7 @@ func _draw_grid() -> void:
 	for y in range(buildable.position.y, buildable.end.y + 1):
 		_grid_overlay.draw_line(Vector2(min_x, y * CELL_SIZE), Vector2(max_x, y * CELL_SIZE), line_color)
 	
-	if mode == Mode.SELL or (mode == Mode.MOVE and _moving_entry.is_empty()):
+	if mode == Mode.SELL or (mode == Mode.MOVE and _moving_entry == null):
 		var col := Color(1, 0.3, 0.3, 0.35) if mode == Mode.SELL else Color(0.4, 0.8, 1, 0.35)
 		var rect := Rect2(Vector2(_hover_cell * CELL_SIZE), Vector2(CELL_SIZE, CELL_SIZE))
 		_grid_overlay.draw_rect(rect, col, true)
@@ -470,19 +437,17 @@ func _draw_grid() -> void:
 func get_save_data() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry in placed:
-		var p: PropData = entry["prop"]
-		var o: Vector2i = entry["origin"]
 		out.append({
-			"id": p.id,
-			"x": o.x,
-			"y": o.y,
-			"flip_h": entry["flip_h"],
+			"id": entry.prop.id,
+			"x": entry.origin.x,
+			"y": entry.origin.y,
+			"flip_h": entry.flip_h,
 		})
 	return out
 
 func load_save_data(items: Array) -> void:
 	for entry in placed:
-		entry["node"].queue_free()
+		entry.node.queue_free()
 	placed.clear()
 	_occupied.clear()
 	

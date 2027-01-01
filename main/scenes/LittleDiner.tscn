@@ -67,6 +67,7 @@ size = Vector2(16, 240)
 y_sort_enabled = true
 script = ExtResource("8_room")
 regulars = Array[ExtResource("17_profile")]([ExtResource("18_bill"), ExtResource("24_mina"), ExtResource("37_juno"), ExtResource("38_arthur"), ExtResource("39_nora")])
+menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte"), ExtResource("34_apple_pie"), ExtResource("35_waffle"), ExtResource("36_cheesecake")])
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=918731832]
 script = ExtResource("16_daynight")
@@ -130,7 +131,6 @@ region_rect = Rect2(0, 0, 16, 240)
 
 [node name="Stove" parent="." unique_id=1951784222 instance=ExtResource("3_stove")]
 position = Vector2(224, 72)
-recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte"), ExtResource("34_apple_pie"), ExtResource("35_waffle"), ExtResource("36_cheesecake")])
 
 [node name="Light" type="PointLight2D" parent="Stove"]
 color = Color(1, 0.823529, 0.541176, 1)
@@ -140,7 +140,6 @@ texture_scale = 1.5
 
 [node name="Table" parent="." unique_id=1441920147 instance=ExtResource("4_table")]
 position = Vector2(96, 152)
-menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte"), ExtResource("34_apple_pie"), ExtResource("35_waffle"), ExtResource("36_cheesecake")])
 
 [node name="Light" type="PointLight2D" parent="Table"]
 color = Color(1, 0.823529, 0.541176, 1)
@@ -151,7 +150,6 @@ texture_scale = 1.5
 [node name="Table2" parent="." unique_id=1336519287 instance=ExtResource("4_table")]
 position = Vector2(224, 152)
 table_id = 2
-menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte"), ExtResource("34_apple_pie"), ExtResource("35_waffle"), ExtResource("36_cheesecake")])
 
 [node name="Light" type="PointLight2D" parent="Table2"]
 color = Color(1, 0.823529, 0.541176, 1)
@@ -216,7 +214,6 @@ door_label = "STREET"
 [node name="BuildManager" type="Node2D" parent="." unique_id=1601768792]
 script = ExtResource("15_build")
 catalog = Array[ExtResource("20_propdata")]([ExtResource("21_table_prop"), ExtResource("22_stove_prop"), ExtResource("28_cutting_board_prop"), ExtResource("29_coffee_pot_prop"), ExtResource("30_espresso_machine_prop"), ExtResource("31_recipe_book_prop"), ExtResource("32_kitchen_sink_prop"), ExtResource("33_pro_range_prop")])
-menu_recipes = Array[ExtResource("6_1vdbo")]([ExtResource("7_burger"), ExtResource("10_fries"), ExtResource("19_latte"), ExtResource("34_apple_pie"), ExtResource("35_waffle"), ExtResource("36_cheesecake")])
 room_bounds = Rect2i(1, 1, 18, 13)
 
 [node name="BuildUI" parent="." instance=ExtResource("23_buildui")]

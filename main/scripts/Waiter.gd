@@ -1,5 +1,9 @@
 extends Actor2D
 
+const STOVE_REACH := 10.0
+const SERVE_REACH := 12.0
+const SEAT_APPROACH := Vector2(0, 8)
+
 enum State {IDLE, GOING_TO_STOVE, GOING_TO_TABLE, GOING_TO_CLEAN, RESTING}
 
 @export var base_speed: float = 70
@@ -62,7 +66,7 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				return
 			move_toward_pos(target_stove.get_stand_pos())
-			if global_position.distance_to(target_stove.get_stand_pos()) < 10:
+			if global_position.distance_to(target_stove.get_stand_pos()) < STOVE_REACH:
 				held_recipe = target_stove.try_grab()
 				if held_recipe == null:
 					state = State.IDLE
@@ -79,8 +83,8 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				return
 			var seat: Vector2 = target_table.get_stand_pos()
-			move_toward_pos(seat)
-			if global_position.distance_to(seat) < 14:
+			move_toward_pos(seat + SEAT_APPROACH)
+			if global_position.distance_to(seat) < SERVE_REACH:
 				target_table.serve_from_staff(self)
 				held_label.text = ""
 				_gain_xp(1.0)
@@ -93,8 +97,8 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				return
 			var seat: Vector2 = target_table.get_stand_pos()
-			move_toward_pos(seat)
-			if global_position.distance_to(seat) < 14:
+			move_toward_pos(seat + SEAT_APPROACH)
+			if global_position.distance_to(seat) < SERVE_REACH:
 				target_table.clean_table()
 				target_table = null
 				_gain_xp(0.5)

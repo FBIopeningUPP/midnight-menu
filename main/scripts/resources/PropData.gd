@@ -14,3 +14,5 @@ enum Category {SEATING, KITCHEN, DRINKS, DECOR, FLOOR}
 @export var unlock_stage: int = 1
 @export var can_flip: bool = true
 @export var blocks_walk: bool = true
+@export var collider_size: Vector2 = Vector2(14, 14)
+@export var collider_offset: Vector2 = Vector2.ZERO

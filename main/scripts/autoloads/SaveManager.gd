@@ -84,26 +84,26 @@ func apply_save_dict(data: Dictionary) -> void:
 
 
 func validate(data: Dictionary) -> Dictionary:
-	var p: Dictionary = data.get("player", {})
-	var w: Dictionary = data.get("world", {})
+	var player_data: Dictionary = data.get("player", {})
+	var world_data: Dictionary = data.get("world", {})
 	
 	return {
 		"version": SAVE_VERSION,
 		"player": {
-			"money": maxi(0, int(p.get("money", 250))),
-			"stars": clampf(float(p.get("stars", 2.5)), 1, 5),
-			"reputation": maxi(0, int(p.get("reputation", 0))),
-			"stock": _restore_stock(p.get("stock", {})),
-			"journal": p.get("journal", []) if p.get("journal") is Array else [],
-			"mystery_solved": bool(p.get("mystery_solved", false)),
+			"money": maxi(0, int(player_data.get("money", 250))),
+			"stars": clampf(float(player_data.get("stars", 2.5)), 1, 5),
+			"reputation": maxi(0, int(player_data.get("reputation", 0))),
+			"stock": _restore_stock(player_data.get("stock", {})),
+			"journal": player_data.get("journal", []) if player_data.get("journal") is Array else [],
+			"mystery_solved": bool(player_data.get("mystery_solved", false)),
 		},
 		"world": {
-			"day": maxi(1, int(w.get("day", 1))),
-			"restaurant_stage": clampi(int(w.get("restaurant_stage", 1)), 1, 6),
-			"weather": w.get("weather", "clear") if str(w.get("weather", "clear")) in Economy.WEATHERS else "clear",
-			"prices": w.get("prices", Economy.BASE_PRICES.duplicate()) if w.get("prices") is Dictionary else Economy.BASE_PRICES.duplicate(),
-			"build": w.get("build", []) if w.get("build") is Array else [],
-			"staff": w.get("staff", []) if w.get("staff") is Array else [],
+			"day": maxi(1, int(world_data.get("day", 1))),
+			"restaurant_stage": clampi(int(world_data.get("restaurant_stage", 1)), 1, 6),
+			"weather": world_data.get("weather", "clear") if str(world_data.get("weather", "clear")) in Economy.WEATHERS else "clear",
+			"prices": world_data.get("prices", Economy.BASE_PRICES.duplicate()) if world_data.get("prices") is Dictionary else Economy.BASE_PRICES.duplicate(),
+			"build": world_data.get("build", []) if world_data.get("build") is Array else [],
+			"staff": world_data.get("staff", []) if world_data.get("staff") is Array else [],
 		}
 	}
 

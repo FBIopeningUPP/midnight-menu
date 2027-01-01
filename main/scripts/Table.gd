@@ -1,7 +1,10 @@
 extends StaticBody2D
 
+const STAND_OFFSET := Vector2(0, 14)
+
 @export var table_id: int = 1
 @export var menu_recipes: Array[Recipe] = []
+@export var build_prop_id: String = "diner_table"
 
 var wanted_recipe: Recipe = null
 var current_customer: Node2D = null
@@ -10,7 +13,6 @@ var is_dirty: bool = false
 var _eating: bool = false
 var _player: Node2D = null
 var current_order_id: int = -1
-var seat_offset: Vector2 = Vector2(0, 14)
 
 @onready var order_label: Label = $OrderLabel
 @onready var serve_zone: Area2D = $ServerZone
@@ -34,11 +36,8 @@ func _process(_delta: float) -> void:
 		_serve_customer()
 
 
-func get_seat_position() -> Vector2:
-	return global_position + seat_offset
-
 func get_stand_pos() -> Vector2:
-	return global_position + Vector2(0, 14)
+	return global_position + STAND_OFFSET
 
 func seat_customer(customer: Node2D) -> void:
 	current_customer = customer
@@ -115,7 +114,7 @@ func _serve_customer(quality: String = "good") -> void:
 	var bm := BuildManager.instance
 	if bm:
 		tip = int(DinerStats.get_total_atmosphere(bm.placed) / 3)
-		value_mult = DinerStats.get_kitchen_bonuses(bm.placed)["value_mult"]
+		value_mult = DinerStats.get_kitchen_bonuses(bm.placed).value_mult
 	if current_customer != null:
 		tip = int(round(tip * current_customer.get_tip_multiplier()))
 
@@ -148,7 +147,7 @@ func _serve_customer(quality: String = "good") -> void:
 	FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -8))
 	AudioDirector.play_sfx(preload("res://assets/audio/sfx/cafe/cash-register.wav"))
 	if current_order_id != -1:
-		OrderBus.set_order_status(current_order_id, "served", review_score)
+		OrderBus.set_order_status(current_order_id, OrderTicket.Status.SERVED, review_score)
 		current_order_id = -1
 
 
@@ -160,7 +159,7 @@ func serve_from_staff(staff: Node2D) -> void:
 
 func fail_order() -> void:
 	if current_order_id != -1:
-		OrderBus.set_order_status(current_order_id, "failed")
+		OrderBus.set_order_status(current_order_id, OrderTicket.Status.FAILED)
 		current_order_id = -1
 	clear_customer()
 

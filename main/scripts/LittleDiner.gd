@@ -35,8 +35,11 @@ func _ready() -> void:
 	if GameClock.midnight_special_id == "":
 		GameClock.midnight_special_id = "midnight_latte"
 	
-	for stove in get_tree().get_nodes_in_group("stove"):
-		stove.recipes = menu_recipes
+	for child in get_children():
+		if "recipes" in child:
+			child.recipes = menu_recipes
+		elif "menu_recipes" in child:
+			child.menu_recipes = menu_recipes
 	for table in get_tree().get_nodes_in_group("table"):
 		table.menu_recipes = menu_recipes
 	if BuildManager.instance:
@@ -85,10 +88,10 @@ func _try_spawn_customer() -> void:
 
 
 func _find_open_table() -> Node2D:
-	for child in get_tree().get_nodes_in_group("table"):
-		if not child.is_reserved and child.current_customer == null:
+	for child in get_children():
+		if "current_customer" in child and not child.is_reserved and child.current_customer == null:
 			return child
-	return null
+		return null
 
 
 func _on_mystery_unlocked() -> void:
