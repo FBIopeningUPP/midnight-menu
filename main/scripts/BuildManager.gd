@@ -23,7 +23,7 @@ var selected_idx: int = 0
 var flip_h: bool = false
 
 var _occupied: Dictionary = {}
-var _placed: Array[Dictionary] = []
+var placed: Array[Dictionary] = []
 
 var _moving_entry: Dictionary = {}
 var _hover_cell: Vector2i = Vector2i.ZERO
@@ -47,14 +47,6 @@ func _ready() -> void:
 	_grid_overlay.draw.connect(_draw_grid)
 	add_child(_grid_overlay)
 	
-	var auto_props := PropCatalog.build_all(
-		preload("res://scenes/Table.tscn"),
-		preload("res://scenes/Stove.tscn"),
-		preload("res://scenes/SalesCounter.tscn")
-	)
-	for p in auto_props:
-		if _find_prop_by_id(p.id) == null:
-			catalog.append(p)
 	if not catalog.is_empty():
 		_update_ghost()
 	_register_existing_nodes()
@@ -79,10 +71,9 @@ func _register_existing_nodes() -> void:
 					"cells": cells,
 					"flip_h": false,
 				}
-				_placed.append(entry)
+				placed.append(entry)
 				for c in cells:
 					_occupied[c] = entry
-				_fit_prop_colliders(node, prop)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_build"):
@@ -91,14 +82,14 @@ func _process(delta: float) -> void:
 		return
 	
 	if Input.is_action_just_pressed("build_move"):
-		_set_mode(Mode.MOVE)
+		set_mode(Mode.MOVE)
 	elif Input.is_action_just_pressed("build_sell"):
-		_set_mode(Mode.SELL)
+		set_mode(Mode.SELL)
 	elif Input.is_action_just_pressed("build_cancel"):
 		if not _moving_entry.is_empty():
 			_cancel_move()
 		elif mode != Mode.PLACE:
-			_set_mode(Mode.PLACE)
+			set_mode(Mode.PLACE)
 		else:
 			set_build_mode(false)
 	if Input.is_action_just_pressed("build_flip"):
@@ -149,7 +140,7 @@ func select_prop(index: int) -> void:
 	if catalog.is_empty():
 		return
 	selected_idx = clampi(index, 0, catalog.size() - 1)
-	_set_mode(Mode.PLACE)
+	set_mode(Mode.PLACE)
 	_update_ghost()
 	selected_prop_changed.emit(catalog[selected_idx])
 
@@ -161,9 +152,7 @@ func cycle_prop(step: int) -> void:
 	selected_prop_changed.emit(catalog[selected_idx])
 
 func get_total_atmosphere() -> int:
-	return DinerStats.get_total_atmosphere(_placed)
-func get_kitchen_bonuses() -> Dictionary:
-	return DinerStats.get_kitchen_bonuses(_placed)
+	return DinerStats.get_total_atmosphere(placed)
 
 func expand_room(new_bounds: Rect2i) -> void:
 	room_bounds = new_bounds
@@ -239,7 +228,7 @@ func cell_to_world(cell: Vector2i, footprint: Vector2i) -> Vector2:
 		(cell.y + footprint.y * 0.5) * CELL_SIZE
 	)
 
-func _set_mode(new_mode: Mode) -> void:
+func set_mode(new_mode: Mode) -> void:
 	if not _moving_entry.is_empty() and new_mode != Mode.MOVE:
 		_cancel_move()
 	mode = new_mode
@@ -319,10 +308,10 @@ func _place_prop(prop: PropData, origin: Vector2i, flipped: bool, charge: bool) 
 		"cells": cells,
 		"flip_h": flipped,
 	}
-	_placed.append(entry)
+	placed.append(entry)
 	for c in cells:
 		_occupied[c] = entry
-	atmosphere_changed.emit(get_total_atmosphere())
+	atmosphere_changed.emit(DinerStats.get_total_atmosphere(placed))
 	return node
 
 func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
@@ -353,7 +342,6 @@ func _spawn_prop_node(prop: PropData, flipped: bool) -> Node2D:
 		if prop.texture != null:
 			s.texture = prop.texture
 		s.flip_h = flipped
-	_fit_prop_colliders(node, prop)
 	return node
 
 func _visual_size_for_prop(prop: PropData) -> Vector2:
@@ -373,27 +361,6 @@ func _collider_offset_for_prop(prop: PropData) -> float:
 	var visual_height := _visual_size_for_prop(prop).y
 	var collider_height := _collider_size_for_prop(prop).y
 	return roundf(visual_height * 0.5 - collider_height * 0.5)
-
-func _fit_prop_colliders(node: Node, prop: PropData) -> void:
-	if not prop.blocks_walk:
-		return
-	var size := _collider_size_for_prop(prop)
-	var offset_y := _collider_offset_for_prop(prop)
-	for child in node.get_children():
-		if child is CollisionShape2D and child.shape is RectangleShape2D:
-			var rect: RectangleShape2D = child.shape.duplicate()
-			rect.size = size
-			child.shape = rect
-			child.position = Vector2(0, offset_y)
-	var zone := node.get_node_or_null("ServerZone/CollisionShape2D")
-	if zone != null and zone.shape is RectangleShape2D:
-		var seat_y := offset_y + size.y * 0.5 + 6.0
-		var zone_rect: RectangleShape2D = zone.shape.duplicate()
-		zone_rect.size = Vector2(_visual_size_for_prop(prop).x + 16.0, 24.0)
-		zone.shape = zone_rect
-		zone.position = Vector2(0, seat_y)
-	if "seat_offset" in node:
-		node.seat_offset = Vector2(0, offset_y + size.y * 0.5 + 6.0)
 
 func _pickup_entry(entry: Dictionary) -> void:
 	_moving_entry = entry
@@ -441,7 +408,7 @@ func _sell_entry(entry: Dictionary) -> void:
 	var prop: PropData = entry["prop"]
 	for c in entry["cells"]:
 		_occupied.erase(c)
-	_placed.erase(entry)
+	placed.erase(entry)
 	entry["node"].queue_free()
 	FX.play_sheet_once(get_parent(), "dash_dust_mono", entry["node"].global_position)
 	AudioDirector.play_sfx_id("coins", 0.05)
@@ -502,7 +469,7 @@ func _draw_grid() -> void:
 	
 func get_save_data() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for entry in _placed:
+	for entry in placed:
 		var p: PropData = entry["prop"]
 		var o: Vector2i = entry["origin"]
 		out.append({
@@ -514,9 +481,9 @@ func get_save_data() -> Array[Dictionary]:
 	return out
 
 func load_save_data(items: Array) -> void:
-	for entry in _placed:
+	for entry in placed:
 		entry["node"].queue_free()
-	_placed.clear()
+	placed.clear()
 	_occupied.clear()
 	
 	for item in items:

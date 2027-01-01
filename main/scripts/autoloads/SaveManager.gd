@@ -84,26 +84,28 @@ func apply_save_dict(data: Dictionary) -> void:
 
 
 func validate(data: Dictionary) -> Dictionary:
-	var player_data: Dictionary = data.get("player", {}) if typeof(data.get("player")) == TYPE_DICTIONARY else {}
-	var world_data: Dictionary = data.get("world", {}) if typeof(data.get("world")) == TYPE_DICTIONARY else {}
-
-	player_data["money"] = maxi(0, int(player_data.get("money", 250)))
-	player_data["stars"] = clampf(float(player_data.get("stars", 2.5)), 1.0, 5.0)
-	player_data["reputation"] = maxi(0, int(player_data.get("reputation", 0)))
-	player_data["stock"] = _restore_stock(player_data.get("stock", {}))
-	player_data["journal"] = player_data.get("journal", []) if typeof(player_data.get("journal")) == TYPE_ARRAY else []
-	player_data["mystery_solved"] = bool(player_data.get("mystery_solved", false))
-
-	world_data["day"] = maxi(1, int(world_data.get("day", 1)))
-	world_data["restaurant_stage"] = clampi(int(world_data.get("restaurant_stage", 1)), 1, 5)
-	var weather_val := str(world_data.get("weather", "clear"))
-	world_data["weather"] = weather_val if weather_val in Economy.WEATHERS else "clear"
-	world_data["prices"] = world_data.get("prices", Economy.BASE_PRICES.duplicate()) if typeof(world_data.get("prices")) == TYPE_DICTIONARY else Economy.BASE_PRICES.duplicate()
-	world_data["build"] = world_data.get("build", []) if typeof(world_data.get("build")) == TYPE_ARRAY else []
-	world_data["staff"] = world_data.get("staff", []) if typeof(world_data.get("staff")) == TYPE_ARRAY else []
-
-	return { "version": SAVE_VERSION, "player": player_data, "world": world_data }
-
+	var p: Dictionary = data.get("player", {})
+	var w: Dictionary = data.get("world", {})
+	
+	return {
+		"version": SAVE_VERSION,
+		"player": {
+			"money": maxi(0, int(p.get("money", 250))),
+			"stars": clampf(float(p.get("stars", 2.5)), 1, 5),
+			"reputation": maxi(0, int(p.get("reputation", 0))),
+			"stock": _restore_stock(p.get("stock", {})),
+			"journal": p.get("journal", []) if p.get("journal") is Array else [],
+			"mystery_solved": bool(p.get("mystery_solved", false)),
+		},
+		"world": {
+			"day": maxi(1, int(w.get("day", 1))),
+			"restaurant_stage": clampi(int(w.get("restaurant_stage", 1)), 1, 6),
+			"weather": w.get("weather", "clear") if str(w.get("weather", "clear")) in Economy.WEATHERS else "clear",
+			"prices": w.get("prices", Economy.BASE_PRICES.duplicate()) if w.get("prices") is Dictionary else Economy.BASE_PRICES.duplicate(),
+			"build": w.get("build", []) if w.get("build") is Array else [],
+			"staff": w.get("staff", []) if w.get("staff") is Array else [],
+		}
+	}
 
 func _backup_existing_save() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):

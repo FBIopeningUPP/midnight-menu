@@ -54,9 +54,8 @@ func _ready() -> void:
 	group_size = 1 if randf() < 0.75 else 2
 	var p := _p()
 	patience = max_patience * p["patience"]
-	var bm := BuildManager.instance
-	if bm:
-		patience += minf(bm.get_total_atmosphere() * 1.5, 30.0)
+	if BuildManager.instance:
+		patience += minf(DinerStats.get_total_atmosphere(BuildManager.instance.placed) * 1.5, 30.0)
 	max_patience = patience
 	patience_bar.visible = false
 	entry_pos = exit_pos + Vector2(0, -24)
@@ -131,7 +130,7 @@ func _physics_process(delta: float) -> void:
 				queue_free()
 
 func _walk_to_seat(_delta: float) -> void:
-	var seat: Vector2 = target_table.get_seat_position() if target_table.has_method("get_seat_position") else target_table.global_position + Vector2(0, 14)
+	var seat: Vector2 = target_table.get_stand_pos()
 	if absf(global_position.x - seat.x) > 4.0 and global_position.y > seat.y + 6.0:
 		move_toward_pos(Vector2(seat.x, global_position.y))
 		return

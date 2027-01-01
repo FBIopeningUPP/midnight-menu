@@ -45,8 +45,8 @@ func _physics_process(delta: float) -> void:
 				_release_current()
 				state = State.IDLE
 				return
-			move_toward_pos(target_stove.global_position + Vector2(0, 14))
-			if global_position.distance_to(target_stove.global_position + Vector2(0, 14)) < 10:
+			move_toward_pos(target_stove.get_stand_pos())
+			if global_position.distance_to(target_stove.get_stand_pos()) < 10:
 				_commit_and_cook()
 				state = State.IDLE
 
@@ -55,24 +55,24 @@ func _claim_work() -> void:
 	if free_stove == null:
 		return
 	var ord := OrderBus.claim_next_order(name, free_stove.recipes)
-	if ord.is_empty():
+	if ord == null:
 		return
 	
 	for r in free_stove.recipes:
-		if r != null and r.id == ord["recipe_id"]:
+		if r != null and r.id == ord.recipe_id:
 			target_recipe = r
 			target_stove = free_stove
-			current_order_id = ord["id"]
+			current_order_id = ord.id
 			state = State.GOING_TO_STOVE
 			return
 	
-	OrderBus.release_order(ord["id"])
+	OrderBus.release_order(ord.id)
 
 func _commit_and_cook() -> void:
 	var ord := OrderBus.get_order(current_order_id)
-	if not ord.is_empty() and not ord["reserved"].is_empty():
-		Inventory.release_dict(ord["reserved"])
-		ord["reserved"] = {}
+	if ord != null and not ord.reserved.is_empty():
+		Inventory.release_dict(ord.reserved)
+		ord.reserved = {}
 	
 	if target_stove.try_cook(target_recipe):
 		skill_xp += 1

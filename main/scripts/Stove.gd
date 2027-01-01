@@ -180,7 +180,9 @@ func try_grab() -> Recipe:
 	return dish
 
 func _get_bonuses() -> Dictionary:
-	var bm := BuildManager.instance
-	if bm:
-		return bm.get_kitchen_bonuses()
+	if BuildManager.instance:
+		return DinerStats.get_kitchen_bonuses(BuildManager.instance.placed)
 	return {"speed_mult": 1, "perfect_window": DinerStats.BASE_PERFECT_WINDOW, "value_mult": 1}
+
+func get_stand_pos() -> Vector2:
+	return global_position + Vector2(0, 14)

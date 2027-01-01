@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://q24aasnvqkii" path="res://scripts/resources/Recipe.gd" id="1_recipe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/food/ghostpixxells_dishes/06_apple_pie_dish.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = "apple_pie"
+display_name = "Apple Pie"
+category = "desserts"
+station = "stove"
+cook_time = 3.5
+price = 16
+ingredients = {
+"bun": 1
+}
+sprite = ExtResource("2_sprite")

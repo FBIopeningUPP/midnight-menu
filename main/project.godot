@@ -25,8 +25,6 @@ Inventory="*res://scripts/autoloads/Inventory.gd"
 Rating="*res://scripts/autoloads/Rating.gd"
 SaveManager="*res://scripts/autoloads/SaveManager.gd"
 AudioDirector="*uid://b8le3wpuwviaq"
-FX="*res://scripts/autoloads/FX.gd"
-UIAnim="*res://scripts/autoloads/UIAnim.gd"
 Journal="*res://scripts/autoloads/Journal.gd"
 
 [display]

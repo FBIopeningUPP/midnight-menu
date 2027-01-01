@@ -37,6 +37,9 @@ func _process(_delta: float) -> void:
 func get_seat_position() -> Vector2:
 	return global_position + seat_offset
 
+func get_stand_pos() -> Vector2:
+	return global_position + Vector2(0, 14)
+
 func seat_customer(customer: Node2D) -> void:
 	current_customer = customer
 	is_reserved = true
@@ -59,7 +62,7 @@ func place_customer_order(budget: int = 999) -> void:
 	wanted_recipe = pool.pick_random()
 
 	var order := OrderBus.place_order("customer_%d" % table_id, wanted_recipe.id, table_id)
-	current_order_id = order["id"]
+	current_order_id = order.id
 	AudioDirector.play_sfx_id("new-order", 0.04)
 	_update_label()
 
@@ -111,8 +114,8 @@ func _serve_customer(quality: String = "good") -> void:
 	var value_mult := 1.0
 	var bm := BuildManager.instance
 	if bm:
-		tip = int(bm.get_total_atmosphere() / 3)
-		value_mult = bm.get_kitchen_bonuses()["value_mult"]
+		tip = int(DinerStats.get_total_atmosphere(bm.placed) / 3)
+		value_mult = DinerStats.get_kitchen_bonuses(bm.placed)["value_mult"]
 	if current_customer != null:
 		tip = int(round(tip * current_customer.get_tip_multiplier()))
 

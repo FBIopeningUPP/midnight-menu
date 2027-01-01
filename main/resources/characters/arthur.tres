@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" uid="uid://ba6yongpldei4" path="res://scripts/resources/CharacterProfile.gd" id="1_profile"]
+[ext_resource type="Texture2D" uid="uid://bwyqhfwxuxews" path="res://assets/sprites/characters/portraits/Pixelart Study - Expression Sheet - Profile - 32x32.png" id="2_portrait"]
+
+[sub_resource type="AtlasTexture" id="portrait_atlas"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_profile")
+id = "arthur"
+display_name = "Arthur"
+outfit_color = Color(0.75, 0.85, 0.7, 1)
+favorite_recipe_id = "apple_pie"
+story_line = "I used to run the bakery next to the station. We baked extra rolls for the 11:45 passengers every Friday."
+portrait = SubResource("portrait_atlas")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://q24aasnvqkii" path="res://scripts/resources/Recipe.gd" id="1_recipe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/food/ghostpixxells_dishes/23_cheesecake_dish.png" id="2_sprite"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = "cheesecake"
+display_name = "Cheesecake"
+category = "desserts"
+station = "stove"
+cook_time = 3.8
+price = 20
+ingredients = {
+"bun": 1
+}
+sprite = ExtResource("2_sprite")

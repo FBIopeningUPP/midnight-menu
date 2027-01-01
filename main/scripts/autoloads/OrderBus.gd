@@ -1,14 +1,25 @@
 extends Node
 
-signal order_placed(order: Dictionary)
-signal order_updated(order: Dictionary)
-signal order_completed(order: Dictionary)
-signal order_failed(order: Dictionary)
-signal order_expired(order: Dictionary)
+class OrderTicker:
+	var id: int
+	var customer_id: String
+	var recipe_id: String
+	var table_id: int
+	var status: String = "queued"
+	var quality: float = 1
+	var assigned_chef: String = ""
+	var reserved: Dictionary = {}
+	var time_left: float = 45
+
+signal order_placed(order: OrderTicker)
+signal order_updated(order: OrderTicker)
+signal order_completed(order: OrderTicker)
+signal order_failed(order: OrderTicker)
+signal order_expired(order: OrderTicker)
 
 const DEFAULT_EXPIRE_SEC := 45.0
 
-var active_orders: Array[Dictionary] = []
+var active_orders: Array[OrderTicker] = []
 var _next_id: int = 1
 var completed_today: int = 0
 var failed_today: int = 0
@@ -20,100 +31,94 @@ func _process(delta: float) -> void:
 		return
 	var expired_ids: Array[int] = []
 	for order in active_orders:
-		if order["status"] == "served" or order["status"] == "failed":
+		if order.status == "served" or order.status == "failed":
 			continue
-		order["time_left"] -= delta
-		if order["time_left"] <= 0.0:
-			expired_ids.append(order["id"])
+		order.time_left -= delta
+		if order.time_left <= 0.0:
+			expired_ids.append(order.id)
 
 	for oid in expired_ids:
 		var ord := get_order(oid)
-		if not ord.is_empty():
+		if ord != null:
 			order_expired.emit(ord)
 		set_order_status(oid, "failed")
 
 
-func place_order(customer_id: String, recipe_id: String, table_id: int = -1, expires_in: float = DEFAULT_EXPIRE_SEC) -> Dictionary:
-	var order := {
-		"id": _next_id,
-		"customer_id": customer_id,
-		"recipe_id": recipe_id,
-		"table_id": table_id,
-		"status": "queued", 
-		"quality": 1.0,
-		"assigned_chef": "",
-		"reserved": {},
-		"time_left": expires_in,
-	}
-	_next_id += 1
+func place_order(customer_id: String, recipe_id: String, table_id: int = -1, expires_in: float = DEFAULT_EXPIRE_SEC) -> OrderTicker:
+	var order := OrderTicker.new()
+	order.id = _next_id
+	order.customer_id = customer_id
+	order.recipe_id = recipe_id
+	order.table_id = table_id
+	order.time_left = expires_in
 	active_orders.append(order)
 	order_placed.emit(order)
 	return order
 
 
-func get_order(order_id: int) -> Dictionary:
+func get_order(order_id: int) -> OrderTicker:
 	for order in active_orders:
-		if order["id"] == order_id:
+		if order.id == order_id:
 			return order
-	return {}
+	return null
 
 
-func claim_next_order(chef_id: String, available_recipes: Array[Recipe]) -> Dictionary:
-	var best: Dictionary = {}
+func claim_next_order(chef_id: String, available_recipes: Array[Recipe]) -> OrderTicker:
+	var best: OrderTicker = null
 	for order in active_orders:
-		if order["status"] != "queued" or order["assigned_chef"] != "":
+		if order.status != "queued" or order.assigned_chef != "":
 			continue
-		if not best.is_empty() and order["time_left"] >= best["time_left"]:
+		if best != null and order.time_left >= best.time_left:
 			continue
-		var recipe := _find_recipe(available_recipes, order["recipe_id"])
+		var recipe := _find_recipe(available_recipes, order.recipe_id)
 		if recipe == null:
 			continue
 		if Inventory.reserve_dict(recipe.ingredients):
 			best = order
-			best["assigned_chef"] = chef_id
-			best["reserved"] = recipe.ingredients.duplicate()
-			best["status"] = "cooking"
+			best.assigned_chef = chef_id
+			best.reserved = recipe.ingredients.duplicate()
+			best.status = "cooking"
 			order_updated.emit(best)
 			return best
-	return {}
+	return null
 
 
 func release_order(order_id: int) -> void:
 	var order := get_order(order_id)
-	if order.is_empty():
+	if order == null:
 		return
-	if not order["reserved"].is_empty():
-		Inventory.release_dict(order["reserved"])
-		order["reserved"] = {}
-	order["assigned_chef"] = ""
-	if order["status"] == "cooking":
-		order["status"] = "queued"
+	if not order.reserved.is_empty():
+		Inventory.release_dict(order.reserved)
+		order.reserved = {}
+	order.assigned_chef = ""
+	if order.status == "cooking":
+		order.status = "queued"
 	order_updated.emit(order)
 
 
 func set_order_status(order_id: int, new_status: String, quality: float = -1.0) -> void:
 	for i in range(active_orders.size() - 1, -1, -1):
 		var order := active_orders[i]
-		if order["id"] != order_id:
+		if order.id != order_id:
 			continue
-		order["status"] = new_status
+		order.status = new_status
 		if quality >= 0.0:
-			order["quality"] = quality
+			order.quality = quality
 		order_updated.emit(order)
 
 		if new_status == "served":
-			if not order["reserved"].is_empty():
-				Inventory.release_dict(order["reserved"])
-				order["reserved"] = {}
+			if not order.reserved.is_empty():
+				Inventory.release_dict(order.reserved)
+				order.reserved = {}
 			active_orders.remove_at(i)
 			completed_today += 1
-			var rid: String = order["recipe_id"]
+			var rid: String = order.recipe_id
 			dish_counts[rid] = dish_counts.get(rid, 0) + 1
 			order_completed.emit(order)
 		elif new_status == "failed":
-			if not order["reserved"].is_empty():
-				Inventory.release_dict(order["reserved"])
-				order["reserved"] = {}
+			if not order.reserved.is_empty():
+				Inventory.release_dict(order.reserved)
+				order.reserved = {}
 			active_orders.remove_at(i)
 			failed_today += 1
 			order_failed.emit(order)
@@ -122,8 +127,8 @@ func set_order_status(order_id: int, new_status: String, quality: float = -1.0) 
 
 func clear_all_orders() -> void:
 	for order in active_orders:
-		if not order["reserved"].is_empty():
-			Inventory.release_dict(order["reserved"])
+		if not order.reserved.is_empty():
+			Inventory.release_dict(order.reserved)
 	active_orders.clear()
 
 

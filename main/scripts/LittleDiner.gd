@@ -2,6 +2,8 @@ extends Node2D
 
 @export var customer_scene: PackedScene = preload("res://scenes/Customer.tscn")
 @export var regulars: Array[CharacterProfile] = []
+@export var menu_recipes: Array[Recipe] = []
+
 var _spawn_timer: float = 5.0
 
 @onready var door_spawn: Marker2D = $DoorSpawn
@@ -28,27 +30,17 @@ func _ready() -> void:
 			{ "speaker": "Grandma's Note", "text": "Buy some buns and patties, then open for the evening shift." }
 		])
 
-	var extras := RecipeCatalog.build_extras()
-	for stove in get_tree().get_nodes_in_group("stove"):
-		_merge_recipes(stove.recipes, extras)
-	for table in get_tree().get_nodes_in_group("table"):
-		_merge_recipes(table.menu_recipes, extras)
-	if BuildManager.instance:
-		_merge_recipes(BuildManager.instance.menu_recipes, extras)
-
-	for c in CharacterCatalog.build_extras():
-		var found := false
-		for existing in regulars:
-			if existing != null and existing.id == c.id:
-				found = true
-				break
-		if not found:
-			regulars.append(c)
-
 	Journal.mystery_unlocked.connect(_on_mystery_unlocked)
 	
 	if GameClock.midnight_special_id == "":
 		GameClock.midnight_special_id = "midnight_latte"
+	
+	for stove in get_tree().get_nodes_in_group("stove"):
+		stove.recipes = menu_recipes
+	for table in get_tree().get_nodes_in_group("table"):
+		table.menu_recipes = menu_recipes
+	if BuildManager.instance:
+		BuildManager.instance.menu_recipes = menu_recipes
 
 
 func _on_phase_music(new_phase: String) -> void:
@@ -98,16 +90,6 @@ func _find_open_table() -> Node2D:
 			return child
 	return null
 
-
-func _merge_recipes(target: Array, extras: Array[Recipe]) -> void:
-	for r in extras:
-		var exists := false
-		for existing in target:
-			if existing != null and existing.id == r.id:
-				exists = true
-				break
-		if not exists:
-			target.append(r)
 
 func _on_mystery_unlocked() -> void:
 	AudioDirector.play_music_id("10_last_piece")

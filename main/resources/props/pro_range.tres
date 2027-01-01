@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" uid="uid://dj7d34b80br01" path="res://scripts/resources/PropData.gd" id="1_prop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environments/professional_kitchen/professional_kitchen_withshadows.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://scenes/Stove.tscn" id="3_scene"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pro"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 32, 16)
+
+[resource]
+script = ExtResource("1_prop")
+id = "pro_range"
+display_name = "Pro Range"
+category = 1
+cost = 140
+footprint = Vector2i(2, 1)
+texture = SubResource("AtlasTexture_pro")
+scene = ExtResource("3_scene")
+atmosphere = 3
+unlock_stage = 3

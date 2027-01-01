@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" uid="uid://dj7d34b80br01" path="res://scripts/resources/PropData.gd" id="1_prop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/food/bar_and_cafe_items/Espresso Machine 1.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_prop")
+id = "espresso_1"
+display_name = "Espresso"
+category = 2
+cost = 75
+texture = ExtResource("2_tex")
+atmosphere = 4
+unlock_stage = 2
+blocks_walk = false

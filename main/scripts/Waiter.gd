@@ -61,8 +61,8 @@ func _physics_process(delta: float) -> void:
 			if target_stove == null or target_stove.state != target_stove.State.READY:
 				state = State.IDLE
 				return
-			move_toward_pos(target_stove.global_position + Vector2(0, 14))
-			if global_position.distance_to(target_stove.global_position + Vector2(0, 14)) < 10:
+			move_toward_pos(target_stove.get_stand_pos())
+			if global_position.distance_to(target_stove.get_stand_pos()) < 10:
 				held_recipe = target_stove.try_grab()
 				if held_recipe == null:
 					state = State.IDLE
@@ -78,9 +78,9 @@ func _physics_process(delta: float) -> void:
 				_update_held_ui()
 				state = State.IDLE
 				return
-			var seat := _seat_pos(target_table)
+			var seat: Vector2 = target_table.get_stand_pos()
 			move_toward_pos(seat)
-			if global_position.distance_to(seat) < 12:
+			if global_position.distance_to(seat) < 14:
 				target_table.serve_from_staff(self)
 				held_label.text = ""
 				_gain_xp(1.0)
@@ -92,9 +92,9 @@ func _physics_process(delta: float) -> void:
 				target_table = null
 				state = State.IDLE
 				return
-			var seat := _seat_pos(target_table)
+			var seat: Vector2 = target_table.get_stand_pos()
 			move_toward_pos(seat)
-			if global_position.distance_to(seat) < 12:
+			if global_position.distance_to(seat) < 14:
 				target_table.clean_table()
 				target_table = null
 				_gain_xp(0.5)
@@ -124,7 +124,7 @@ func _find_most_urgent(recipe: Recipe) -> Node2D:
 	for t in get_tree().get_nodes_in_group("table"):
 		if t.wanted_recipe != recipe or not t.is_waiting_for_food():
 			continue
-		var customer_patience: float = t.current_customer.patience if t.customer_customer != null else 999
+		var customer_patience: float = t.current_customer.patience if t.current_customer != null else 999
 		if customer_patience < lowest_patience:
 			lowest_patience = customer_patience
 			best = t
@@ -136,10 +136,6 @@ func _gain_xp(amount: float) -> void:
 		skill_level += 1
 		wage += 3
 		FX.play_once(get_parent(), "sparkle", global_position + Vector2(0, -10))
-
-func _seat_pos(table: Node2D) -> Vector2:
-	var seat: Vector2 = table.get_seat_position() if table.has_method("get_seat_position") else table.global_position + Vector2(0, 14)
-	return seat + Vector2(0, 8)
 
 func _update_held_ui() -> void:
 	held_label.text = held_recipe.display_name if held_recipe != null else ""

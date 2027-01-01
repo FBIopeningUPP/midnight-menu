@@ -41,9 +41,9 @@ func _ready() -> void:
 	_bm.floor_style_changed.connect(func(_i): _update_floor_card_states())
 	Economy.money_changed.connect(func(_m, _d): if drawer.visible: _update_card_states())
 
-	place_btn.pressed.connect(func(): _bm._set_mode(_bm.Mode.PLACE))
-	move_btn.pressed.connect(func(): _bm._set_mode(_bm.Mode.MOVE))
-	sell_btn.pressed.connect(func(): _bm._set_mode(_bm.Mode.SELL))
+	place_btn.pressed.connect(func(): _bm.set_mode(_bm.Mode.PLACE))
+	move_btn.pressed.connect(func(): _bm.set_mode(_bm.Mode.MOVE))
+	sell_btn.pressed.connect(func(): _bm.set_mode(_bm.Mode.SELL))
 	floor_btn.pressed.connect(func(): _bm.cycle_floor_style())
 	close_btn.pressed.connect(func(): _bm.set_build_mode(false))
 
@@ -51,7 +51,7 @@ func _ready() -> void:
 		UIAnim.attach_bounce(b, 1.04)
 
 	_build_category_tabs()
-	_on_atmosphere_changed(_bm.get_total_atmosphere())
+	_on_atmosphere_changed(DinerStats.get_total_atmosphere(_bm.placed))
 	_on_mode_changed("PLACE")
 
 
