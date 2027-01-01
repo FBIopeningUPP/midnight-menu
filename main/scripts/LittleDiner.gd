@@ -91,7 +91,7 @@ func _find_open_table() -> Node2D:
 	for child in get_children():
 		if "current_customer" in child and not child.is_reserved and child.current_customer == null:
 			return child
-		return null
+	return null
 
 
 func _on_mystery_unlocked() -> void:

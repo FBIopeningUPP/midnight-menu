@@ -29,6 +29,37 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_override_constants/separation = 4
 
+[node name="AllBtn" type="Button" parent="Drawer/VBox/TopRow/CategoryTabs"]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "All"
+
+[node name="SeatingBtn" type="Button" parent="Drawer/VBox/TopRow/CategoryTabs"]
+layout_mode = 2
+toggle_mode = true
+text = "Seating"
+
+[node name="KitchenBtn" type="Button" parent="Drawer/VBox/TopRow/CategoryTabs"]
+layout_mode = 2
+toggle_mode = true
+text = "Kitchen"
+
+[node name="DrinksBtn" type="Button" parent="Drawer/VBox/TopRow/CategoryTabs"]
+layout_mode = 2
+toggle_mode = true
+text = "Drinks"
+
+[node name="DecorBtn" type="Button" parent="Drawer/VBox/TopRow/CategoryTabs"]
+layout_mode = 2
+toggle_mode = true
+text = "Decor"
+
+[node name="FloorBtn" type="Button" parent="Drawer/VBox/TopRow/CategoryTabs"]
+layout_mode = 2
+toggle_mode = true
+text = "Floor"
+
 [node name="Spacer" type="Control" parent="Drawer/VBox/TopRow" unique_id=965436152]
 layout_mode = 2
 size_flags_horizontal = 3

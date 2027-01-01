@@ -50,20 +50,23 @@ func _ready() -> void:
 	for b in [place_btn, move_btn, sell_btn, floor_btn, close_btn]:
 		UIAnim.attach_bounce(b, 1.04)
 
-	_build_category_tabs()
+	_wire_category_tabs()
 	_on_atmosphere_changed(DinerStats.get_total_atmosphere(_bm.placed))
 	_on_mode_changed("PLACE")
 
 
-func _build_category_tabs() -> void:
-	for label_text in CATEGORIES.keys():
-		var cat_val: int = CATEGORIES[label_text]
-		var btn := Button.new()
-		btn.text = label_text
-		btn.toggle_mode = true
-		btn.button_pressed = (cat_val == _active_cat)
+func _wire_category_tabs() -> void:
+	var map := {
+		-1: $Drawer/VBox/TopRow/CategoryTabs/AllBtn,
+		PropData.Category.SEATING: $Drawer/VBox/TopRow/CategoryTabs/SeatingBtn,
+		PropData.Category.KITCHEN: $Drawer/VBox/TopRow/CategoryTabs/KitchenBtn,
+		PropData.Category.DRINKS: $Drawer/VBox/TopRow/CategoryTabs/DrinksBtn,
+		PropData.Category.DECOR: $Drawer/VBox/TopRow/CategoryTabs/DecorBtn,
+		PropData.Category.FLOOR: $Drawer/VBox/TopRow/CategoryTabs/FloorBtn,
+	}
+	for cat_val in map.keys():
+		var btn: Button = map[cat_val]
 		btn.pressed.connect(_on_category_pressed.bind(cat_val))
-		cat_tabs.add_child(btn)
 		UIAnim.attach_bounce(btn, 1.04)
 		_cat_buttons[cat_val] = btn
 
