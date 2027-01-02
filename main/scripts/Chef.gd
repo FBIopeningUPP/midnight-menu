@@ -18,6 +18,7 @@ var skill_xp: float = 0
 
 func _ready() -> void:
 	add_to_group("chef")
+	add_to_group("staff")
 	sprite.modulate = Color(1, 0.95, 0.85)
 
 func _physics_process(delta: float) -> void:
@@ -72,10 +73,16 @@ func _claim_work() -> void:
 
 func _commit_and_cook() -> void:
 	var ord := OrderBus.get_order(current_order_id)
-	if ord != null and not ord.reserved.is_empty():
+	if ord == null or ord.status != OrderTicket.Status.COOKING:
+		_release_current()
+		return
+	if target_stove == null or target_recipe == null:
+		_release_current()
+		return
+	if not ord.reserved.is_empty():
 		Inventory.release_dict(ord.reserved)
 		ord.reserved = {}
-	
+		
 	if target_stove.try_cook(target_recipe):
 		skill_xp += 1
 		fatigue = minf(100, fatigue + 4)

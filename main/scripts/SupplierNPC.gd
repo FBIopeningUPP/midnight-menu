@@ -22,10 +22,14 @@ func _ready() -> void:
 	$Sprite2D.modulate = tints.get(ingredient_id, Color.WHITE)
 
 func _process(delta: float) -> void:
-	if _player_near and Input.is_action_just_pressed("interact"):
-		if Economy.spend_money(bulk_cost, "Bulk " + ingredient_id):
-			Inventory.add_ingredient(ingredient_id, bulk_amount)
-			prompt.text = "+%d %s!" % [bulk_amount, ingredient_id]
+	if not _player_near or not Input.is_action_just_pressed("interact"):
+		return
+	if Economy.spend_money(bulk_cost, "Bulk " + ingredient_id):
+		Economy.record_demand(ingredient_id, bulk_amount)
+		Inventory.add_ingredient(ingredient_id, bulk_amount)
+		prompt.text = "+%d %s!" % [bulk_amount, ingredient_id]
+	else:
+		prompt.text = "Not enough money!"
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

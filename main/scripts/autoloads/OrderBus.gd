@@ -18,7 +18,6 @@ var dish_counts: Dictionary = {}
 func _process(delta: float) -> void:
 	if GameClock.phase != GameClock.Phase.SERVICE:
 		return
-	# Collect first, then mutate: removing orders during iteration skips entries.
 	var expired: Array[OrderTicket] = []
 	for order in active_orders:
 		if not _is_open(order):

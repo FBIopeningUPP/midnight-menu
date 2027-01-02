@@ -22,18 +22,19 @@ func _unhandled_input(event: InputEvent) -> void:
 				BuildManager.instance.set_build_mode(false)
 				return
 			var shop := get_tree().current_scene.get_node_or_null("PrepShop")
-			if shop != null and shop.visible:
-				shop.visible = false
+			if shop != null and shop.panel.visible:
+				shop.toggle_shop()
 				return
 			var journal := get_tree().current_scene.get_node_or_null("JournalUI")
-			if journal != null and journal.visible:
-				journal.visible = false
+			if journal != null and journal.panel.visible:
+				journal.toggle_journal()
 				return
 		toggle_pause()
 
 func toggle_pause() -> void:
 	var pausing := not get_tree().paused
 	get_tree().paused = pausing
+	GameClock.set_paused(pausing)
 	if pausing:
 		UIAnim.pop_in(panel)
 	else:
@@ -46,4 +47,5 @@ func _on_volume_changed(val: float) -> void:
 
 func _on_title_pressed() -> void:
 	get_tree().paused = false
+	GameClock.set_paused(false)
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")

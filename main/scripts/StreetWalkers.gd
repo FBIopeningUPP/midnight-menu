@@ -32,7 +32,6 @@ func _ready() -> void:
 			"pause": 0.0,
 		})
 
-
 func _process(delta: float) -> void:
 	for w in _walkers:
 		var spr: AnimatedSprite2D = w["node"]
@@ -40,6 +39,9 @@ func _process(delta: float) -> void:
 			w["pause"] -= delta
 			if w["pause"] <= 0.0:
 				spr.play("walk")
+			continue
+		
+		if not is_instance_valid(spr):
 			continue
 
 		spr.position.x += w["dir"] * w["speed"] * delta

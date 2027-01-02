@@ -32,8 +32,8 @@ func _ready() -> void:
 	_refresh_stock()
 
 func _buy(id: String, cost: int) -> void:
-	Economy.record_demand(id, 1)
 	if Economy.spend_money(cost, "Bought " + id):
+		Economy.record_demand(id, 1)
 		Inventory.add_ingredient(id, 1)
 
 func _on_stock_changed(_id: String, _amount: int) -> void:
@@ -52,11 +52,14 @@ func _refresh_stock() -> void:
 	]
 
 func _hire(scene: PackedScene, cost: int, reason: String) -> void:
-	if Economy.spend_money(cost, reason):
-		var staff := scene.instantiate()
-		staff.global_position = Vector2(120, 120)
-		get_parent().add_child(staff)
-
+	if not Economy.can_afford(cost):
+		return
+	if scene == null or not Economy.spend_money(cost, reason):
+		return
+	var staff := scene.instantiate()
+	get_parent().add_child(staff)
+	staff.global_position = Vector2(120, 120)
+	
 func _ready_upgrade_button() -> void:
 	if Rating.restaurant_stage == 1:
 		upgrade_btn.text = "Upgrade: Cafe ($%d)" % CAFE_UPGRADE_COST
@@ -97,4 +100,4 @@ func _refresh_prices() -> void:
 	buy_bun_btn.text = "Bun $%d%s" % [Economy.get_price("bun"), Economy.get_price_trend("bun")]
 	buy_patty_bun.text = "Patty $%d%s" % [Economy.get_price("patty"), Economy.get_price_trend("patty")]
 	buy_potato_btn.text = "Potato $%d%s" % [Economy.get_price("potato"), Economy.get_price_trend("potato")]
-	buy_beans_btn.text = "Beans $%d%s" % [Economy.get_price("beans"), Economy.get_price_trend("beans")]
+	buy_beans_btn.text = "Beans $%d%s" % [Economy.get_price("coffee_beans"), Economy.get_price_trend("coffee_beans")]

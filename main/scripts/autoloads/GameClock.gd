@@ -90,7 +90,6 @@ func restore_state(saved_day: int, saved_hour: int, saved_minute: int, saved_pha
 	var phase_index := clampi(saved_phase, 0, 2)
 	phase = [Phase.PREP, Phase.SERVICE, Phase.CLOSED][phase_index]
 	_timer = 0.0
-	# Rebuild elapsed service minutes so a restored shift still closes on time.
 	if phase == Phase.SERVICE:
 		var service_start := SERVICE_START_HOUR * 60
 		var now_minutes := hour * 60 + minute

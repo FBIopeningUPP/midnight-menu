@@ -28,4 +28,4 @@ import `project.godot` in godot 4 and hit play.
 
 ## credits & AI
 
-assets in [CREDITS.md](CREDITS.md). AI was used for small bug fixes, wiring, and balancing.
+assets in [CREDITS.md](CREDITS.md). AI usage under 30% — small bug fixes, wiring, and balancing.

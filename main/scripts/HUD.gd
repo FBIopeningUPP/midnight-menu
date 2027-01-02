@@ -117,13 +117,14 @@ func _on_shift_button_pressed() -> void:
 		GameClock.close_restaurant()
 
 func _on_save_button_pressed() -> void:
-	SaveManager.save_game()
-	save_button.text = "Saved!"
 	save_button.disabled = true
+	save_button.text = "Saved!" if SaveManager.save_game() else "Save Failed"
 	await get_tree().create_timer(1.2).timeout
+	if not is_instance_valid(save_button):
+		return
 	save_button.text = "Save"
 	save_button.disabled = false
-
+	
 func _on_build_button_pressed() -> void:
 	var bm: BuildManager = BuildManager.instance
 	if bm:

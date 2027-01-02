@@ -108,7 +108,6 @@ func validate(data: Dictionary) -> Dictionary:
 
 
 func _migrate(data: Dictionary) -> Dictionary:
-	# Version 1 stored money, day and progression fields at the top level.
 	var version := maxi(1, _to_int(data.get("version"), 1))
 	if version >= SAVE_VERSION:
 		return data
@@ -222,7 +221,6 @@ func _sanitize_journal(raw: Variant) -> Array:
 
 
 func _backup_existing_save() -> void:
-	# Keep the last known-good backup if the current file is already corrupt.
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
 	if not _looks_like_save(_read_json_dict(SAVE_PATH)):

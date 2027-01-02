@@ -38,7 +38,6 @@ var profile: CharacterProfile = null
 var _state_timer: float = 0.0
 var _saw_dirty: bool = false
 var _last_quality: String = "good"
-var _retry_timer: float = 0.0
 
 @onready var mood_label: Label = $MoodLabel
 @onready var patience_bar: ProgressBar = $PatienceBar
@@ -87,7 +86,6 @@ func _physics_process(delta: float) -> void:
 
 			play_idle()
 			patience -= delta * 1.4
-			_retry_timer -= delta
 			mood_label.text = "Busy..."
 			if patience <= max_patience * 0.4:
 				mood_label.text = "Too busy!"
@@ -105,7 +103,7 @@ func _physics_process(delta: float) -> void:
 			play_idle()
 			_state_timer += delta
 			if _state_timer >= 1.0:
-				if target_table != null:
+				if target_table != null and is_instance_valid(target_table):
 					target_table.place_customer_order(_p()["budget"])
 				_set_state(State.WAITING_FOR_FOOD)
 
@@ -124,7 +122,7 @@ func _physics_process(delta: float) -> void:
 			play_idle()
 			_state_timer += delta
 			if _state_timer >= 0.5:
-				if target_table != null:
+				if target_table != null and is_instance_valid(target_table):
 					target_table.finish_and_dirty(self)
 				_set_state(State.LEAVING)
 
@@ -134,6 +132,9 @@ func _physics_process(delta: float) -> void:
 				queue_free()
 
 func _walk_to_seat(_delta: float) -> void:
+	if target_table == null or not is_instance_valid(target_table):
+		_set_state(State.LEAVING)
+		return
 	var seat: Vector2 = target_table.get_stand_pos()
 	if absf(global_position.x - seat.x) > 4.0 and global_position.y > seat.y + 6.0:
 		move_toward_pos(Vector2(seat.x, global_position.y))
@@ -149,9 +150,7 @@ func _walk_to_seat(_delta: float) -> void:
 		_set_state(State.WAITING_FOR_ORDER)
 
 func _pick_best_table() -> Table:
-	if target_table != null and not target_table.is_dirty:
-		return target_table
-	if target_table != null:
+	if target_table != null and is_instance_valid(target_table):
 		return target_table
 
 	var best: Table = null
@@ -159,7 +158,7 @@ func _pick_best_table() -> Table:
 	var p := _p()
 	for node in get_tree().get_nodes_in_group("table"):
 		var t := node as Table
-		if t == null or t.is_reserved or t.current_customer != null:
+		if t == null or not is_instance_valid(t) or t.is_reserved or t.current_customer != null:
 			continue
 		var score := 10.0
 		if t.is_dirty:

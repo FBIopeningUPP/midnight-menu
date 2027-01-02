@@ -207,6 +207,8 @@ func _footprint_cells(origin: Vector2i, footprint: Vector2i) -> Array[Vector2i]:
 	return cells
 
 func _can_place(prop: PropData, origin: Vector2i, check_cost: bool) -> bool:
+	if prop == null:
+		return false
 	if prop.unlock_stage > Rating.restaurant_stage:
 		return false
 	if check_cost and Economy.money < prop.cost:
@@ -232,6 +234,9 @@ func _place_prop(prop: PropData, origin: Vector2i, flipped: bool, charge: bool) 
 		return null
 		
 	var node := _spawn_prop_node(prop, flipped)
+	if node == null:
+		push_error("BuildManager: failed to spawn prop " + prop.id)
+		return null
 	node.global_position = cell_to_world(origin, prop.footprint)
 	get_parent().add_child(node)
 	FX.play_once(get_parent(), "sparkle", node.global_position)
@@ -373,16 +378,21 @@ func get_save_data() -> Array[Dictionary]:
 
 func load_save_data(items: Array) -> void:
 	for entry in placed:
-		entry.node.queue_free()
+		if is_instance_valid(entry.node):
+			entry.node.queue_free()
 	placed.clear()
 	_occupied.clear()
 	
 	for item in items:
-		var prop := _find_prop_by_id(item.get("id", ""))
-		if prop == null:
+		if not item is Dictionary:
 			continue
-		var origin := Vector2i(item.get("x", 0), item.get("y", 0))
-		_place_prop(prop, origin, item.get("flip_h", false), false)
+		var prop := _find_prop_by_id(str(item.get("id", "")))
+		if prop == null or not item.has("x") or not item.has("y"):
+			continue
+		var origin := Vector2i(int(item.get("x", 0)), int(item.get("y", 0)))
+		if not _can_place(prop, origin, false):
+			continue
+		_place_prop(prop, origin, bool(item.get("flip_h", false)), false)
 
 func _find_prop_by_id(prop_id: String) -> PropData:
 	for p in catalog:

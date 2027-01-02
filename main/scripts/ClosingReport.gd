@@ -34,6 +34,6 @@ func _on_next_day_pressed() -> void:
 	Inventory.process_spoilage()
 	OrderBus.reset_daily_stats()
 	Rating.reset_daily_reviews()
-	SaveManager.save_game()
 	GameClock.next_day()
 	Economy.roll_next_day_market()
+	SaveManager.save_game()

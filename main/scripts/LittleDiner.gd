@@ -8,7 +8,6 @@ var _spawn_timer: float = 5.0
 
 @onready var door_spawn: Marker2D = $DoorSpawn
 
-
 func _ready() -> void:
 	GameClock.day_ended.connect(_on_day_ended)
 	if not SaveManager.pending_staff.is_empty():
@@ -23,7 +22,7 @@ func _ready() -> void:
 	GameClock.phase_changed.connect(_on_phase_music)
 	_on_phase_music(["PREP", "SERVICE", "CLOSED"][GameClock.phase])
 
-	if GameClock.day == 1:
+	if GameClock.day == 1 and not Journal.has_entry("grandma_note"):
 		Journal.add_entry("grandma_note", "Grandma's Note", "The diner is yours now. Keep the lights on in Bellweather.")
 		$DialogueBox.show_dialogue([
 			{ "speaker": "Grandma's Note", "text": "The diner is yours now. Keep the lights on." },
@@ -43,7 +42,6 @@ func _ready() -> void:
 	if BuildManager.instance:
 		BuildManager.instance.menu_recipes = menu_recipes
 
-
 func _on_phase_music(new_phase: String) -> void:
 	if new_phase == "PREP":
 		AudioDirector.play_music_id("08_tea_time")
@@ -53,7 +51,6 @@ func _on_phase_music(new_phase: String) -> void:
 	else:
 		AudioDirector.play_sfx_id("jingle-cafe-close", 0.0)
 
-
 func _on_day_ended(_day: int) -> void:
 	var wages := 0
 	for staff in get_tree().get_nodes_in_group("staff"):
@@ -62,7 +59,6 @@ func _on_day_ended(_day: int) -> void:
 	if wages > 0:
 		Economy.spend_money(wages, "Staff Wages")
 
-
 func _process(delta: float) -> void:
 	if GameClock.phase != GameClock.Phase.SERVICE:
 		return
@@ -70,7 +66,6 @@ func _process(delta: float) -> void:
 	if _spawn_timer <= 0.0:
 		_spawn_timer = Economy.get_spawn_interval()
 		_try_spawn_customer()
-
 
 func _try_spawn_customer() -> void:
 	var open_table := _find_open_table()
@@ -84,13 +79,11 @@ func _try_spawn_customer() -> void:
 	add_child(customer)
 	AudioDirector.play_sfx_id("door-bell", 0.03)
 
-
 func _find_open_table() -> Table:
 	for child in get_children():
 		if child is Table and not child.is_reserved and child.current_customer == null:
 			return child
 	return null
-
 
 func _on_mystery_unlocked() -> void:
 	AudioDirector.play_music_id("10_last_piece")

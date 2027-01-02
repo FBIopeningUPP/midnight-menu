@@ -24,6 +24,7 @@ var skill_level: int = 1
 
 func _ready() -> void:
 	add_to_group("waiter")
+	add_to_group("staff")
 	sprite.modulate = Color(0.7, 0.85, 1)
 	held_label.text = ""
 
@@ -62,23 +63,26 @@ func _physics_process(delta: float) -> void:
 			_find_work()
 			
 		State.GOING_TO_STOVE:
-			if target_stove == null or target_stove.state != target_stove.State.READY:
+			if target_stove == null or not is_instance_valid(target_stove) or target_stove.state != target_stove.State.READY:
+				target_stove = null
 				state = State.IDLE
 				return
 			move_toward_pos(target_stove.get_stand_pos())
 			if global_position.distance_to(target_stove.get_stand_pos()) < STOVE_REACH:
-				held_recipe = target_stove.try_grab()
+				var stove := target_stove
+				target_stove = null
+				held_recipe = stove.try_grab()
 				if held_recipe == null:
 					state = State.IDLE
 					return
-				held_quality = target_stove.last_quality
+				held_quality = stove.last_quality
 				held_label.text = held_recipe.display_name
 				state = State.GOING_TO_TABLE
-				
+
 		State.GOING_TO_TABLE:
-			if target_table == null or target_table.wanted_recipe != held_recipe:
+			if target_table == null or not is_instance_valid(target_table) or target_table.wanted_recipe != held_recipe:
 				held_recipe = null
-				held_label.text = ""
+				target_table = null
 				_update_held_ui()
 				state = State.IDLE
 				return
@@ -86,13 +90,15 @@ func _physics_process(delta: float) -> void:
 			move_toward_pos(seat + SEAT_APPROACH)
 			if global_position.distance_to(seat) < SERVE_REACH:
 				target_table.serve_from_staff(self)
+				held_recipe = null
 				held_label.text = ""
+				target_table = null
 				_gain_xp(1.0)
 				fatigue = minf(100, fatigue + 3)
 				state = State.IDLE
-		
+
 		State.GOING_TO_CLEAN:
-			if target_table == null or not target_table.is_dirty or target_table.current_customer != null:
+			if target_table == null or not is_instance_valid(target_table) or not target_table.is_dirty or target_table.current_customer != null:
 				target_table = null
 				state = State.IDLE
 				return
@@ -106,9 +112,11 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				
 func _find_work() -> void:
+	target_stove = null
+	target_table = null
 	for node in get_tree().get_nodes_in_group("stove"):
 		var stove := node as Stove
-		if stove == null or stove.state != stove.State.READY:
+		if stove == null or not is_instance_valid(stove) or stove.state != stove.State.READY:
 			continue
 		var urgent := _find_most_urgent(stove.current_recipe)
 		if urgent != null:
@@ -116,10 +124,10 @@ func _find_work() -> void:
 			target_table = urgent
 			state = State.GOING_TO_STOVE
 			return
-	
+		
 	for node in get_tree().get_nodes_in_group("table"):
 		var table := node as Table
-		if table != null and table.is_dirty and table.current_customer == null:
+		if table != null and is_instance_valid(table) and table.is_dirty and table.current_customer == null:
 			target_table = table
 			state = State.GOING_TO_CLEAN
 			return
@@ -130,7 +138,7 @@ func _find_most_urgent(recipe: Recipe) -> Table:
 	var lowest_patience := INF
 	for node in get_tree().get_nodes_in_group("table"):
 		var table := node as Table
-		if table == null or table.wanted_recipe != recipe or not table.is_waiting_for_food():
+		if table == null or not is_instance_valid(table) or table.wanted_recipe != recipe or not table.is_waiting_for_food():
 			continue
 		var customer_patience: float = table.current_customer.patience if table.current_customer != null else 999
 		if customer_patience < lowest_patience:

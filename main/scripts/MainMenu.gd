@@ -13,7 +13,7 @@ var _transitioning: bool = false
 
 func _ready() -> void:
 	AudioDirector.play_music_id("07_star_chart")
-	continue_btn.disabled = not FileAccess.file_exists(SaveManager.SAVE_PATH)
+	continue_btn.disabled = not SaveManager.has_save()
 	
 	_setup_live_bg()
 	
@@ -56,10 +56,7 @@ func _on_continue() -> void:
 		_fade_to_diner()
 
 func _on_new_game() -> void:
-	GameClock.day = 1
-	GameClock.hour = 8
-	GameClock.minute = 0
-	GameClock.phase = GameClock.Phase.PREP
+	GameClock.reset_new_game()
 	Economy.money = 250
 	Economy.reset_daily_stats()
 	Rating.stars = 2.5
@@ -73,5 +70,4 @@ func _on_new_game() -> void:
 	Journal.clear_all()
 	SaveManager.pending_build = []
 	SaveManager.pending_staff = []
-	GameClock._timer = 0
 	_fade_to_diner()

@@ -120,12 +120,11 @@ func _serve_customer(quality: String = "good") -> void:
 		tip = int(round(tip * current_customer.get_tip_multiplier()))
 
 	var base_pay := int(round(wanted_recipe.price * mult * value_mult))
-	var total_pay := base_pay + tip
-	Economy.add_money(total_pay, wanted_recipe.display_name)
-	
 	if (GameClock.hour >= 23 or GameClock.hour < 3) and wanted_recipe.id == GameClock.midnight_special_id:
 		base_pay = int(round(base_pay * 1.5))
 		tag = "MIDNIGHT!" + tag
+	var total_pay := base_pay + tip
+	Economy.add_money(total_pay, wanted_recipe.display_name)
 	
 	var review_score := 4
 	if current_customer != null:
